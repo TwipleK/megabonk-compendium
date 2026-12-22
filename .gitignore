@@ -1,0 +1,3 @@
+# Local hosting config (contains a private address)
+docker-compose.yml
+__pycache__/
