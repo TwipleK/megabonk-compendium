@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Megabonk Stat Finder</title>
+<title>Megabonk Compendium</title>
+<meta name="description" content="Megabonk weapon and tome stats: see which weapons scale with a stat, and the combined stats of your build.">
 <style>
 :root{color-scheme:dark;--bg:#111613;--panel:#1b231f;--raise:#26312c;--head:#2a4a3d;--line:#4c5a52;--text:#eef2ee;--dim:#a9b6ae;--cyan:#2fe0dc;--gold:#ffd84a}
 *{box-sizing:border-box}
@@ -31,7 +32,7 @@ img{image-rendering:pixelated}.stat img,.stat .no{width:36px;height:36px;flex:no
 .tomes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}.tome{display:flex;gap:10px;align-items:center}.tome img{width:32px;height:32px}.tome b,.tome small{display:block;line-height:1.3}summary{cursor:pointer;font-size:16px;font-weight:600}details{margin-top:26px}p{margin:8px 0;color:var(--dim)}footer{max-width:1320px;margin:auto;padding:4px 24px 32px;font-size:14px}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:16px}.build{position:static}}
 </style></head><body>
-<header><h1>Megabonk Stat Finder</h1><button class="plain" id="reset">Clear everything</button></header>
+<header><h1>Megabonk Compendium</h1><button class="plain" id="reset">Clear everything</button></header>
 <main><div>
 <div class="bar"><h2>Pick stats or tomes to find weapons</h2><div class="seg" role="group" aria-label="Match mode"><button id="all">Has all</button> <button id="any">Has any</button></div></div>
 <div class="stats" id="stats"></div>

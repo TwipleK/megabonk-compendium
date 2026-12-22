@@ -1,8 +1,8 @@
-# Megabonk Stat Finder
+# Megabonk Compendium
 
 Find which Megabonk weapons scale with a stat, and which stats a set of weapons share.
 
-**Open it: https://twiplek.github.io/megabonk-stat-finder/**
+**Open it: https://twiplek.github.io/megabonk-compendium/**
 
 - Pick stats or tomes to see every weapon that scales with them.
 - Pick weapons to see their combined stats, shared ones first, with the matching tomes.
