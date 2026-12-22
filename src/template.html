@@ -51,7 +51,7 @@ h2{font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.03em}
 .wep:hover{background:var(--panel-3);color:var(--strong)}.wep:hover img{transform:translateY(-3px)}
 .wep[aria-pressed=true]{background:var(--btn-active);color:var(--strong);box-shadow:inset 0 0 0 1px #55555c}
 .wep[aria-pressed=true]::after{content:"";position:absolute;top:8px;right:8px;width:16px;height:16px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 8.3 2.3 2.3 4.6-5'/%3E%3C/svg%3E")}
-.wep.fit{background:rgba(181,224,122,.1);color:var(--good);box-shadow:inset 0 0 0 1px rgba(181,224,122,.4)}.wep.fit:hover{background:rgba(181,224,122,.18);color:var(--good)}
+.wep.fit::after{content:"";position:absolute;top:8px;right:8px;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23b5e07a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M8 4v8M4 8h8'/%3E%3C/svg%3E")}
 .empty{grid-column:1/-1;align-self:center;text-align:center;color:var(--muted);padding:28px}
 
 .build{position:sticky;top:69px;padding:16px 10px 10px}
@@ -139,8 +139,8 @@ const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const own={'Projectile Bounces':svg('<path d="M2 5l6 13 5-10 4 10 4-7M21 11h-4M21 11v4"/>'),'Crit Damage':svg('<path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>')};
 const img=(n,a='')=>`<img src="${I[n]}" alt="${a}">`,sic=s=>D.tomes[s]?img(D.tomes[s]):own[s];
 const tog=(s,x)=>s.has(x)?s.delete(x):s.add(x);
-// Full match: has every stat the picked weapons share, and none the build doesn't use yet
-function fits(w){const b=[...B].map(n=>by[n].stats);return b.length>0&&!B.has(w.name)&&D.statOrder.every(s=>w.stats.includes(s)?b.some(x=>x.includes(s)):!b.every(x=>x.includes(s)))}
+// Full match: has every stat that all picked weapons share
+function fits(w){const b=[...B].map(n=>by[n].stats);return b.length>0&&!B.has(w.name)&&D.statOrder.every(s=>w.stats.includes(s)||!b.every(x=>x.includes(s)))}
 function draw(){
  $('all').setAttribute('aria-pressed',mode=='all');$('any').setAttribute('aria-pressed',mode=='any');
  $('stats').innerHTML=D.statOrder.map(s=>`<button class="stat" data-s="${s}" aria-pressed="${S.has(s)}" data-n="${D.tomes[s]||''}">${sic(s)}<span>${s}</span></button>`).join('');
