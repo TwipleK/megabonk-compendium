@@ -20,8 +20,8 @@ python3 build.py
 
 ## Sources
 
-- The in-game "Useful stats" panel, read directly for 18 weapons.
-- [bonk.wiki](https://bonk.wiki/) and its [data extracted from the game](https://github.com/dgros1995/megabonk_data), which matched all 18 and supplied the rest, plus the icons.
-- Hero Sword is missing from that data. Its stats come from [Bloxodes](https://bloxodes.com/wiki/megabonk/weapons) and [Just Game Guides](https://justgameguides.com/game/megabonk/weapons), which agree.
+- The upgrade list of all 30 weapons, read from the installed game's own data files (1.0.69).
+- The in-game "Useful stats" panel, which matches those files for the 18 weapons compared. It also lists Attack Speed for every weapon, so that is included for all of them.
+- [bonk.wiki](https://bonk.wiki/) and its [game data](https://github.com/dgros1995/megabonk_data) for the tome values and icons.
 
 Fan-made and not affiliated with the developers of Megabonk. Game art belongs to its developers.

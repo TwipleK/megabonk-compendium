@@ -22,7 +22,7 @@ img{image-rendering:pixelated}.stat img,.stat .no{width:36px;height:36px;flex:no
 .wep{padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;line-height:1.2;text-align:center}
 .wep img,.wep .ph{width:64px;height:64px}.ph{display:grid;place-items:center;background:#0c100e;color:var(--dim);font-weight:700;font-size:20px}
 .wep[aria-pressed=true]{border-color:var(--gold);background:#443b18}
-.wep.wiki{border-style:dashed}.wep:disabled{opacity:.55;cursor:default}
+.wep:disabled{opacity:.55;cursor:default}
 .build{background:var(--panel);border:2px solid var(--line);border-radius:4px;padding:16px;position:sticky;top:16px}
 .build h3{font-size:15px;color:var(--cyan);margin:18px 0 6px}
 .picked{display:flex;flex-wrap:wrap;gap:6px}.picked button{padding:3px 9px;font-size:14px}
@@ -56,7 +56,7 @@ function draw(){
  $('stats').innerHTML=D.statOrder.map(s=>`<button class="stat" data-s="${s}" aria-pressed="${S.has(s)}">${pic(D.tomes[s]||'','no')}<span><b>${s}</b><small>${D.tomes[s]||'No tome'}</small></span></button>`).join('');
  const sel=[...S],m=W.filter(w=>!sel.length||(mode=='all'?sel.every(s=>w.stats.includes(s)):sel.some(s=>w.stats.includes(s))));
  $('count').textContent=sel.length?`${m.length} weapon${m.length==1?'':'s'} scale${m.length==1?'s':''} with ${sel.join(mode=='all'?' + ':' or ')}`:'All weapons: click to add to your build';
- $('weps').innerHTML=m.map(w=>`<button class="wep ${w.src}" data-w="${w.name}" aria-pressed="${B.has(w.name)}" ${w.stats.length?'':'disabled'} title="${w.stats.join(', ')||'Stats unknown'}">${pic(w.name,'ph')}<span>${w.name}</span>${w.src=='wiki'?'<small>From fan wikis</small>':''}</button>`).join('')||'<p>No weapon has all of these. Try "Has any".</p>';
+ $('weps').innerHTML=m.map(w=>`<button class="wep" data-w="${w.name}" aria-pressed="${B.has(w.name)}" ${w.stats.length?'':'disabled'} title="${w.stats.join(', ')||'Stats unknown'}">${pic(w.name,'ph')}<span>${w.name}</span></button>`).join('')||'<p>No weapon has all of these. Try "Has any".</p>';
  const b=[...B];let h='<h2>Your build</h2>';
  if(!b.length)h+='<p>Click weapons to see every stat they use, and which tomes help the most of them.</p>';
  else{
@@ -78,6 +78,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(s)document.querySelector(`[data-s="${s}"]`)?.focus();else if(w&&!inB)document.querySelector(`#weps [data-w="${CSS.escape(w)}"]`)?.focus();
 });
 $('tomes').innerHTML=D.allTomes.map(t=>`<div class="tome">${pic(t.name,'no')}<span><b>${t.name}</b><small>${t.stat} ${t.perLevel}</small></span></div>`).join('');
-$('note').textContent=`Megabonk ${D.gameVersion}. Lists follow the in-game "Useful stats" panel, checked against the game's own data files. Hero Sword (dashed) is missing from that data, so it comes from two fan wikis that agree. Precision still gives some crit to weapons that don't list Crit Chance. Data and art: bonk.wiki; the art belongs to the game's developers. Fan-made, not affiliated with them.`;
+$('note').textContent=`Megabonk ${D.gameVersion}. Lists follow the in-game "Useful stats" panel, and all 30 weapons were checked against the game's own data files. Precision still gives some crit to weapons that don't list Crit Chance. Icons: bonk.wiki; the art belongs to the game's developers. Fan-made, not affiliated with them.`;
 draw();
 </script></body></html>
