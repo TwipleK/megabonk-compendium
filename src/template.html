@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Megabonk Compendium</title>
-<meta name="description" content="Megabonk weapon and tome stats: see which weapons scale with a stat, and the combined stats of your build.">
+<meta name="description" content="Megabonk weapon, tome and item list: see which weapons scale with a stat, and the combined stats of your build.">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="/*ICON:Bone*/">
 <style>
@@ -71,6 +71,10 @@ section{margin-top:64px}section h2{margin-bottom:14px}
 .tomes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
 .tome{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px 10px 10px}
 .tome img{width:32px;height:32px}.tome b{font-weight:500;color:var(--strong);line-height:1.25}.tome span{color:var(--good);font-weight:500;font-variant-numeric:tabular-nums}
+.rar{display:block;margin:32px 0 12px}.rar.Legendary{color:#f2cf63}.rar.Epic{color:#ee93e2}.rar.Rare{color:#74b4ff}.rar:first-child{margin-top:0}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:6px}
+.item{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px 10px 10px;line-height:1.35}
+.item img{width:40px;height:40px}.item b{display:block;font-weight:500;color:var(--strong)}.item span{font-size:12.5px;color:var(--muted)}
 footer{margin-top:64px;border-top:1px solid #1c1c1c;padding:24px 0 32px;color:var(--muted);font-size:12px}
 [hidden]{display:none!important}
 .links a[aria-current]{color:var(--strong)}
@@ -100,12 +104,12 @@ dialog .weps{min-height:0;grid-template-columns:repeat(auto-fill,minmax(100px,1f
 @media(max-width:860px){.work{grid-template-columns:minmax(0,1fr)}.build{position:static;scroll-margin-top:70px}
 .jump:not([hidden]){display:flex;position:fixed;z-index:15;left:16px;right:16px;bottom:16px;height:48px;align-items:center;justify-content:center;border-radius:12px;background:var(--text);color:#111;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.5)}footer{padding-bottom:88px}}
 @media(max-width:640px){.tray.off{display:none}:root{--gutter:16px}.far,.search kbd{display:none}.links{gap:14px}.brand span{display:none}.nav .container{gap:12px}.search{flex:1;width:auto;min-width:0}.head{padding-top:28px}.weps{grid-template-columns:repeat(3,minmax(0,1fr));padding:8px}.stat{font-size:11.5px;min-height:84px}section{margin-top:48px}}
-@media(max-width:480px){.stats{gap:4px}.stat{border-radius:10px;font-size:10.5px}}
+@media(max-width:480px){.brand{display:none}.stats{gap:4px}.stat{border-radius:10px;font-size:10.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="nav"><div class="container">
 <a class="brand" href="#" id="home" aria-label="Megabonk Compendium"><img class="mark" src="/*ICON:Bone*/" alt=""><span>Megabonk Compendium</span></a>
-<nav class="links"><a href="#" data-view="weapons">Weapons</a><a href="#builds" data-view="builds">Builds</a><a class="far" href="#tomelist" data-go="tomelist">Tomes</a></nav>
+<nav class="links"><a href="#" data-view="weapons">Weapons</a><a href="#items" data-view="items">Items</a><a href="#builds" data-view="builds">Builds</a><a class="far" href="#tomelist" data-go="tomelist">Tomes</a></nav>
 <label class="search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg><input id="q" type="search" placeholder="Search weapons" aria-label="Search weapons" autocomplete="off"><kbd>/</kbd></label>
 </div></header>
 <main class="container">
@@ -118,6 +122,7 @@ dialog .weps{min-height:0;grid-template-columns:repeat(auto-fill,minmax(100px,1f
 <p class="sr" id="count" aria-live="polite"></p>
 <section id="tomelist"><h2>Tomes per level</h2><div class="tomes" id="tomes"></div></section>
 </div>
+<div id="items" hidden><div class="head"><h1>Items</h1></div><p class="sr" id="icount" aria-live="polite"></p><div id="ilist"></div></div>
 <div id="builds" hidden><div class="head"><h1>Builds</h1><button class="btn" id="new">New build</button></div>
 <div class="plans" id="plans"></div></div>
 </main>
@@ -162,9 +167,9 @@ function draw(){
  try{history.replaceState(null,'',p.size?'#'+p:view=='builds'?'#builds':location.pathname+location.search)}catch{}
 }
 document.addEventListener('click',e=>{
- const v=e.target.closest('[data-view]');if(v){e.preventDefault();show(v.dataset.view);scrollTo(0,0);return}
+ const v=e.target.closest('[data-view]');if(v){e.preventDefault();if(v.dataset.view!=view)$('q').value='';show(v.dataset.view);scrollTo(0,0);return}
  const go=e.target.closest('[data-go],#home');
- if(go){e.preventDefault();show('weapons');const calm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';go.id=='home'?scrollTo({top:0,behavior:calm}):$(go.dataset.go).scrollIntoView({behavior:calm});return}
+ if(go){e.preventDefault();if(view=='items')$('q').value='';show('weapons');const calm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';go.id=='home'?scrollTo({top:0,behavior:calm}):$(go.dataset.go).scrollIntoView({behavior:calm});return}
  const t=e.target.closest('button');if(!t)return;
  const {s,w}=t.dataset,box=t.closest('#stats,#weps');
  if(s)tog(S,s);else if(w)tog(B,w);else if(t.id=='save'){addPlan([...B]);return}else if(t.id=='clear')B.clear();else if(t.id=='all'||t.id=='any')mode=t.id;else return;
@@ -172,8 +177,8 @@ document.addEventListener('click',e=>{
  if(box)box.querySelector(s?`[data-s="${s}"]`:`[data-w="${CSS.escape(w)}"]`)?.focus({preventScroll:true});
 });
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;$('jump').hidden=seen||!B.size||view!='weapons'},{rootMargin:'0px 0px -80px'}).observe($('build'));
-$('q').addEventListener('input',()=>{show('weapons');draw()});
-document.addEventListener('keydown',e=>{if(e.key=='/'&&!e.target.closest('input,textarea,dialog')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('q').focus()}else if(e.key=='Escape'&&document.activeElement==$('q')){$('q').value='';draw()}});
+$('q').addEventListener('input',()=>view=='items'?items():show('weapons'));
+document.addEventListener('keydown',e=>{if(e.key=='/'&&!e.target.closest('input,textarea,dialog')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('q').focus()}else if(e.key=='Escape'&&document.activeElement==$('q')){$('q').value='';if(view=='weapons')draw();else if(view=='items')items()}});
 $('tomes').innerHTML=D.allTomes.map(t=>`<div class="panel tome">${img(t.name)}<b>${t.stat}</b><span>${t.perLevel.replace(' per minute','/min')}</span></div>`).join('');
 $('note').textContent=`Megabonk ${D.gameVersion}. Fan-made, not affiliated. Art belongs to the game's developers.`;
 // Builds: saved in this browser only
@@ -184,10 +189,16 @@ const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{alert('Yo
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slots=(p,k,l)=>`<button class="slots" data-pick="${k}" aria-label="${l}: ${p[k].join(', ')||'none'}">${p[k].map(n=>`<span class="slot" data-n="${n}">${img(n)}</span>`).join('')}${p[k].length?'':`<span class="slot">+</span>${l}`}</button>`;
 function plans(){$('plans').innerHTML=[...P].sort((a,b)=>a.done-b.done).map(p=>`<div class="panel plan${p.done?' done':''}" data-id="${esc(p.id)}"><div class="ptop"><input type="checkbox" aria-label="Done" ${p.done?'checked':''}><input class="field" data-f="quest" list="quests" placeholder="Quest" aria-label="Quest" value="${esc(p.quest)}"><button class="x" data-del aria-label="Delete build">×</button></div>${slots(p,'w','Weapons')}${slots(p,'t','Tomes')}<textarea class="field" data-f="note" rows="2" placeholder="Note" aria-label="Note">${esc(p.note)}</textarea></div>`).join('')||'<p class="empty">No builds yet</p>'}
-function show(v){view=v;for(const x of ['weapons','builds'])$(x).hidden=x!=v;
+// Items: every search word must appear in the name, effect or rarity
+function items(){const q=$('q').value.toLowerCase().replace(/’/g,"'").split(/\s+/).filter(Boolean),m=D.items.filter(i=>{const t=`${i.name} ${i.effect} ${i.rarity}`.toLowerCase();return q.every(x=>t.includes(x))});
+ $('icount').textContent=`${m.length} items`;
+ $('ilist').innerHTML=[...new Set(m.map(i=>i.rarity))].map(r=>`<h2 class="rar ${r}">${r}</h2><div class="items">${m.filter(i=>i.rarity==r).map(i=>`<div class="panel item">${img(i.name)}<div><b>${i.name}</b><span>${i.effect}</span></div></div>`).join('')}</div>`).join('')||'<p class="empty">No matches</p>'}
+function show(v){view=v;for(const x of ['weapons','items','builds'])$(x).hidden=x!=v;
  document.querySelectorAll('[data-view]').forEach(a=>a.dataset.view==v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('jump').hidden=v!='weapons'||seen||!B.size;
- if(v=='builds')try{history.replaceState(null,'','#builds')}catch{}else draw()}
+ const l=v=='items'?'Search items':'Search weapons';$('q').placeholder=l;$('q').setAttribute('aria-label',l);
+ if(v=='items')items();
+ if(v!='weapons')try{history.replaceState(null,'','#'+v)}catch{}else draw()}
 function addPlan(w=[]){const p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),quest:'',note:'',w,t:[],done:false};P.unshift(p);store();plans();show('builds');scrollTo(0,0);document.querySelector(`[data-id="${p.id}"] [data-f=quest]`).focus()}
 function grid(){const p=P.find(x=>x.id==pick.id),k=pick.k;
  $('pgrid').innerHTML=(k=='w'?W:D.allTomes).map(o=>{const n=k=='t'?p.w.filter(x=>by[x].stats.includes(o.stat)).length:0;return `<button class="wep" data-o="${o.name}" data-n="${o.name}" aria-pressed="${p[k].includes(o.name)}">${n?`<small>${n}/${p.w.length}</small>`:''}${img(o.name)}<span>${k=='w'?o.name:o.stat}</span></button>`}).join('')}
@@ -218,6 +229,6 @@ function hint(e){
 document.addEventListener('pointerover',e=>{if(e.pointerType!='touch')hint(e)});
 document.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hint(e)});
 document.addEventListener('focusout',hide);document.documentElement.addEventListener('pointerleave',hide);addEventListener('scroll',hide,true);
-const start=location.hash=='#builds'?'builds':'weapons';
+const start=['#items','#builds'].includes(location.hash)?location.hash.slice(1):'weapons';
 plans();draw();show(start);
 </script></body></html>
