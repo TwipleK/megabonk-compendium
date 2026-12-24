@@ -9,10 +9,10 @@ slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower().replace("'", "")).strip("-
 LISTS = dict(character="characters", weapon="weapons", tome="allTomes", item="items", quest="quests", challenge="challenges", map="maps", object="objects", enemy="enemies",
              stat="stats", status="status", powerup="powerups", rule="rules", shop="shop", hat="hats", skin="skins", music="music")
 # How many of each the game (1.0.69) has
-COUNT = dict(character=21, weapon=30, tome=23, item=85, quest=251, challenge=55, map=3, enemy=51, shop=8, hat=22, skin=133, music=24)
+COUNT = dict(character=21, weapon=30, tome=23, item=87, quest=251, challenge=55, map=3, enemy=51, shop=8, hat=22, skin=133, music=24)
 REQUIRED = dict(character="desc weapon price start passive fit skins", weapon="desc stats base upgrades facts", tome="stat perLevel", item="rarity effect facts stacking",
                 quest="type difficulty silver", challenge="map tier difficulty silver mult win", map="desc stages facts music", object="kind maps effect facts", enemy="kind speed icon",
-                stat="base facts", status="effect", powerup="effect duration", rule="facts", shop="desc prices gives icon", hat="desc", skin="character label quest", music="group")
+                stat="base facts", status="effect", powerup="effect", rule="facts", shop="desc prices gives icon", hat="desc", skin="character label quest", music="group")
 MAY_BE_EMPTY = {("skin", "quest"), ("weapon", "facts"), ("item", "facts")}   # default skins need no quest
 E = {}
 for t, l in LISTS.items():
@@ -46,7 +46,7 @@ for t in E:
             elif [t, x["name"]] not in quests[x["quest"]]["unlocks"]: err("quest does not unlock back", w, x["quest"])
         if t not in ("stat", "rule", "music", "quest", "object"):
             i = x.get("icon") or (x["name"] if t in ("weapon", "tome", "item") else f"{t}/{x['name']}".replace('"', ""))
-            if i not in icons and t != "status" and w != "powerup/magnet": err("no icon", w, i)
+            if i not in icons and t != "status" and w not in ("powerup/magnet", "powerup/gold", "powerup/silver", "powerup/xp"): err("no icon", w, i)
         elif x.get("icon") and x["icon"] not in icons: err("no icon", w, x["icon"])
 for q in D["quests"]:
     for t, n in q["unlocks"]: has(t, n, "quest " + q["id"])

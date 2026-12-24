@@ -13,7 +13,7 @@ Everything in Megabonk 1.0.69 on one page, linked together.
 
 | | | | |
 | --- | --- | --- | --- |
-| 21 characters | 30 weapons | 23 tomes | 85 items |
+| 21 characters | 30 weapons | 23 tomes | 85 items and 2 keys |
 | 251 quests | 55 challenges | 3 maps, 7 stages | 51 enemies |
 | 22 hats | 133 skins | 8 shop upgrades | 24 songs |
 

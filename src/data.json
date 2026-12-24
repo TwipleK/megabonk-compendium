@@ -3726,6 +3726,43 @@
 "price": 0,
 "quest": null,
 "stats": []
+},
+{
+"icon": "item/Golden key",
+"name": "Golden key",
+"rarity": "Quest",
+"effect": "Opens [[character/monke|Monke]]'s cage in the Forest",
+"text": "I wonder what it opens...",
+"facts": [
+"Freeing [[character/monke|Monke]] unlocks the character.",
+"The key and the cage only appear in the Forest, and only until you have freed [[character/monke|Monke]].",
+"It has no other effect."
+],
+"stacking": "Nothing",
+"tags": [
+"interactables"
+],
+"price": 0,
+"quest": null,
+"stats": []
+},
+{
+"icon": "item/Crypt key",
+"name": "Crypt key",
+"rarity": "Quest",
+"effect": "Collect 4 to open the crypt in the Graveyard",
+"text": "I wonder what it opens...",
+"facts": [
+"The crypt door only opens with 4 keys.",
+"It has no other effect."
+],
+"stacking": "You need 4",
+"tags": [
+"interactables"
+],
+"price": 0,
+"quest": null,
+"stats": []
 }
 ],
 "characters": [
@@ -12877,6 +12914,39 @@ null
 "It kills elites too.",
 "Bosses and minibosses lose 15% of their max HP instead.",
 "Each [[enemy/red-ghost|Red Ghost]] has a 33% chance to die, otherwise it also loses 15% of its max HP."
+]
+},
+{
+"name": "XP",
+"effect": "Gives XP",
+"duration": null,
+"facts": [
+"Each enemy drops its own XP value. Close drops merge.",
+"Pickup speed is higher after 10 seconds of final swarm."
+]
+},
+{
+"name": "Gold",
+"effect": "Gives gold",
+"duration": null,
+"facts": [
+"Every enemy is worth 1 gold before bonuses."
+]
+},
+{
+"name": "Silver",
+"effect": "Gives 1 silver",
+"duration": null,
+"facts": [
+"One per 60 seconds / Silver Gain, from a kill. In the final swarm Silver Gain grows up to 8x over 4 minutes."
+]
+},
+{
+"name": "Health",
+"effect": "Heals 33% of max HP x Powerup Multiplier",
+"duration": null,
+"facts": [
+"Cannot be picked up at full HP and gives no overheal."
 ]
 }
 ],

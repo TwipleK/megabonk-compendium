@@ -101,9 +101,9 @@ for t in old["allTomes"]:
     r = TR[t["name"]]; tomes.append(dict(t | ({"perLevel": "Random"} if t["name"] == "Chaos Tome" else {}), price=r.get("price") or 0, quest=qid(r), facts=[x for x in [F["progression"]["tomes"][t["name"]].get("note")] if x]))
 IT = {**F["items_a"]["items"], **F["items_b"]["items"]}; items = []
 RI = {name(i): i for i in raw["ItemData"]}
-for i in old["items"]:
+for i in old["items"] + [dict(name=n, rarity="Quest", icon="item/" + n) for n in ("Golden key", "Crypt key")]:
     r = RI[i["name"]]; f = IT[i["name"]]
-    items.append(dict(name=i["name"], rarity=i["rarity"], effect=f["effect"], text=f["text"], facts=f["details"], stacking=f["stacking"], tags=f["tags"],
+    items.append(dict(**({"icon": i["icon"]} if "icon" in i else {}), name=i["name"], rarity=i["rarity"], effect=f["effect"], text=f["text"], facts=f["details"], stacking=f["stacking"], tags=f["tags"],
         price=r.get("price") or 0, quest=qid(r), stats=[STAT.get(s, s) for s in f["stats"]]))
 
 # ---------- characters
@@ -223,7 +223,7 @@ rules = [
     dict(name="Enemy strength", facts=T(M["enemies"]["scaling"])), dict(name="Elites", facts=T(M["enemies"]["elites"])), dict(name="Enemy spawns", facts=T(M["enemies"]["spawning"])), dict(name="Final swarm", facts=T(M["enemies"]["ghosts"])),
     dict(name="Powerup drops", facts=T(M["powerup_drops"]))]
 status = [dict(name=s["name"], effect=s["effect"], facts=s["details"]) for s in M["status_effects"]]
-powerups = [dict(name=s["name"], effect=s["effect"], duration=s.get("duration"), facts=s["details"]) for s in M["powerups"]]
+powerups = [dict(name=s["name"], effect=s["effect"], duration=s.get("duration"), facts=s["details"]) for s in M["powerups"] + M["pickups"]]
 CHAOS = dict(EliteDamage="Damage to Elites", MoveSpeed="Movement Speed", Gold="Gold Gain", XP="XP Gain", PowerupBoost="Powerup Multiplier", Damage="Damage", Size="Size")
 tables = dict(luck=P["rarity_table"]["percentByLuck"], chest=next(x["prices"] for x in E["chests"] if "prices" in x),
     charge=[[STAT[r["stat"]]] + [("+" if r["stat"] in FLAT and r["modifyType"] == "Flat" else "") and "+" + num(float(r[k])) or "+" + pct(float(r[k])) for k in ("common", "uncommon", "rare", "epic", "legendary")] for r in I["charge_shrine_rewards"]],
