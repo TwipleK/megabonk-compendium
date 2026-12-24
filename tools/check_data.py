@@ -9,7 +9,7 @@ slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower().replace("'", "")).strip("-
 LISTS = dict(character="characters", weapon="weapons", tome="allTomes", item="items", quest="quests", challenge="challenges", map="maps", object="objects", enemy="enemies",
              stat="stats", status="status", powerup="powerups", rule="rules", shop="shop", hat="hats", skin="skins", music="music")
 # How many of each the game (1.0.69) has
-COUNT = dict(character=21, weapon=30, tome=23, item=87, quest=251, challenge=55, map=3, enemy=51, shop=8, hat=22, skin=133, music=24)
+COUNT = dict(character=21, weapon=30, tome=23, item=87, quest=251, challenge=55, map=3, object=40, enemy=51, stat=44, status=15, powerup=11, rule=14, shop=8, hat=22, skin=133, music=24)
 REQUIRED = dict(character="desc weapon price start passive fit skins", weapon="desc stats base upgrades facts", tome="stat perLevel", item="rarity effect facts stacking",
                 quest="type difficulty silver", challenge="map tier difficulty silver mult win", map="desc stages facts music", object="kind maps effect facts", enemy="kind speed icon",
                 stat="base facts", status="effect", powerup="effect", rule="facts", shop="desc prices gives icon", hat="desc", skin="character label quest", music="group")
@@ -54,12 +54,15 @@ for q in D["quests"]:
     if not q["unlocks"] and not re.search(r"Challenges$|hugging walls$", q["name"]): err("quest without reward", q["id"])
 for c in D["characters"]:
     has("weapon", c["weapon"], c["name"])
+    for k in ("name", "effect"):
+        if not c["passive"].get(k): err("empty:", "character", c["name"], "passive", k)
     for n in c["fit"]["share"] + [n for l in c["fit"]["scale"].values() for n in l]: has("weapon", n, c["name"])
     for n in c["fit"]["passiveTomes"] + c["fit"]["weaponTomes"]: has("tome", n, c["name"])
     for n in c["skins"]: has("skin", n, c["name"])
     for s in c["start"]: has("stat", s[0], c["name"])
     for s in c["passive"]["stats"]: has("stat", s, c["name"])
     if not c["quest"] and c["price"]: pass
+for s in D["skins"]: has("character", s["character"], "skin " + s["name"])
 for w in D["weapons"]:
     if set(w["stats"]) - set(D["statOrder"]): err("unknown stat", w["name"])
     extra = {u[0] for u in w["upgrades"]} - set(w["stats"])

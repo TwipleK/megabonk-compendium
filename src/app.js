@@ -190,7 +190,7 @@ function find(){const q=$('q').value.trim();if(after)return;open.clear();
  if(view!='search')go('#find='+encodeURIComponent(q),{find:true});else{setHash('#find='+encodeURIComponent(q));route()}scrollTo(0,0)}
 $('q').addEventListener('input',find);
 document.addEventListener('keydown',e=>{if(e.key=='/'&&!e.target.closest('input,textarea,dialog')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('q').focus()}else if(e.key=='Escape'&&document.activeElement==$('q')&&$('q').value){$('q').value='';$('q').dispatchEvent(new Event('input'))}else if(e.key=='Enter'&&e.target==$('q')&&view=='search')$('q').blur()});
-$('note').textContent=`Megabonk ${D.gameVersion}. Fan-made, not affiliated. Art belongs to the game's developers.`;
+$('note').innerHTML=`<p>Data: read from the files and code of the installed game, version ${D.gameVersion}, and compared with <a class="ln" href="https://bonk.wiki/">bonk.wiki</a> and its <a class="ln" href="https://github.com/dgros1995/megabonk_data">game data</a>, which also gave the weapon, tome and item icons.</p>Fan-made, not affiliated. Art belongs to the game's developers.`;
 
 /* ---------- saved builds: in this browser only ---------- */
 const KEY='megabonk-builds';
