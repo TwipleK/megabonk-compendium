@@ -1,0 +1,1910 @@
+{
+ "stats": [
+  {
+   "stat": "MaxHealth",
+   "name": "Max HP",
+   "base": "100 HP",
+   "cap": "50,000",
+   "how": [
+    "Minimum 1.",
+    "You gain +1 flat max HP per level (level 20 = +20), before percent bonuses.",
+    "When max HP goes up, you are healed by the same amount, times your Healing."
+   ],
+   "evidence": "PlayerStatsNew.GetBaseValue; PlayerHealth.OnLevelUp, UpdateMaxValues"
+  },
+  {
+   "stat": "HealthRegen",
+   "name": "HP Regen",
+   "base": "10 HP per minute",
+   "cap": null,
+   "how": [
+    "Heals this many HP per minute, multiplied by the healing multiplier. 60 = 1 HP per second.",
+    "It never creates overheal.",
+    "Negative regen drains HP but cannot take you below 1 HP.",
+    "It also speeds up shield recharge: 2.5 shield per second for each point of regen, but at least 25 per second."
+   ],
+   "evidence": "PlayerHealth.UpdateRegenValues, Tick"
+  },
+  {
+   "stat": "Shield",
+   "name": "Shield",
+   "base": "0",
+   "cap": "50,000",
+   "how": [
+    "Takes damage before HP.",
+    "A hit that breaks the shield does not carry over: with 5 shield left, a 100 damage hit costs only the 5 shield.",
+    "Starts to recharge 6 seconds after the last damage taken. Damage from Kevin or negative regen does not reset this timer.",
+    "Recharges 25 per second, or 2.5 x HP Regen per second if that is higher (20 regen = 50 per second)."
+   ],
+   "evidence": "PlayerHealth.Damage, CheckShieldRecharge, UpdateRegenValues, Tick"
+  },
+  {
+   "stat": "Thorns",
+   "name": "Thorns",
+   "base": "0",
+   "cap": null,
+   "how": [
+    "Hits the attacker for your Thorns value each time an enemy damages you, and also when you evade.",
+    "Uses your Damage and Crit stats and can trigger on-hit item effects.",
+    "The Aegis weapon adds Thorns to its own base damage."
+   ],
+   "evidence": "PlayerHealth.Retaliate, Damage, Evade; WeaponUtility.GetDamageContainer, GetWeaponDamage"
+  },
+  {
+   "stat": "Armor",
+   "name": "Armor",
+   "base": "0%",
+   "cap": "99.9% (never reached)",
+   "how": [
+    "Damage reduction = armor / (armor + 0.75) x 0.999.",
+    "50% armor = 40% less damage, 100% = 57.1%, 200% = 72.7%.",
+    "Against boss attacks only half of that reduction counts, against final boss attacks three quarters.",
+    "A hit deals at least 1 damage after armor."
+   ],
+   "evidence": "PlayerStatsNew.CheckFinalValue; DamageUtility.GetPlayerDamage"
+  },
+  {
+   "stat": "Evasion",
+   "name": "Evasion",
+   "base": "1%",
+   "cap": "99.9% (never reached)",
+   "how": [
+    "Real dodge chance = evasion / (evasion + 1) x 0.999.",
+    "50% evasion = 33.3% dodge, 100% = 50%, 200% = 66.6%.",
+    "A dodged hit deals no damage but still triggers Thorns.",
+    "Some attacks and all bleed and poison ticks cannot be dodged."
+   ],
+   "evidence": "PlayerStatsNew.CheckFinalValue; DamageUtility.CheckEvade; PlayerHealth.CheckStopDamage"
+  },
+  {
+   "stat": "DamageReductionMultiplier",
+   "name": "Damage reduction",
+   "base": "0%",
+   "cap": null,
+   "how": [
+    "Taken off after armor. The Shield powerup and the moment after a level-up add 100%, so you take no damage."
+   ],
+   "evidence": "DamageUtility.GetPlayerDamage; PlayerStatusEffects"
+  },
+  {
+   "stat": "DamageCooldownMultiplier",
+   "name": "Invulnerability time",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "After a direct enemy hit a 0.15 second timer starts (times this stat). You cannot be hit while more than 0.1 seconds are left, so the default is about 0.05 seconds of safety."
+   ],
+   "evidence": "PlayerHealth.CheckDamageCooldown, CanTakeDamage"
+  },
+  {
+   "stat": "SizeMultiplier",
+   "name": "Size",
+   "base": "1x",
+   "cap": "Some weapons have their own maximum",
+   "how": [
+    "Attack size = weapon size x Size."
+   ],
+   "evidence": "WeaponUtility.GetAttackSizeMultiplier"
+  },
+  {
+   "stat": "DurationMultiplier",
+   "name": "Duration",
+   "base": "1x",
+   "cap": "Some weapons have their own maximum",
+   "how": [
+    "Attack duration = weapon duration x Duration.",
+    "Also multiplies how long poison, burn, freeze, stun, bloodmark and echo last on enemies."
+   ],
+   "evidence": "WeaponUtility.GetDuration; EnemyDebuff.GetTicks"
+  },
+  {
+   "stat": "ProjectileSpeedMultiplier",
+   "name": "Projectile Speed",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Projectile speed = weapon projectile speed x Projectile Speed."
+   ],
+   "evidence": "WeaponUtility.GetProjectileSpeed"
+  },
+  {
+   "stat": "DamageMultiplier",
+   "name": "Damage",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Hit damage = weapon damage x Damage."
+   ],
+   "evidence": "WeaponUtility.GetNewDamage"
+  },
+  {
+   "stat": "AttackSpeed",
+   "name": "Attack Speed",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Time between attacks = weapon cooldown / (weapon attack speed x Attack Speed) + projectile count x time between shots in a burst.",
+    "Burst shots also come faster with Attack Speed, down to a minimum set by the weapon."
+   ],
+   "evidence": "WeaponUtility.GetWeaponCooldown, GetBurstInterval"
+  },
+  {
+   "stat": "Projectiles",
+   "name": "Projectile Count",
+   "base": "0 extra",
+   "cap": null,
+   "how": [
+    "Added to the weapon's own count. Fractions are dropped. Never below 1 in total.",
+    "The shotgun does not use this rule."
+   ],
+   "evidence": "WeaponUtility.GetAttackQuantity; PlayerStatsNew.GetStat"
+  },
+  {
+   "stat": "Lifesteal",
+   "name": "Lifesteal",
+   "base": "0%",
+   "cap": null,
+   "how": [
+    "Chance per hit to heal 1 HP. Over 100% gives sure heals plus a chance for one more: 250% = 2 HP, and 50% chance for a third.",
+    "Can fill overheal. Bloodmark damage does not trigger it."
+   ],
+   "evidence": "PlayerHealth.OnEnemyDamaged, ApplyLifesteal"
+  },
+  {
+   "stat": "CritChance",
+   "name": "Crit Chance",
+   "base": "1%",
+   "cap": null,
+   "how": [
+    "Added to the weapon's own crit chance.",
+    "Every full 100% is one sure crit level, the rest is the chance for one more.",
+    "Crit level 1 = 2x. From level 2: (level / 2 + 1) squared. Level 2 = 4x, 3 = 6.25x, 4 = 9x, 5 = 12.25x."
+   ],
+   "evidence": "DamageUtility.GetCritDamageMultiplier; WeaponUtility.GetDamageContainer"
+  },
+  {
+   "stat": "CritDamage",
+   "name": "Crit Damage",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies the crit level multiplier: crit hit = damage x crit level multiplier x (Crit Damage + weapon crit damage).",
+    "1.5x Crit Damage makes a normal crit deal 3x."
+   ],
+   "evidence": "WeaponUtility.GetDamageContainer"
+  },
+  {
+   "stat": "EliteDamageMultiplier",
+   "name": "Damage to Elites",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies all damage to elite enemies. Bosses that are not elite do not count."
+   ],
+   "evidence": "Enemy.Damage"
+  },
+  {
+   "stat": "KnockbackMultiplier",
+   "name": "Knockback",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Knockback = weapon knockback x Knockback."
+   ],
+   "evidence": "WeaponUtility.GetKnockback"
+  },
+  {
+   "stat": "MoveSpeedMultiplier",
+   "name": "Movement Speed",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Top running speed = 10 x Movement Speed, with no maximum. Crouch walking is half of that.",
+    "Slows, Haste and the Speed powerup multiply this stat.",
+    "Above 1.5x you also speed up faster: push force x (1 + (Movement Speed - 1.5) x 0.25), at most 4x.",
+    "Rails and wall climbing use 1.5 x your top speed, at least 10 for climbing."
+   ],
+   "evidence": "PlayerStatsNew.GetBaseValue; PlayerMovementValues.CreateMovement, GetMaxSpeed, GetMoveSpeed; PlayerMovement.CheckInput, StartRail, GetWallClimbSpeed; PlayerStatusEffects"
+  },
+  {
+   "stat": "JumpHeight",
+   "name": "Jump Height",
+   "base": "7",
+   "cap": null,
+   "how": [
+    "Jump strength is proportional to this number: 14 pushes you up twice as hard as 7. Because of gravity, the height grows faster than the number.",
+    "1.4x stronger under water.",
+    "Also raises the landing speed you survive without damage by the same number."
+   ],
+   "evidence": "PlayerStatsNew.GetBaseValue; PlayerMovement.GetJumpForce, Jump; PlayerHealth.OnPlayerLanded"
+  },
+  {
+   "stat": "FallDamageReduction",
+   "name": "Fall Damage Reduction",
+   "base": "0%",
+   "cap": null,
+   "how": [
+    "Cuts fall damage by this percent. At 100% you take none.",
+    "The in-game text says over 100% heals you, but the game code gives no healing here."
+   ],
+   "evidence": "PlayerHealth.OnPlayerLanded"
+  },
+  {
+   "stat": "PickupRange",
+   "name": "Pickup Range",
+   "base": "5",
+   "cap": null,
+   "how": [
+    "The radius in which XP and gold start flying to you.",
+    "Powerups ignore it and always need you within 4 units."
+   ],
+   "evidence": "PlayerStatsNew.GetBaseValue; DetectPickups.UpdateRadius; Pickup.OnTriggerStay, Set"
+  },
+  {
+   "stat": "GoldIncreaseMultiplier",
+   "name": "Gold Gain",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies all gold you gain, not gold you spend."
+   ],
+   "evidence": "PlayerInventory.ChangeGold"
+  },
+  {
+   "stat": "XpIncreaseMultiplier",
+   "name": "XP Gain",
+   "base": "1x",
+   "cap": "10x",
+   "how": [
+    "Multiplies all XP. Leftover fractions are saved for later.",
+    "Level 1 needs 7 XP. Level n needs about 5 + 5.325 x n^1.065 more XP: level 2 about 16, level 10 about 67."
+   ],
+   "evidence": "PlayerXp.AddXp; XpUtility.Init"
+  },
+  {
+   "stat": "SilverIncreaseMultiplier",
+   "name": "Silver Gain",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "A killed enemy drops silver once every 60 seconds / Silver Gain. 2x = every 30 seconds."
+   ],
+   "evidence": "MoneyUtility.SpawnSilver"
+  },
+  {
+   "stat": "ChestPriceMultiplier",
+   "name": "Chest price",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies the price of every Chest, which already goes up with each one you buy.",
+    "Extra after 10 chests: 300 per chest over 10. After 20: also 550 per chest over 20. After 30: also 1200 per chest over 30.",
+    "After 40: also 2400 per chest over 30. After 50: also 4500 per chest over 30. Both count from 30, so the price jumps at chest 41 and 51.",
+    "First chest 30, second 72, third 115."
+   ],
+   "evidence": "MoneyUtility.GetChestPrice, .cctor"
+  },
+  {
+   "stat": "Difficulty",
+   "name": "Difficulty",
+   "base": "0%",
+   "cap": null,
+   "how": [
+    "100% Difficulty adds +1.1 to the enemy HP multiplier, +1 to damage, +0.5 to speed and +1 to knockback resistance.",
+    "It also raises the stage bonus to enemy HP by 45% (stages 2 and 3), enemy spawn budget and target count by +0.7, and makes spawns more frequent."
+   ],
+   "evidence": "EnemyStats; CombatScaling.GetStageHpMultiplier; BaseSummoner.GetMultiplier; StageSummoner.GetSummonInterval"
+  },
+  {
+   "stat": "EliteSpawnIncrease",
+   "name": "Elite Spawn Increase",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies both elite chances: 0.6% on each normal spawn, and the 4% weight of elite picks in the spawn pool."
+   ],
+   "evidence": "EnemyStats.GetEliteChance; EnemyCard.RefreshWeightAndCost"
+  },
+  {
+   "stat": "PowerupBoostMultiplier",
+   "name": "Powerup Multiplier",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies both duration and strength of powerups. At 2x, Rage lasts 30 seconds with 3x damage and 4x attack speed."
+   ],
+   "evidence": "PowerupConstants; PlayerStatusEffects.OnPickupTriggered"
+  },
+  {
+   "stat": "PowerupChance",
+   "name": "Powerup Drop Chance",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies the chance for powerups and for free chests from kills."
+   ],
+   "evidence": "PickupManager.GetPowerupDropChance; EffectManager.GetChestDropChance"
+  },
+  {
+   "stat": "ProjectileBounces",
+   "name": "Projectile Bounces",
+   "base": "0",
+   "cap": null,
+   "how": [
+    "Added to the weapon's own bounces. Fractions are dropped."
+   ],
+   "evidence": "WeaponUtility.GetProjectileBounces"
+  },
+  {
+   "stat": "ExtraJumps",
+   "name": "Extra Jumps",
+   "base": "0",
+   "cap": null,
+   "how": [
+    "Extra jumps in the air. Fractions are dropped. They refill when you land."
+   ],
+   "evidence": "PlayerStatsNew.GetBaseValue; PlayerMovement.ResetAerialJumps, CanJump, Jump"
+  },
+  {
+   "stat": "Overheal",
+   "name": "Overheal",
+   "base": "0%",
+   "cap": null,
+   "how": [
+    "Max overheal = Max HP x Overheal. 50% with 200 HP = 100 overheal.",
+    "Only fills when you are at full HP. Drains 3% of the maximum per second.",
+    "Takes damage before HP, after the shield."
+   ],
+   "evidence": "PlayerHealth.UpdateMaxValues, Heal, Tick, Damage"
+  },
+  {
+   "stat": "HealingMultiplier",
+   "name": "Healing",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies all healing. Fractions are saved. No healing works while you bleed."
+   ],
+   "evidence": "PlayerHealth.Heal"
+  },
+  {
+   "stat": "EnemyAmountMultiplier",
+   "name": "Enemy amount",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies spawn budget per second and target enemy count of normal spawns."
+   ],
+   "evidence": "StageSummoner"
+  },
+  {
+   "stat": "EnemySizeMultiplier",
+   "name": "Enemy size",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies enemy size."
+   ],
+   "evidence": "Enemy.InitEnemy"
+  },
+  {
+   "stat": "EnemySpeedMultiplier",
+   "name": "Enemy speed",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies final enemy speed."
+   ],
+   "evidence": "EnemyStats.GetSpeed"
+  },
+  {
+   "stat": "EnemyHpMultiplier",
+   "name": "Enemy hp",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies final enemy HP."
+   ],
+   "evidence": "EnemyStats.GetHp"
+  },
+  {
+   "stat": "EnemyDamageMultiplier",
+   "name": "Enemy damage",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies final enemy damage."
+   ],
+   "evidence": "EnemyStats.GetDamage"
+  },
+  {
+   "stat": "EnemyScalingMultiplier",
+   "name": "Enemy scaling",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies only the growth over time of enemy HP, damage, speed and knockback resistance."
+   ],
+   "evidence": "CombatScaling"
+  },
+  {
+   "stat": "PoisonDamageMultiplier",
+   "name": "Poison Damage",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies poison damage, together with Damage."
+   ],
+   "evidence": "PlayerStatsNew.GetBaseValue; DebuffPoison.MyTick"
+  },
+  {
+   "stat": "Luck",
+   "name": "Luck",
+   "base": "0%",
+   "cap": null,
+   "how": [
+    "Better rarities get more likely, see the tables. The exact rule: each rarity becomes 1.5^(1.5 x ln(1 + Luck)) times more likely compared to the one below it, so 1.52x at 100% Luck and 1.95x at 200%.",
+    "Shrine offer values by rarity: Common 1x, Uncommon 1.2x, Rare 1.4x, Epic 1.6x, Legendary 2x.",
+    "Luck does not change drop chances, the chance of item effects, or the rarity of Shady Guys and Microwaves."
+   ],
+   "evidence": "PlayerStatsNew.GetBaseValue; Rarity.CalculateRarityWeights, GetUpgradeOfferRarity, GetEncounterOfferRarity, GetItemRarity, GetMultiplier; EncounterUtility.GetRandomStatOffers; ItemUtility.TryProc"
+  },
+  {
+   "stat": "ChestIncreaseMultiplier",
+   "name": "Chest Multiplier",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Chests placed on the map when a stage is built = 46 x this stat, rounded, then x the map's chest multiplier (Graveyard 1.5x = 69, others 1x).",
+    "5% of the placed chests are free.",
+    "The Turbo challenge modifier sets the number to 92 before the map multiplier, whatever this stat is.",
+    "A chest is skipped if no free spot is found in 50 tries, so the real number can be a bit lower."
+   ],
+   "evidence": "PlayerStatsNew.GetBaseValue; SpawnInteractables.SpawnChests, .ctor; raw.json MapData.numChestsMultiplier"
+  }
+ ],
+ "unused": [
+  "Evolve",
+  "Unused0",
+  "EffectDurationMultiplier",
+  "FireDamage",
+  "IceDamage",
+  "LightningDamage",
+  "Slam",
+  "ShopPriceReduction",
+  "Holiness",
+  "Wickedness",
+  "BurnChance",
+  "FreezeChance",
+  "WeaponBurstCooldown"
+ ],
+ "stat_formula": [
+  "Final stat = (base + flat bonuses) x (1 + sum of percent bonuses) x all multipliers multiplied together."
+ ],
+ "enemies": {
+  "scaling": [
+   "HP = base HP x tier x (1 + time + stage + swarm + 1.1 x Difficulty) x elite x boss x Enemy hp.",
+   "Tier 1 / 2 / 3: HP x0.8 / 0.95 / 1.05, speed x0.85 / 0.98 / 1.065, damage x0.75 / 0.95 / 1.1. The Graveyard always counts as tier 3.",
+   "Time bonus per minute: HP +0.1, damage +0.028, speed +0.025, knockback resistance +0.028, each times Enemy scaling. After 10 minutes HP is 2x. The clock keeps running across stages of a run and stops in the final boss stage.",
+   "Stage HP bonus: stage 1 +0, stage 2 +27 x (1 + 0.45 x Difficulty), stage 3 +145 x (1 + 0.45 x Difficulty). Example: stage 2 at 10 minutes with 0% Difficulty = 1 + 1 + 27 = 29x HP before tier.",
+   "Damage = base damage x tier x (1 + time + stage + swarm + Difficulty) x Enemy damage, elites x1.5. Stage bonus: +2 in stage 2, +4 in stage 3. The Graveyard has only one stage, so it gets no stage bonus.",
+   "Speed = base speed x tier x (1 + time + stage + swarm + 0.5 x Difficulty) x Enemy speed. Stage bonus: +0.18 in stage 2, +0.46 in stage 3. Maximum speed 90. After 12 minutes of final swarm the maximum rises by 6 per minute, up to 250. Big Bob is the exception: his speed is always 10.",
+   "In a crypt, enemies get +0.2 added to that speed sum for every second you are over the time limit.",
+   "Final swarm HP bonus: 4^minutes - 1 (1 min +3, 3 min +63, 5 min +1023). Damage bonus: 2^minutes - 1 (5 min +31). Speed bonus: half of the HP bonus, at most +20.",
+   "All swarm enemies also have 1.3x HP and 1.2x speed.",
+   "Bosses and minibosses have 2.5x HP in stage 2 and 5x in stage 3.",
+   "Minibosses of a stage in order: 3x, 9x, 20x, 40x HP. From the fifth on there is no extra multiplier.",
+   "Every Boss Curse adds one more boss to each miniboss and stage boss spawn, and gives each boss +16% HP."
+  ],
+  "elites": [
+   "Every normal spawn has a 0.6% chance to be elite, times Elite Spawn Increase.",
+   "The spawn pool also has elite versions with 4% of the normal weight (times Elite Spawn Increase) that cost twice as many credits.",
+   "Elite: 10x HP, 1.5x damage, 1.5x size, 1.5x knockback resistance, 10x XP, 2x free chest chance.",
+   "Challenge Shrine enemies: 7x HP and 1.1x speed. Elite challenge enemies: 15x HP.",
+   "The first elite killed in stage 1 always drops a chest (challenge enemies do not count)."
+  ],
+  "spawning": [
+   "The game earns spawn credits per second: Enemy amount x (1 + 0.5 x stage minutes) x (1 + 0.7 x Difficulty + 0.4 per stage after the first). Each enemy costs credits.",
+   "Example: minute 6 of stage 1 with 0% Difficulty = 4 credits per second.",
+   "Target number of enemies: (5 + 20 per minute of the stage) x (1 + 0.7 x Difficulty + 0.4 per stage after the first) x Enemy amount. The first part stops growing at 205 after 10 minutes, no matter how long the stage is. At 9:00 it is 185, at 8:00 it is 165. Above the target only 25% of the credits come in.",
+   "Spawns happen every 2 seconds, faster with Difficulty (100% = every 1 second, at least 0.2 seconds).",
+   "At most 550 enemies at once. In the final swarm 400, and 300 after 2 minutes of it.",
+   "Every 60 seconds one new enemy type can join. It must belong to the map and stage, be past its earliest time and be affordable. For the next 30 seconds only this new type spawns.",
+   "Swarm events stop normal spawns and aim for (240 + 65 per stage after the first) x (1 + Difficulty) enemies.",
+   "A miniboss slows normal spawns to 25% for 20 seconds, a stage boss to 50% for 30 seconds.",
+   "When a new type is picked, all types that qualify are equally likely. The earliest time counts from the start of the stage.",
+   "Minibosses cost 40 credits and are also in this list. Without Enemy amount bonuses one spawn wave has at most about 18 credits, so they do not show up as normal enemies."
+  ],
+  "ghosts": [
+   "The final swarm starts when the stage timer runs out. When the stage boss dies, normal spawns stop and the timer jumps to 10 seconds left.",
+   "Ghost from the start, Black Ghost after 1 minute, Purple Ghost after 6 minutes, Red Ghost after 12 minutes.",
+   "Target number: (50 + 2.5 per second) x (1 + 0.7 x Difficulty + 0.4 per stage after the first), limited by the enemy maximum.",
+   "Silver Gain is multiplied during the final swarm. The multiplier grows evenly from 1x to 8x over 4 minutes: 2.75x after 1 minute, 4.5x after 2, 6.25x after 3.",
+   "Red Ghosts and Purple Ghosts cannot be executed.",
+   "No powerups drop from kills during the final swarm."
+  ],
+  "special": [
+   {
+    "enemy": "GoldenSkeleton",
+    "facts": [
+     "Drops gold worth half the current chest price (before Gold Gain).",
+     "Base HP is 30 + your level, then normal scaling.",
+     "One Golden Skeleton or XP Skeleton spawns every 100 seconds, until the stage boss dies or the final swarm starts. It leaves 7 seconds after you first hit it."
+    ]
+   },
+   {
+    "enemy": "XpSkeleton",
+    "facts": [
+     "Drops the XP of one full level, in up to 10 orbs that fly to you.",
+     "Base HP is 30 + your level, then normal scaling.",
+     "Shares the 100 second spawn timer and the 7 second escape with the Golden Skeleton."
+    ]
+   },
+   {
+    "enemy": "FrogGreen, FrogBlue, FrogRed",
+    "facts": [
+     "Base HP is 20 x (25 + your level), then normal scaling."
+    ]
+   },
+   {
+    "enemy": "GhostRed",
+    "facts": [
+     "The Nuke powerup and the Graveyard lamp explosion always kill it.",
+     "The explosion of the Bob's Lantern item kills it with only a 33% chance. If not, it loses 4% of its max HP.",
+     "Cannot be executed. Knockback resistance 50."
+    ]
+   },
+   {
+    "enemy": "GhostInvincible",
+    "facts": [
+     "Has 2,147,483,647 HP, which never changes, and the same base damage, so touching it is deadly. Base speed 6.5, and it gets faster every second."
+    ]
+   },
+   {
+    "enemy": "CalciumDad",
+    "facts": [
+     "As Calcium on Desert tier 2 or higher he also comes out of the skeleton statue, with 65 times his normal health."
+    ],
+    "evidence": "InteractableSkeletonKingStatue.SpawnEnemy"
+   }
+  ],
+  "evidence": "EnemyStats; CombatScaling; RunConfig.GetEnemyHp/Speed/Damage; Enemy.InitEnemy; EnemyManager.SpawnBoss, GetNumMaxEnemies; BaseSummoner; StageSummoner; SwarmSummoner; SummonerController; EffectManager.OnEnemyDied, CheckChestSpawn; KillEnemyTrigger.OnTriggerEnter (canOneshotRedGhost true for nuke and lamp, false for the lantern item); StageSummoner.GetNumTargetEnemies divides the stage timer by MapData.stageDuration = 600",
+  "table": [
+   {
+    "enemy": "Bee",
+    "name": "Bee",
+    "hp": 10,
+    "damage": 15,
+    "speed": 6.5,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Forest"
+    ],
+    "notes": [
+     "Flies"
+    ]
+   },
+   {
+    "enemy": "BoomerSpider",
+    "name": "Boomer",
+    "hp": 18,
+    "damage": 30,
+    "speed": 6.0,
+    "credit_cost": 1.5,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Forest"
+    ],
+    "notes": []
+   },
+   {
+    "enemy": "CactusShooter",
+    "name": "Cactus Shooter",
+    "hp": 15,
+    "damage": 30,
+    "speed": 5.0,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Desert"
+    ],
+    "notes": []
+   },
+   {
+    "enemy": "Miniboss_Desert_Golem",
+    "name": "Sand Golem",
+    "hp": 250,
+    "damage": 40,
+    "speed": 6.0,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Desert"
+    ],
+    "notes": [
+     "Knockback resistance 4"
+    ]
+   },
+   {
+    "enemy": "Miniboss_Scorpion",
+    "name": "Scorpionussy",
+    "hp": 250,
+    "damage": 35,
+    "speed": 7.0,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Desert"
+    ],
+    "notes": [
+     "Poisons you",
+     "Knockback resistance 3.5"
+    ]
+   },
+   {
+    "enemy": "Mummy",
+    "name": "Mummy",
+    "hp": 8,
+    "damage": 13,
+    "speed": 5.5,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Desert"
+    ],
+    "notes": []
+   },
+   {
+    "enemy": "MummyAncient",
+    "name": "Ancient Mummy",
+    "hp": 70,
+    "damage": 40,
+    "speed": 5.0,
+    "credit_cost": 2.5,
+    "earliest_seconds": 360.0,
+    "stages": "all",
+    "maps": [
+     "Desert"
+    ],
+    "notes": [
+     "Knockback resistance 1"
+    ]
+   },
+   {
+    "enemy": "MummyTank",
+    "name": "Mummy Tank",
+    "hp": 45,
+    "damage": 30,
+    "speed": 5.0,
+    "credit_cost": 2.0,
+    "earliest_seconds": 180.0,
+    "stages": "all",
+    "maps": [
+     "Desert"
+    ],
+    "notes": [
+     "Knockback resistance 1"
+    ]
+   },
+   {
+    "enemy": "Pharaoh1",
+    "name": "Lil' Anubis",
+    "hp": 8000,
+    "damage": 40,
+    "speed": 7.0,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Never elite",
+     "Knockback resistance 2"
+    ]
+   },
+   {
+    "enemy": "Pharaoh2",
+    "name": "Anubruh",
+    "hp": 8000,
+    "damage": 40,
+    "speed": 7.0,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Never elite",
+     "Knockback resistance 2"
+    ]
+   },
+   {
+    "enemy": "Pharaoh3",
+    "name": "Juge Anubis",
+    "hp": 8000,
+    "damage": 40,
+    "speed": 3.0,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Never elite",
+     "Knockback resistance 999"
+    ]
+   },
+   {
+    "enemy": "Scorpion",
+    "name": "Scorpion",
+    "hp": 16,
+    "damage": 20,
+    "speed": 7.0,
+    "credit_cost": 1.2,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Desert"
+    ],
+    "notes": [
+     "Poisons you"
+    ]
+   },
+   {
+    "enemy": "ScorpionBig",
+    "name": "Big Scorpion",
+    "hp": 30,
+    "damage": 30,
+    "speed": 6.5,
+    "credit_cost": 1.1,
+    "earliest_seconds": 180.0,
+    "stages": "all",
+    "maps": [
+     "Desert"
+    ],
+    "notes": [
+     "Poisons you"
+    ]
+   },
+   {
+    "enemy": "SkeletonArmoredDusty",
+    "name": "Armored Dusty Skeleton",
+    "hp": 25,
+    "damage": 16,
+    "speed": 4.5,
+    "credit_cost": 3.0,
+    "earliest_seconds": 90.0,
+    "stages": "all",
+    "maps": [
+     "Desert"
+    ],
+    "notes": []
+   },
+   {
+    "enemy": "SkeletonDusty",
+    "name": "Dusty Skeleton",
+    "hp": 16,
+    "damage": 22,
+    "speed": 6.5,
+    "credit_cost": 2.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Desert"
+    ],
+    "notes": []
+   },
+   {
+    "enemy": "Tumblebone",
+    "name": "Tumblebone",
+    "hp": 7,
+    "damage": 9,
+    "speed": 11.0,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.03,
+    "stages": "all",
+    "maps": [
+     "Desert"
+    ],
+    "notes": []
+   },
+   {
+    "enemy": "Wisp",
+    "name": "Wisp",
+    "hp": 8,
+    "damage": 13,
+    "speed": 7.5,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Desert"
+    ],
+    "notes": [
+     "Flies"
+    ]
+   },
+   {
+    "enemy": "EntStage1",
+    "name": "Lil Bark",
+    "hp": 9000,
+    "damage": 40,
+    "speed": 7.0,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Never elite",
+     "Knockback resistance 2"
+    ]
+   },
+   {
+    "enemy": "EntStage2",
+    "name": "Chadbark",
+    "hp": 8000,
+    "damage": 40,
+    "speed": 7.0,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Never elite",
+     "Knockback resistance 2"
+    ]
+   },
+   {
+    "enemy": "EntStage3",
+    "name": "Bark Vader",
+    "hp": 10000,
+    "damage": 22,
+    "speed": 3.0,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Never elite",
+     "Knockback resistance 999"
+    ]
+   },
+   {
+    "enemy": "Ghost",
+    "name": "Ghost",
+    "hp": 10,
+    "damage": 10,
+    "speed": 6.0,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Graveyard"
+    ],
+    "notes": [
+     "Flies"
+    ]
+   },
+   {
+    "enemy": "GhostGreater",
+    "name": "Black Ghost",
+    "hp": 20,
+    "damage": 13,
+    "speed": 7.0,
+    "credit_cost": 1.5,
+    "earliest_seconds": 180.0,
+    "stages": "all",
+    "maps": [
+     "Graveyard"
+    ],
+    "notes": [
+     "Flies",
+     "Knockback resistance 1"
+    ]
+   },
+   {
+    "enemy": "GhostPurple",
+    "name": "Purple Ghost",
+    "hp": 40,
+    "damage": 20,
+    "speed": 8.0,
+    "credit_cost": 1.5,
+    "earliest_seconds": 420.0,
+    "stages": "all",
+    "maps": [
+     "Graveyard"
+    ],
+    "notes": [
+     "Cannot be executed",
+     "Flies",
+     "Knockback resistance 5"
+    ]
+   },
+   {
+    "enemy": "GhostRed",
+    "name": "Red Ghost",
+    "hp": 100,
+    "damage": 30,
+    "speed": 10.0,
+    "credit_cost": 1.5,
+    "earliest_seconds": 720.0,
+    "stages": "all",
+    "maps": [
+     "Graveyard"
+    ],
+    "notes": [
+     "Cannot be executed",
+     "Flies",
+     "Knockback resistance 50"
+    ]
+   },
+   {
+    "enemy": "Ghoul",
+    "name": "Ghoul",
+    "hp": 9,
+    "damage": 12,
+    "speed": 9.0,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Forest",
+     "Graveyard"
+    ],
+    "notes": []
+   },
+   {
+    "enemy": "GoblinStrong",
+    "name": "Strong Goblin",
+    "hp": 15,
+    "damage": 25,
+    "speed": 5.5,
+    "credit_cost": 1.25,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Forest"
+    ],
+    "notes": []
+   },
+   {
+    "enemy": "GoblinTank",
+    "name": "Goblin Tank",
+    "hp": 40,
+    "damage": 30,
+    "speed": 5.0,
+    "credit_cost": 2.0,
+    "earliest_seconds": 180.0,
+    "stages": "all",
+    "maps": [
+     "Forest"
+    ],
+    "notes": [
+     "Knockback resistance 1"
+    ]
+   },
+   {
+    "enemy": "GoblinWeak",
+    "name": "Goblin",
+    "hp": 7,
+    "damage": 15,
+    "speed": 5.0,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Forest"
+    ],
+    "notes": []
+   },
+   {
+    "enemy": "Golem",
+    "name": "Golem",
+    "hp": 20,
+    "damage": 20,
+    "speed": 5.0,
+    "credit_cost": 1.5,
+    "earliest_seconds": 90.0,
+    "stages": "all",
+    "maps": [
+     "Forest"
+    ],
+    "notes": [
+     "Knockback resistance 1"
+    ]
+   },
+   {
+    "enemy": "GhostGrave1",
+    "name": "Jeff",
+    "hp": 1100,
+    "damage": 20,
+    "speed": 7.0,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Never elite",
+     "Cannot be executed",
+     "Flies",
+     "Knockback resistance 1"
+    ]
+   },
+   {
+    "enemy": "GhostGrave2",
+    "name": "Mike",
+    "hp": 2250,
+    "damage": 25,
+    "speed": 7.0,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Never elite",
+     "Cannot be executed",
+     "Flies",
+     "Knockback resistance 1"
+    ]
+   },
+   {
+    "enemy": "GhostGrave3",
+    "name": "Ted",
+    "hp": 5500,
+    "damage": 30,
+    "speed": 7.0,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Never elite",
+     "Cannot be executed",
+     "Flies",
+     "Knockback resistance 2"
+    ]
+   },
+   {
+    "enemy": "GhostGrave4",
+    "name": "Gary",
+    "hp": 9000,
+    "damage": 35,
+    "speed": 7.0,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Never elite",
+     "Cannot be executed",
+     "Flies",
+     "Knockback resistance 4"
+    ]
+   },
+   {
+    "enemy": "GhostInvincible",
+    "name": "Spooky Steve",
+    "hp": 2147483647,
+    "damage": 2147483647,
+    "speed": 6.5,
+    "credit_cost": 1.5,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Never elite",
+     "Cannot be executed",
+     "Flies",
+     "Knockback resistance 10 billion"
+    ]
+   },
+   {
+    "enemy": "GhostKingData",
+    "name": "Big Bob",
+    "hp": 500000,
+    "damage": 40,
+    "speed": 10.0,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Never elite",
+     "Cannot be executed",
+     "Flies",
+     "Knockback resistance 999"
+    ]
+   },
+   {
+    "enemy": "Head",
+    "name": null,
+    "hp": 12,
+    "damage": 8,
+    "speed": 7.0,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Graveyard"
+    ],
+    "notes": [
+     "Flies"
+    ]
+   },
+   {
+    "enemy": "Miniboss_Ghostham",
+    "name": "Ghostham the Dead",
+    "hp": 320,
+    "damage": 45,
+    "speed": 6.5,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Graveyard"
+    ],
+    "notes": [
+     "Never elite",
+     "Flies",
+     "Knockback resistance 3"
+    ]
+   },
+   {
+    "enemy": "Miniboss_SkeletonKing",
+    "name": "Calcium's Dad",
+    "hp": 320,
+    "damage": 40,
+    "speed": 8.0,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Graveyard"
+    ],
+    "notes": [
+     "Knockback resistance 4"
+    ]
+   },
+   {
+    "enemy": "Zombie",
+    "name": "Zombie",
+    "hp": 12,
+    "damage": 20,
+    "speed": 6.5,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Graveyard"
+    ],
+    "notes": []
+   },
+   {
+    "enemy": "Miniboss_Golem",
+    "name": "Stone Golem",
+    "hp": 250,
+    "damage": 40,
+    "speed": 6.0,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Forest"
+    ],
+    "notes": [
+     "Knockback resistance 4"
+    ]
+   },
+   {
+    "enemy": "Miniboss_Pig",
+    "name": "Chunkham the Terrible",
+    "hp": 250,
+    "damage": 40,
+    "speed": 6.0,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Forest"
+    ],
+    "notes": [
+     "Knockback resistance 3"
+    ]
+   },
+   {
+    "enemy": "Bandit",
+    "name": null,
+    "hp": 11000,
+    "damage": 50,
+    "speed": 10.0,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Never elite",
+     "Knockback resistance 4"
+    ]
+   },
+   {
+    "enemy": "Bush",
+    "name": null,
+    "hp": 10000,
+    "damage": 45,
+    "speed": 8.5,
+    "credit_cost": 40.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Never elite",
+     "Knockback resistance 2"
+    ]
+   },
+   {
+    "enemy": "FrogBlue",
+    "name": null,
+    "hp": 1000,
+    "damage": 1,
+    "speed": 9.5,
+    "credit_cost": 99.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Base HP is replaced, see special",
+     "Never elite",
+     "Knockback resistance 1"
+    ]
+   },
+   {
+    "enemy": "FrogGreen",
+    "name": null,
+    "hp": 1000,
+    "damage": 1,
+    "speed": 9.0,
+    "credit_cost": 99.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Base HP is replaced, see special",
+     "Never elite",
+     "Knockback resistance 1"
+    ]
+   },
+   {
+    "enemy": "FrogRed",
+    "name": null,
+    "hp": 1000,
+    "damage": 1,
+    "speed": 10.0,
+    "credit_cost": 99.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Base HP is replaced, see special",
+     "Never elite",
+     "Knockback resistance 1"
+    ]
+   },
+   {
+    "enemy": "Skeleton",
+    "name": "Skeleton",
+    "hp": 20,
+    "damage": 20,
+    "speed": 5.5,
+    "credit_cost": 1.0,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Forest",
+     "Graveyard"
+    ],
+    "notes": []
+   },
+   {
+    "enemy": "SkeletonArmored",
+    "name": "Armored Skeleton",
+    "hp": 30,
+    "damage": 25,
+    "speed": 4.0,
+    "credit_cost": 1.5,
+    "earliest_seconds": 90.0,
+    "stages": "all",
+    "maps": [
+     "Forest",
+     "Graveyard"
+    ],
+    "notes": []
+   },
+   {
+    "enemy": "SkeletonGold",
+    "name": "Golden Skeleton",
+    "hp": 50,
+    "damage": 25,
+    "speed": 6.0,
+    "credit_cost": 10.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Base HP is replaced, see special",
+     "Never elite",
+     "Leaves 7 seconds after the first hit"
+    ]
+   },
+   {
+    "enemy": "SkeletonXp",
+    "name": "XP Skeleton",
+    "hp": 50,
+    "damage": 25,
+    "speed": 6.0,
+    "credit_cost": 10.0,
+    "earliest_seconds": 0.0,
+    "stages": "not in normal spawns",
+    "maps": [],
+    "notes": [
+     "Base HP is replaced, see special",
+     "Never elite",
+     "Leaves 7 seconds after the first hit"
+    ]
+   },
+   {
+    "enemy": "Slime",
+    "name": "Slime",
+    "hp": 6,
+    "damage": 8,
+    "speed": 6.5,
+    "credit_cost": 0.75,
+    "earliest_seconds": 0.0,
+    "stages": "all",
+    "maps": [
+     "Forest"
+    ],
+    "notes": []
+   }
+  ],
+  "table_info": "Base values before scaling. credit_cost and earliest_seconds only matter for normal spawns. name is null if the game text has no name for it.",
+  "table_evidence": "raw.json EnemyData; StageSummoner..ctor (map and stage check), AddEnemyToPoolAndPickNewCard (cost and earliest time); names from the game text table for enemies",
+  "stage_timelines": [
+   {
+    "map": "Desert",
+    "stage": 1,
+    "name": "Crusty Desert",
+    "length": "10:00",
+    "start_enemies": [
+     "Mummy"
+    ],
+    "events": [
+     {
+      "time": "3:00",
+      "event": "Miniboss"
+     },
+     {
+      "time": "4:00",
+      "event": "Swarm of Mummy for 30 seconds"
+     },
+     {
+      "time": "7:00",
+      "event": "Swarm of Scorpion for 30 seconds"
+     },
+     {
+      "time": "8:00",
+      "event": "Miniboss"
+     }
+    ],
+    "minibosses": [
+     "Sand Golem",
+     "Scorpionussy"
+    ],
+    "boss": "Lil' Anubis"
+   },
+   {
+    "map": "Desert",
+    "stage": 2,
+    "name": "Twilight Desert",
+    "length": "9:00",
+    "start_enemies": [
+     "Mummy"
+    ],
+    "events": [
+     {
+      "time": "2:00",
+      "event": "Miniboss"
+     },
+     {
+      "time": "3:00",
+      "event": "Swarm of Mummy for 30 seconds"
+     },
+     {
+      "time": "6:00",
+      "event": "Swarm of Scorpion for 30 seconds"
+     },
+     {
+      "time": "7:00",
+      "event": "Miniboss"
+     }
+    ],
+    "minibosses": [
+     "Sand Golem",
+     "Scorpionussy"
+    ],
+    "boss": "Anubruh"
+   },
+   {
+    "map": "Desert",
+    "stage": 3,
+    "name": "Scorched Desert",
+    "length": "8:00",
+    "start_enemies": [
+     "Mummy"
+    ],
+    "events": [
+     {
+      "time": "1:30",
+      "event": "Miniboss"
+     },
+     {
+      "time": "2:30",
+      "event": "Swarm of Mummy for 30 seconds"
+     },
+     {
+      "time": "4:00",
+      "event": "Swarm of Scorpion for 30 seconds"
+     },
+     {
+      "time": "5:00",
+      "event": "Miniboss"
+     }
+    ],
+    "minibosses": [
+     "Sand Golem",
+     "Scorpionussy"
+    ],
+    "boss": "Juge Anubis"
+   },
+   {
+    "map": "Forest",
+    "stage": 1,
+    "name": "Green Forest",
+    "length": "10:00",
+    "start_enemies": [
+     "Goblin"
+    ],
+    "events": [
+     {
+      "time": "3:00",
+      "event": "Miniboss"
+     },
+     {
+      "time": "4:00",
+      "event": "Swarm of Goblin for 30 seconds"
+     },
+     {
+      "time": "7:00",
+      "event": "Swarm of Strong Goblin for 30 seconds"
+     },
+     {
+      "time": "8:00",
+      "event": "Miniboss"
+     }
+    ],
+    "minibosses": [
+     "Stone Golem",
+     "Chunkham the Terrible"
+    ],
+    "boss": "Lil Bark"
+   },
+   {
+    "map": "Forest",
+    "stage": 2,
+    "name": "Deep Forest",
+    "length": "9:00",
+    "start_enemies": [
+     "Goblin"
+    ],
+    "events": [
+     {
+      "time": "2:00",
+      "event": "Miniboss"
+     },
+     {
+      "time": "3:00",
+      "event": "Swarm of Goblin for 30 seconds"
+     },
+     {
+      "time": "6:00",
+      "event": "Swarm of Strong Goblin for 30 seconds"
+     },
+     {
+      "time": "7:00",
+      "event": "Miniboss"
+     }
+    ],
+    "minibosses": [
+     "Stone Golem",
+     "Chunkham the Terrible"
+    ],
+    "boss": "Chadbark"
+   },
+   {
+    "map": "Forest",
+    "stage": 3,
+    "name": "Cursed Forest",
+    "length": "8:00",
+    "start_enemies": [
+     "Goblin"
+    ],
+    "events": [
+     {
+      "time": "1:30",
+      "event": "Miniboss"
+     },
+     {
+      "time": "2:30",
+      "event": "Swarm of Goblin for 30 seconds"
+     },
+     {
+      "time": "4:00",
+      "event": "Swarm of Strong Goblin for 30 seconds"
+     },
+     {
+      "time": "5:00",
+      "event": "Miniboss"
+     }
+    ],
+    "minibosses": [
+     "Stone Golem",
+     "Chunkham the Terrible"
+    ],
+    "boss": "Bark Vader"
+   },
+   {
+    "map": "Graveyard",
+    "stage": 1,
+    "name": "Graveyard",
+    "length": "16:00",
+    "start_enemies": [
+     "Ghost"
+    ],
+    "events": [
+     {
+      "time": "3:00",
+      "event": "Miniboss"
+     },
+     {
+      "time": "4:00",
+      "event": "Swarm of Ghost for 30 seconds"
+     },
+     {
+      "time": "7:00",
+      "event": "Miniboss"
+     },
+     {
+      "time": "8:00",
+      "event": "Swarm of Black Ghost for 30 seconds"
+     },
+     {
+      "time": "10:00",
+      "event": "Miniboss"
+     },
+     {
+      "time": "11:00",
+      "event": "Swarm of Purple Ghost for 30 seconds"
+     },
+     {
+      "time": "13:00",
+      "event": "Miniboss"
+     },
+     {
+      "time": "14:00",
+      "event": "Swarm of Red Ghost for 30 seconds"
+     }
+    ],
+    "minibosses": [
+     "Calcium's Dad",
+     "Ghostham the Dead"
+    ],
+    "boss": "Big Bob"
+   }
+  ],
+  "stage_timelines_evidence": "raw.json StageData.stageTimeline, MapData.stages; the miniboss is picked from the stage's miniboss list (StageTimeline.minibosses), not from the event entry. Graveyard boss from GraveyardBossRoom.CheckSpawnBoss (its boss field holds a Forest boss that is not used there)."
+ },
+ "status_effects": [
+  {
+   "name": "Shared rules",
+   "effect": "All effects on enemies",
+   "details": [
+    "Effects tick every 0.5 seconds. Number of ticks = duration x 2 x Duration, rounded.",
+    "Applying an effect again adds its stacks and keeps the longer remaining time.",
+    "Invulnerable enemies cannot get effects.",
+    "There is no bleed effect on enemies. Bleed exists only on you."
+   ],
+   "evidence": "DebuffUtility..cctor; EnemyDebuff.GetTicks, Tick, Refresh; Enemy.AddDebuff; EDebuff"
+  },
+  {
+   "name": "Poison",
+   "effect": "Damage every 0.5 seconds",
+   "details": [
+    "Each tick deals stacks x Damage x Poison Damage, but never less than the number of stacks.",
+    "Stacks add up without a limit and all end together.",
+    "10 stacks with 1.5x Damage and 1x Poison Damage = 15 per tick, 30 per second.",
+    "Cannot crit and does not trigger item effects.",
+    "The number of stacks and the duration come from the item or weapon. Items use 5 seconds."
+   ],
+   "evidence": "DebuffPoison.MyTick, AddStacks; ItemGlovesPoison, ItemMoldyCheese, ItemSnek"
+  },
+  {
+   "name": "Burn",
+   "effect": "Damage once per second",
+   "details": [
+    "Deals 0.85 x base damage x Damage each second. Base damage is 8 + your character level: 7.65 at level 1, 49.3 at level 50 (with 1x Damage).",
+    "Does not stack. A new burn only refreshes the time.",
+    "Cannot crit and does not trigger item effects.",
+    "Items use 3 seconds, so 3 hits at 1x Duration."
+   ],
+   "evidence": "DebuffFire.MyTick; MyPlayer.OnLevelUp, CalculateBaseDamage (8 + level); ItemDragonfire"
+  },
+  {
+   "name": "Freeze",
+   "effect": "Enemy moves at 30% speed",
+   "details": [
+    "A frozen enemy still moves and can hurt you. It does not stand still.",
+    "No damage. Does not stack. Ice Cube freezes for 3 seconds, Ice Crystal for 2.5 + 0.1 per copy, at most 6."
+   ],
+   "evidence": "DebuffIce..cctor; EnemyMovementRb.SetVelocity; ItemIceCube"
+  },
+  {
+   "name": "Stun",
+   "effect": "Enemy cannot move or turn",
+   "details": [
+    "No damage. Does not stack. Items use 3 seconds."
+   ],
+   "evidence": "DebuffStun; EnemyMovementRb.SetVelocity, FindNextPosition; ItemLightningOrb, ItemGlovesLightning"
+  },
+  {
+   "name": "Freeze and stun limit",
+   "effect": "Enemies become immune",
+   "details": [
+    "One enemy can be frozen 15 times and stunned 15 times. Every new freeze counts, also when it only refreshes.",
+    "After 20 minutes of final swarm this limit drops, reaching 0 after 50 minutes."
+   ],
+   "evidence": "Enemy.AddDebuffImplementation, InitEnemy; EnemyStats.GetCapCC"
+  },
+  {
+   "name": "Bloodmark",
+   "effect": "Stored damage that bursts",
+   "details": [
+    "Stored damage = stacks x 0.75 x base damage x Damage. Base damage is 8 + your character level, so one stack stores 6.75 at level 1 and 43.5 at level 50 (with 1x Damage). Stacks add up without a limit.",
+    "Bursts when it runs out, or as soon as the stored damage is enough to kill the enemy.",
+    "If the enemy dies first, nothing bursts.",
+    "Cannot crit, does not trigger item effects and does not cause lifesteal. Items use 4 or 5 seconds."
+   ],
+   "evidence": "DebuffBloodmark.AddStacks, OnEnemyDamaged, OnRemove, .ctor; ItemBloodyCleaver, ItemGlovesBlood, ItemUnstableTransfusion; MyPlayer.OnLevelUp, CalculateBaseDamage (8 + level)"
+  },
+  {
+   "name": "Echo",
+   "effect": "Stores damage",
+   "details": [
+    "Damage dealt while Echo is active is stored and then dealt in one hit when it ends.",
+    "Comes only from the Space Noodle weapon."
+   ],
+   "evidence": "Enemy.Damage; DebuffEcho.OnRemove; LaserBeamAttack; raw.json WeaponData"
+  },
+  {
+   "name": "Charm",
+   "effect": "Not in the game",
+   "details": [
+    "The code for it exists, but the only item that uses it (Weeb Headset) is not in the game data, and the effect itself is not finished."
+   ],
+   "evidence": "Enemy.Charm; DebuffFactory.CreateDebuff (no case for Charm); ItemWeebHeadset; raw.json ItemData (no entry)"
+  },
+  {
+   "name": "Megacrit",
+   "effect": "Extra multiplier on a crit",
+   "details": [
+    "Not a crit level. It comes only from the Giant Fork item: 14% chance per copy on a crit.",
+    "Multiplies the hit by 4, plus 0.15 for each copy after the first."
+   ],
+   "evidence": "ItemGiantFork.PreAttack, OnInitOrAmountChanged; EffectManager.NewDamageNumbers"
+  },
+  {
+   "name": "Execute",
+   "effect": "Kills the enemy at once",
+   "details": [
+    "Bosses and enemies that cannot be executed take 2% of their max HP instead."
+   ],
+   "evidence": "DamageUtility.ApplyExecute"
+  },
+  {
+   "name": "Poison (on you)",
+   "effect": "Lose 1% of max HP per second",
+   "details": [
+    "At least 1 damage. Ignores shield, armor and evasion. Cannot kill you.",
+    "A hit from a poisonous enemy poisons you for 6 seconds.",
+    "Boss poison is 3% per second."
+   ],
+   "evidence": "PlayerStatusEffects.TickEffects; DamageUtility.GetPlayerDamage"
+  },
+  {
+   "name": "Bleed (on you)",
+   "effect": "5 damage every 0.5 seconds",
+   "details": [
+    "You cannot heal while bleeding. Goes through the shield. Cannot kill you."
+   ],
+   "evidence": "PlayerStatusEffects.TickEffects; PlayerHealth.Heal"
+  },
+  {
+   "name": "Slow (on you)",
+   "effect": "50% movement speed",
+   "details": [],
+   "evidence": "PlayerStatusEffects.SlowPlayer"
+  },
+  {
+   "name": "Freeze (on you)",
+   "effect": "7.5% movement speed",
+   "details": [],
+   "evidence": "PlayerStatusEffects.FreezePlayer"
+  },
+  {
+   "name": "Level-up protection",
+   "effect": "No damage for 0.25 seconds after the level-up screen",
+   "details": [],
+   "evidence": "PlayerStatusEffects.OnLevelupScreenDone"
+  }
+ ],
+ "powerups": [
+  {
+   "name": "Speed",
+   "effect": "1.75x movement speed",
+   "duration": "20 seconds",
+   "details": [
+    "Both numbers are multiplied by Powerup Multiplier."
+   ],
+   "evidence": "PowerupConstants; PlayerStatusEffects.OnPickupTriggered"
+  },
+  {
+   "name": "Rage",
+   "effect": "1.5x damage and 2x attack speed",
+   "duration": "15 seconds",
+   "details": [
+    "All numbers are multiplied by Powerup Multiplier."
+   ],
+   "evidence": "PowerupConstants; PlayerStatusEffects.OnPickupTriggered"
+  },
+  {
+   "name": "Shield",
+   "effect": "You take no damage",
+   "duration": "15 seconds",
+   "details": [
+    "Duration is multiplied by Powerup Multiplier."
+   ],
+   "evidence": "PowerupConstants; PlayerStatusEffects.OnPickupTriggered"
+  },
+  {
+   "name": "Stonks",
+   "effect": "Enemies drop 2x gold",
+   "duration": "15 seconds",
+   "details": [
+    "Both numbers are multiplied by Powerup Multiplier."
+   ],
+   "evidence": "PlayerStatusEffects.OnPickupTriggered; MoneyUtility.OnEnemyDied"
+  },
+  {
+   "name": "Clock",
+   "effect": "Freezes time: enemies cannot move",
+   "duration": "12 seconds",
+   "details": [
+    "Duration is multiplied by Powerup Multiplier. Your own hits still work, but you take no damage."
+   ],
+   "evidence": "PlayerStatusEffects.OnPickupTriggered; Enemy.CanMove; PlayerHealth.CheckStopDamage"
+  },
+  {
+   "name": "Magnet",
+   "effect": "Pulls in all XP on the map",
+   "duration": "Instant",
+   "details": [
+    "Does not pull gold."
+   ],
+   "evidence": "Pickup.ApplyPickup; PickupManager.PickupAllXp"
+  },
+  {
+   "name": "Nuke",
+   "effect": "Kills every normal enemy near you",
+   "duration": "Instant",
+   "details": [
+    "Reaches 75 units, multiplied by Powerup Multiplier. The blast grows to full size in about 1 second.",
+    "It kills elites too.",
+    "Bosses and minibosses lose 15% of their max HP instead.",
+    "Red Ghosts die too."
+   ],
+   "evidence": "PowerupConstants.GetExplosionRadius; Explosion.Start, FixedUpdate; KillEnemyTrigger.OnTriggerEnter; raw.json KillEnemyTrigger and collider of NukePickupEffect"
+  }
+ ],
+ "powerup_drops": [
+  "Chance per kill = 1% x Powerup Drop Chance x time factor. The factor grows from 0 to 2 over the 120 seconds after the last powerup drop, so at most 2% at 1x.",
+  "All 8 types are equally likely: Speed, Health, Magnet, Nuke, Rage, Shield, Stonks, Clock.",
+  "At most 50 powerups on the map. None drop in the final swarm.",
+  "Picking up the same powerup again restarts its timer, it does not stack.",
+  "Free chest per kill = 0.05% x Powerup Drop Chance x time factor (0 to 2 over 7 minutes since the last one), doubled for elites. Bosses always drop a chest, except in the final boss stage."
+ ],
+ "pickups": [
+  {
+   "name": "XP",
+   "effect": "Gives XP",
+   "details": [
+    "Every enemy is worth 1 XP, an elite 10 XP, before XP Gain. Close drops merge.",
+    "Pickup speed is higher after 10 seconds of final swarm."
+   ],
+   "evidence": "Pickup; PickupManager; EffectManager.OnEnemyDied"
+  },
+  {
+   "name": "Gold",
+   "effect": "Gives gold",
+   "details": [
+    "Every enemy is worth 1 gold before bonuses."
+   ],
+   "evidence": "MoneyUtility.OnEnemyDied; PlayerInventory.ChangeGold"
+  },
+  {
+   "name": "Silver",
+   "effect": "Gives 1 silver",
+   "details": [
+    "One per 60 seconds / Silver Gain, from a kill. In the final swarm Silver Gain grows up to 8x over 4 minutes."
+   ],
+   "evidence": "MoneyUtility.SpawnSilver; FinalSwarmSilverUi.UpdateMultiplier, GetTimerLerp, .ctor"
+  },
+  {
+   "name": "Health",
+   "effect": "Heals 33% of max HP x Powerup Multiplier",
+   "details": [
+    "Cannot be picked up at full HP and gives no overheal."
+   ],
+   "evidence": "Pickup.ApplyPickup; PlayerHealth.Heal"
+  }
+ ],
+ "powerup_drops_evidence": "PickupManager.GetPowerupDropChance; EffectManager.OnEnemyDied, GetChestDropChance, CheckChestSpawn; PlayerStatusEffects.OnPickupTriggered",
+ "stat_formula_evidence": "PlayerStatsNew.GetStat, CheckFinalValue; EStatModifyType",
+ "damage_evidence": "WeaponUtility.GetDamageContainer, GetNewDamage; Enemy.Damage; PlayerHealth.DamagePlayer, CheckStopDamage, Damage, OnPlayerLanded; DamageUtility.GetPlayerDamage, CheckEvade; ItemUtility.TryProc",
+ "damage": [
+  "Your hit: 1. weapon damage with its upgrades. 2. x Damage, together with item bonuses that apply to this hit. 3. if it crits, x crit level multiplier x Crit Damage. 4. x Damage to Elites if the target is elite. 5. reduced by enemy armor, if it has any.",
+  "A hit on you: 1. ignored while you have no HP, during invulnerability time or while teleporting. 2. Aegis block. 3. evasion. 4. ignored during time freeze. 5. Thorns. 6. shield, then overheal, then HP. Armor and damage reduction are already taken off before these steps.",
+  "An active Aegis cuts a hit to 5% (at least 1), and to 0 for Athena. Boss attacks are cut to 33%, final boss attacks to 75%.",
+  "Fall damage: safe up to a landing speed of 30 + Jump Height (37 by default). Above that 10 + 80 x (speed - 37) / 147. It never takes your last HP. Armor and shield help.",
+  "No fall damage: Spaceman always, everyone else when crouching or sliding while landing on a slope. Calcium and Tony McZoom do not need to crouch for it.",
+  "The same enemy can only hit you by touch once every 0.3 seconds.",
+  "Damage from poison, burn and Bloodmark never triggers item effects."
+ ],
+ "unsure": [
+  "A function for late final swarm armor and evasion penetration exists (0.0002 per minute after 60 minutes), but no other code calls it. It seems unused (EnemyStats.GetEvasionAndArmorPenetration).",
+  "The enemy data has a 'nuke protection' setting (Red Ghost, bosses, minibosses), but no code that reads it was found. The nuke rule above comes from the explosion's own code.",
+  "The nuke reach of 75 units assumes that nothing else resizes the explosion when it appears. bonk.wiki says 150, but that is the width of the blast, not its reach."
+ ],
+ "todo": []
+}

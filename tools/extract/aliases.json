@@ -1,0 +1,42 @@
+{
+ "Chests": [
+  "object",
+  "chest"
+ ],
+ "Charge Shrines": [
+  "object",
+  "charge-shrine"
+ ],
+ "Boss Curses": [
+  "object",
+  "boss-curse"
+ ],
+ "Leeching Crystals": [
+  "item",
+  "leeching-crystal"
+ ],
+ "Wisps": [
+  "enemy",
+  "wisp"
+ ],
+ "Goblins": [
+  "enemy",
+  "goblin"
+ ],
+ "boomboxes": [
+  "object",
+  "boombox"
+ ],
+ "hidden Banana": [
+  "object",
+  "banana"
+ ],
+ "Microwaves": [
+  "object",
+  "microwave"
+ ],
+ "present": [
+  "object",
+  "gift"
+ ]
+}
