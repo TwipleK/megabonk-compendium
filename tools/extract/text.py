@@ -9,6 +9,11 @@ for f in ('localization-assets-shared_assets_all','localization-string-tables-en
         t=o.read_typetree(); n=t.get('m_Name','')
         if 'm_Entries' in t: shared[n.removesuffix(' Shared Data')]=(t['m_TableCollectionNameGuidString'],{e['m_Id']:e['m_Key'] for e in t['m_Entries']})
         elif 'm_TableData' in t: tables[n.rsplit('_',1)[0]]={e['m_Id']:e['m_Localized'] for e in t['m_TableData']}
+# A string table can be named differently from its key table (Challenges / ChallengesForest), so match by ids
+for n,(g,ks) in shared.items():
+    if n not in tables:
+        best=max(tables,key=lambda t:len(set(tables[t])&set(ks)))
+        if set(tables[best])&set(ks): tables[n]=tables[best]
 json.dump({g:dict(table=n,text={str(i):[k,tables.get(n,{}).get(i)] for i,k in ks.items()}) for n,(g,ks) in shared.items()},open('/out/text.json','w'))
 names={}
 for fn in ('sharedassets0.assets','sharedassets1.assets','sharedassets2.assets','sharedassets4.assets','level1','level2','globalgamemanagers.assets'):
