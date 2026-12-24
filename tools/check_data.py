@@ -4,7 +4,7 @@ import collections, json, pathlib, re, sys
 root = pathlib.Path(__file__).parent.parent
 D = json.loads((root / "src/data.json").read_text())
 icons = {p.relative_to(root / "src/icons").with_suffix("").as_posix() for p in (root / "src/icons").rglob("*.*")}
-bad = []; err = lambda *a: bad.append(" ".join(map(str, a)))
+bad = []; bare = []; err = lambda *a: bad.append(" ".join(map(str, a)))
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower().replace("'", "")).strip("-")
 LISTS = dict(character="characters", weapon="weapons", tome="allTomes", item="items", quest="quests", challenge="challenges", map="maps", object="objects", enemy="enemies",
              stat="stats", status="status", powerup="powerups", rule="rules", shop="shop", hat="hats", skin="skins", music="music")
@@ -46,7 +46,8 @@ for t in E:
             elif [t, x["name"]] not in quests[x["quest"]]["unlocks"]: err("quest does not unlock back", w, x["quest"])
         if t not in ("stat", "rule", "music", "quest", "object"):
             i = x.get("icon") or (x["name"] if t in ("weapon", "tome", "item") else f"{t}/{x['name']}".replace('"', ""))
-            if i not in icons and t != "status" and w not in ("powerup/magnet", "powerup/gold", "powerup/silver", "powerup/xp"): err("no icon", w, i)
+            if i not in icons and t == "status": bare.append(x["name"])
+            elif i not in icons and w not in ("powerup/magnet", "powerup/gold", "powerup/silver", "powerup/xp"): err("no icon", w, i)
         elif x.get("icon") and x["icon"] not in icons: err("no icon", w, x["icon"])
 for q in D["quests"]:
     for t, n in q["unlocks"]: has(t, n, "quest " + q["id"])
@@ -64,6 +65,11 @@ for w in D["weapons"]:
     extra = {u[0] for u in w["upgrades"]} - set(w["stats"])
     if extra: err("upgrade not in stats", w["name"], extra)
     if set(w["stats"]) - {u[0] for u in w["upgrades"]} - {"Attack Speed"}: err("stat without upgrade", w["name"], set(w["stats"]) - {u[0] for u in w["upgrades"]})
+for w in D["weapons"]:
+    for k, v in w["base"]:
+        if v in ("0", "0%", "0 s"): err("zero base value", w["name"], k)
+for t, q in D["oldQuests"]:
+    if q not in quests: err("old quest wording without a quest", t)
 for m in D["maps"]:
     for s in m["stages"]:
         has("enemy", s["boss"], m["name"])
@@ -83,4 +89,5 @@ for l, k in (("weapon", "weapons"), ("tome", "allTomes"), ("item", "items")):
 if old["statOrder"] != D["statOrder"]: err("statOrder changed, old links would break")
 empty = collections.Counter(t for t in ("weapon", "quest", "enemy", "tome") for x in E[t].values() if not x.get("facts"))
 print(sum(map(len, E.values())), "entries,", sum(len(re.findall(r"\[\[", s)) for s in strings(D)), "links in texts. Without extra facts:", dict(empty))
+print("Status effects without a picture (the game has none):", len(bare))
 print("\n".join(bad) or "No gaps, no broken links."); sys.exit(bool(bad))

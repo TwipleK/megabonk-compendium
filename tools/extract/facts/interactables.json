@@ -11,12 +11,10 @@
    "count": "46 on Forest and Desert, 69 on Graveyard, times your chest amount stat",
    "effect": "Pay gold for a random item. The price goes up with every paid chest in the run.",
    "details": [
-    "Price = Chest price x (30 x 1.22^n + 35n + extra), rounded. n = paid chests opened this run. It does not reset between stages.",
+    "Price = Chest price x (30 x 1.22^n + 35n + extra), rounded. n is the number of paid chests opened this run. It does not reset between stages.",
     "Extra: +300 x (n - 10) above 10 chests, +550 x (n - 20) above 20, +1200 x (n - 30) above 30, +2400 x (n - 30) above 40, +4500 x (n - 30) above 50. All that apply are added together.",
     "Each chest spot has a 5% chance to hold a free chest instead.",
     "The turbo challenge uses a fixed 92 chests before the map multiplier. A challenge without items has no chests.",
-    "Item rarity at 0% Luck: Common 75.7%, Rare 16.2%, Epic 6.5%, Legendary 1.6%.",
-    "At 50% Luck: 68.5 / 18.8 / 9.6 / 3.1%. At 100%: 62.4 / 20.4 / 12.4 / 4.7%. At 200%: 52.5 / 22.0 / 17.1 / 8.4%.",
     "Rarities with no unlocked and unbanished item are skipped.",
     "The Key item gives a chance to open a chest for free: n / (n + 10), so 9.1% with 1 Key, 33% with 5, 50% with 10. A chest opened this way does not raise the price."
    ],
@@ -188,12 +186,11 @@
    "details": [
     "Leaving the circle drains the charge 4 times as fast as it fills.",
     "The 3 offers are always different stats, picked evenly from 28 stats.",
-    "Each offer rolls its own rarity. At 0% Luck: Common 75.1%, Uncommon 15.0%, Rare 7.5%, Epic 2.0%, Legendary 0.4%.",
-    "At 50% Luck: 67.1 / 17.2 / 11.0 / 3.7 / 1.0%. At 100%: 60.2 / 18.3 / 14.0 / 5.7 / 1.8%. At 200%: 48.8 / 19.0 / 18.6 / 9.7 / 4.0%.",
+    "Each offer rolls its own rarity. Luck helps, see the table.",
     "Rarity multiplies the value: Uncommon x1.2, Rare x1.4, Epic x1.6, Legendary x2.",
     "0.8% of Charge Shrines are golden. All 3 offers are then Legendary.",
     "Wrench: +7.5% reward value and 4% less charge time per copy. The charge time never drops below 0.2 seconds.",
-    "Beacon: charged shrines get a healing zone with a radius of 8 + 2n that heals every 0.5 seconds.",
+    "Beacon: charged shrines get a healing zone with a radius of 10 m, plus 2 m for each further Beacon, that heals every 0.5 seconds.",
     "You can decline the offer.",
     "The Chaos Tome quest needs every Charge Shrine on all 3 stages, each charged without leaving the circle."
    ],
@@ -546,17 +543,17 @@
    "evidence": "SpawnInteractables.SpawnOther; InteractableCharacterFight.Interact, SpawnEnemy, OnEnemyDied; EnemyData Bandit"
   },
   {
-   "name": "Desert graves and Skeleton King statue",
+   "name": "Desert graves and skeleton statue",
    "kind": "secret",
    "maps": [
     "Desert"
    ],
    "count": "4 graves and 1 statue, only as Calcium on tier 2 or higher",
-   "effect": "Beat 4 grave ghosts and then the Skeleton King to unlock Graveyard.",
+   "effect": "Beat 4 grave ghosts and then Calcium's Dad to unlock Graveyard.",
    "details": [
     "Only the first grave is there at the start. Each ghost you beat makes the next one appear, and the statue comes last. An arrow shows the way.",
     "The ghosts are a Ghost, a Black Ghost, a Purple Ghost and a Red Ghost, each 2.5 times as big and with 100 times the health.",
-    "The Skeleton King has 65 times his normal health."
+    "Calcium's Dad has 65 times his normal health here."
    ],
    "unlocks": [
     "a_graveyard"

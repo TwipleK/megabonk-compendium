@@ -886,7 +886,7 @@
   ],
   "chests": [
    {
-    "text": "Price with n chests bought this run = 30 x 1.22^n + 35 x n, times your Chest Price stat. Past 10 chests add 300 x (n - 10), past 20 add 550 x (n - 20), past 30 add 1,200 x (n - 30), past 40 add 2,400 x (n - 30), past 50 add 4,500 x (n - 30).",
+    "text": "A Chest costs more with every one you buy, see the table. Your Chest Price stat multiplies it.",
     "evidence": "MoneyUtility.GetChestPrice, IncreaseChestPrice, OnNewRun"
    },
    {
@@ -918,7 +918,7 @@
     "evidence": "MoneyUtility.GetChestPrice, IncreaseChestPrice, OnNewRun"
    },
    {
-    "text": "Shady Guy price = 30 x 1.22^(0.65 x n) x stage number x Chest Price, then x1, 2, 4 or 8 for Common, Rare, Epic, Legendary.",
+    "text": "Shady Guy price with n chests bought = 30 x 1.22^(0.65 x n) x stage number x Chest Price, then x1, 2, 4 or 8 for Common, Rare, Epic, Legendary.",
     "evidence": "MoneyUtility.GetShadyguyPrice, GetItemPriceShadyGuy"
    }
   ],
@@ -1181,7 +1181,7 @@
  },
  "quests": {
   "skeletonKills": {
-   "text": "Counts 6 enemies: Skeleton, Golden Skeleton, XP Skeleton, Armored Skeleton, Dusty Skeleton and Dusty Armored Skeleton. The Skeleton King does not count.",
+   "text": "Counts 6 enemies: Skeleton, Golden Skeleton, XP Skeleton, Armored Skeleton, Dusty Skeleton and Armored Dusty Skeleton. Calcium's Dad does not count.",
    "evidence": "StatTrackingUtility.cctor; TrackStats.OnEnemyDied"
   },
   "goblinKills": {
@@ -1245,7 +1245,7 @@
    "evidence": "AchievementTracker.OnPotBroken"
   },
   "a_graveyard": {
-   "text": "Works on tier 2 and tier 3, on every stage. As Calcium, open the 4 graves in the Desert one after another and kill the ghost of each. The next one appears after each kill. Then touch the statue and kill the Skeleton King.",
+   "text": "Works on tier 2 and tier 3, on every stage. As Calcium, open the 4 graves in the Desert one after another and kill the ghost of each. The next one appears after each kill. Then touch the statue and kill Calcium's Dad.",
    "evidence": "EffectManager.OnMapGenerationComplete; InteractableDesertGrave.OnEnemyDied; InteractableSkeletonKingStatue.OnEnemyDied"
   },
   "a_holyBook": {

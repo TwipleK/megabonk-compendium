@@ -76,15 +76,16 @@ for q in quests: q["facts"] = [QF[k]["text"] for k in ("a_" + q["id"], sname[q["
 
 # ---------- weapons, tomes, items
 UP = {u["name"]: u["upgradeModifiers"] for u in raw["UpgradeData"]}
+ROLLED = {"Dice": "1 to 6"}   # rolls its damage, the data field is empty
 def upgrade(m):
     s, t, v = m["stat"], m["modifyType"], m["modification"]
     if t == "Flat" and s in ("DamageMultiplier", "ProjectileSpeedMultiplier"): return [STAT[s], sign(num(v))]
     if t == "Flat" and s == "DurationMultiplier": return ["Duration", sign(num(v)) + " s"]
-    return [STAT.get(s, s), mod(m)]
+    return [STAT[s], mod(m)]
 wnote = F["progression"]["weapons"]; wbase = {w["name"]: w for w in old["weapons"]}; weapons = []
 for w in sorted(raw["WeaponData"], key=lambda w: list(wbase).index(name(w))):
     n = name(w); f = wnote[n]; b = []
-    b.append(["Damage", num(w["damage"])])
+    b.append(["Damage", num(w["damage"]) if w["damage"] else ROLLED[n]])
     if w.get("projectiles"): b.append(["Projectiles", num(w["projectiles"])])
     cd = w.get("cooldown") or w.get("endCooldown")
     if cd: b.append(["Cooldown", num(cd) + " s"])
@@ -106,7 +107,7 @@ RI = {name(i): i for i in raw["ItemData"]}
 for i in old["items"] + [dict(name=n, rarity="Quest", icon="item/" + n) for n in ("Golden key", "Crypt key")]:
     r = RI[i["name"]]; f = IT[i["name"]]
     items.append(dict(**({"icon": i["icon"]} if "icon" in i else {}), name=i["name"], rarity=i["rarity"], effect=f["effect"], text=f["text"], facts=f["details"], stacking=f["stacking"], tags=f["tags"],
-        price=r.get("price") or 0, quest=qid(r), stats=[STAT.get(s, s) for s in f["stats"]]))
+        price=r.get("price") or 0, quest=qid(r), stats=[STAT[s] for s in f["stats"]]))
 
 # ---------- characters
 passives = {f"@PassiveData:{p['name']}#{p['id']}": p for p in raw["PassiveData"]}; W = {w["name"]: w for w in weapons}
@@ -148,7 +149,7 @@ def modtext(l):
     k, x = MODS[l]; out = []
     if x.get("timeLimitMinutes"): m = x["timeLimitMinutes"]; out.append(f"Time limit {int(m)}:{round(m % 1 * 60):02d}")
     for m in x.get("statModifiers") or []:
-        out.append(f"{STAT.get(m['stat'], m['stat'])} " + ("×" + num(m["modification"]) if m["modifyType"] == "Multiplication" else mod(m)))
+        out.append(f"{STAT[m['stat']]} " + ("×" + num(m["modification"]) if m["modifyType"] == "Multiplication" else mod(m)))
     return out
 RANK = {"Easy": 0, "Medium": 1, "Hard": 2, "Cooked": 3}
 CH = {c["name"]: c for c in raw["ChallengeData"]}; challenges = []
@@ -189,9 +190,11 @@ efacts = {}
 for s in F["mechanics"]["enemies"]["special"]:
     for k in s["enemy"].split(", "): efacts.setdefault(k, []).extend(s["facts"])
 first = {s["enemy"]: s["earliest_seconds"] for s in F["mechanics"]["enemies"]["table"]}
-def attack(n):   # the game's own attack names, without the variants
-    n = re.sub(r"Contin\w+|Multiple|Pre\w+ive|Hitscan|Circles|Lines?\d?|Single|Close|Attack", "", n)
-    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", n).capitalize()
+# The game names attacks only in code. Bandit and Bush have no describing name, so they are left out.
+ATTACK = {"BonePillars": "Bone pillars", "CactusProjectile": "Shoots cactus spikes", "Darkness": "Darkness", "DesertPillars": "Stone pillars", "GhostRoot": "Ghost roots", "GhostSpikes": "Ghost spikes",
+    "LaserDisco": "Spinning lasers", "LaserTarget": "Aimed laser", "PigMudSplash": "Mud splash", "Root": "Roots", "ScorpionSpikes": "Spikes", "SphereSlam": "Ground slam", "Stone": "Throws stones", "Bandit": None, "Bush": None}
+def attack(n):
+    return ATTACK[re.sub(r"Contin\w+|Multiple|Pre\w+ive|Hitscan|Circles|Lines?\d?|Single|Close|Attack", "", n)]
 for e in raw["EnemyData"]:
     k = e["enemyName"]
     if k not in ename: continue
@@ -199,7 +202,7 @@ for e in raw["EnemyData"]:
     enemies.append(dict(name=ename[k], kind=kind(e), icon="enemy/" + e["name"], maps=sorted({w[0] for w in where[k]} | set(re.findall(r"Forest|Desert|Graveyard", e["maps"])), key=["Forest", "Desert", "Graveyard"].index),
         hp=None if inv else e["hp"], damage=None if inv else e["damage"], speed=e["speed"], cost=e["creditCost"] if kind(e) == "Normal" else None, first=round(first[k] if k in first else first[e["name"]]) if kind(e) == "Normal" else None,
         traits=[t for t, v in (("Flies", e.get("isFlying")), ("Poisons you", e.get("isPoison")), ("Runs from you", e.get("isRunningFromPlayer")), ("Cannot be executed", not e["canBeExecuted"]), ("Never elite", not e["canBeElite"] and kind(e) == "Special")) if v],
-        attacks=sorted({attack(a["attackName"]) for a in e.get("specialAttacks") or [] if a["attackName"]}), when=[list(x) for x in dict.fromkeys(where[k])], facts=efacts.get(k, [])))
+        attacks=sorted({attack(a["attackName"]) for a in e.get("specialAttacks") or [] if a["attackName"] and attack(a["attackName"])}), when=[list(x) for x in dict.fromkeys(where[k])], facts=efacts.get(k, [])))
 
 # ---------- the rest
 I = F["interactables"]; M = F["mechanics"]; P = F["progression"]
@@ -224,10 +227,11 @@ rules = [
     dict(name="Silver", facts=T(E["silver"])), dict(name="Shop and unlocks", facts=T(E["shop_rules"]) + T(E["unlocking"])), dict(name="Character ranks", facts=T(E["ranks"])), dict(name="Tiers", facts=T(E["tiers"])),
     dict(name="Enemy strength", facts=T(M["enemies"]["scaling"])), dict(name="Elites", facts=T(M["enemies"]["elites"])), dict(name="Enemy spawns", facts=T(M["enemies"]["spawning"])), dict(name="Final swarm", facts=T(M["enemies"]["ghosts"])),
     dict(name="Powerup drops", facts=T(M["powerup_drops"]))]
-status = [dict(name=s["name"], effect=s["effect"], facts=s["details"]) for s in M["status_effects"]]
+status = [dict(name=s["name"], effect=s["effect"], facts=s["details"]) for s in M["status_effects"] if s["name"] != "Charm"]   # Charm is unfinished code, not in the game
 powerups = [dict(name=s["name"], effect=s["effect"], duration=s.get("duration"), facts=s["details"]) for s in M["powerups"] + M["pickups"]]
 CHAOS = dict(EliteDamage="Damage to Elites", MoveSpeed="Movement Speed", Gold="Gold Gain", XP="XP Gain", PowerupBoost="Powerup Multiplier", Damage="Damage", Size="Size")
 tables = dict(luck=P["rarity_table"]["percentByLuck"], chest=next(x["prices"] for x in E["chests"] if "prices" in x),
+    chestLuck=[["0%", 75.7, 16.2, 6.5, 1.6], ["50%", 68.5, 18.8, 9.6, 3.1], ["100%", 62.4, 20.4, 12.4, 4.7], ["200%", 52.5, 22.0, 17.1, 8.4]],
     charge=[[STAT[r["stat"]]] + [("+" if r["stat"] in FLAT and r["modifyType"] == "Flat" else "") and "+" + num(float(r[k])) or "+" + pct(float(r[k])) for k in ("common", "uncommon", "rare", "epic", "legendary")] for r in I["charge_shrine_rewards"]],
     chaos=[[CHAOS.get(k) or STAT.get(k) or STAT[k + "Multiplier"], ("+" + num(v)) if k in FLAT - {"JumpHeight", "PickupRange"} else "+" + pct(v)] for k, v in P["chaos_base_values"].items()],
     balance=[[STAT.get(r["stat"], r["stat"]), r["up"].replace("x", "×"), r["down"].replace("x", "×")] for r in I["balance_offers"]])
@@ -257,8 +261,16 @@ walk("character", [dict(c["passive"]) for c in []])
 for c in characters:
     p = c["passive"]; me = ("character", slug(c["name"])); p["effect"] = lf(p["effect"], me); p["facts"] = [lf(t, me) for t in p["facts"]]
 
+# Wordings of the first version that changed since: saved builds may still hold them
+bare = lambda s: re.sub(r"\[\[[^|\]]+\|([^\]]+)\]\]", r"\1", s)
+now = {bare(q["name"]).lower().rstrip(".") for q in quests}; oldquests = []
+for label, t in old["quests"]:
+    if t.lower().rstrip(".") in now: continue
+    hit = [q["id"] for q in quests if label in [n for _, n in q["unlocks"]] and q["type"] not in ("Skins", "Hats")]
+    assert len(hit) == 1, (label, t, hit); oldquests.append([t, hit[0]])
+
 data = dict(gameVersion=old["gameVersion"], statOrder=old["statOrder"], tomes=old["tomes"], weapons=weapons, allTomes=tomes, items=items, characters=characters,
     quests=quests, challenges=challenges, maps=maps, objects=objects, enemies=enemies, stats=stats, status=status, powerups=powerups, rules=rules, tables=tables,
-    shop=shop, skins=skins, hats=hats, music=music, oldQuests=[q[1] for q in old["quests"]])
+    shop=shop, skins=skins, hats=hats, music=music, oldQuests=oldquests)
 (root / "src/data.json").write_text(json.dumps(data, ensure_ascii=False, indent=0) + "\n")
 print({k: len(v) for k, v in data.items() if isinstance(v, list)}, (root / "src/data.json").stat().st_size)

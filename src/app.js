@@ -30,7 +30,7 @@ const title=e=>e.t=='quest'?plain(e.name):e.name,heading=e=>e.t=='quest'&&e.unlo
 
 /* ---------- weapon matcher and the build next to it ---------- */
 const VIEWS=[['weapons','Weapons'],['characters','Characters'],['items','Items'],['tomes','Tomes'],['builds','Builds'],['quests','Quests'],['challenges','Challenges'],['maps','Maps'],['enemies','Enemies'],['stats','Stats'],['shop','Shop'],['skins','Skins']];
-let S=new Set,B=new Set,C='',mode='all',seen=false,view='',found='',qtype='All';
+let S=new Set,B=new Set,C='',mode='all',seen=false,view='',found='',qtype='All',dirty=false,drawn='';
 const tog=(s,x)=>s.has(x)?s.delete(x):s.add(x);
 function readBuild(h){const p=new URLSearchParams(h),l=k=>(p.get(k)||'').split(',');
  S=new Set(l('s').filter(x=>D.statOrder.includes(x)));B=new Set(l('w').filter(x=>by[x]));C=CH[p.get('c')]?p.get('c'):'';mode=p.get('m')=='any'?'any':'all'}
@@ -39,10 +39,10 @@ function buildHash(){const p=new URLSearchParams;if(S.size)p.set('s',[...S]);if(
 function fits(w){const b=[...B].map(n=>by[n].stats);return b.length>0&&!B.has(w.name)&&D.statOrder.every(s=>w.stats.includes(s)||!b.every(x=>x.includes(s)))}
 function draw(){
  $('all').setAttribute('aria-pressed',mode=='all');$('any').setAttribute('aria-pressed',mode=='any');
- $('stats').innerHTML=D.statOrder.map(s=>`<button class="stat" data-s="${s}" aria-pressed="${S.has(s)}" data-n="${D.tomes[s]||''}">${sic(s)}<span>${s}</span></button>`).join('');
+ $('statpick').innerHTML=D.statOrder.map(s=>`<button class="stat" data-s="${s}" aria-pressed="${S.has(s)}" data-n="${D.tomes[s]||''}">${sic(s)}<span>${s}</span></button>`).join('');
  const sel=[...S],m=W.filter(w=>!sel.length||(mode=='all'?sel.every(s=>w.stats.includes(s)):sel.some(s=>w.stats.includes(s))));
  $('mode').classList.toggle('off',S.size<2);
- $('count').textContent=`${m.length} weapons`;
+ if(view=='weapons')say(`${m.length} weapons`);
  $('weps').innerHTML=m.map(w=>`<div class="wt"><button class="wep${fits(w)?' fit':''}" data-w="${w.name}" aria-pressed="${B.has(w.name)}" data-n="${w.name}" aria-description="${fits(w)?'Full match. ':''}${w.stats.join(', ')}">${img(w.name)}<span>${w.name}</span></button><a class="inf" href="#${w.key}" aria-label="About ${w.name}">i</a></div>`).join('')||'<p class="empty">No matches</p>';
  const b=[...B];let h=`<div class="bhead"><h2>Your build</h2>${b.length||C?'<span class="acts"><button class="link" id="save">Save</button><button class="link" id="clear">Clear</button></span>':''}</div>`;
  h+=`<button class="who1" id="who">${C?`${img('character/'+C)}<b>${C}</b>`:'<span class="slot">+</span>Character'}</button>`;
@@ -53,6 +53,7 @@ function draw(){
    .map(([s,u])=>`<div class="row${u.length==b.length?' full':''}" title="${D.tomes[s]||'No tome'}">${sic(s)}<b>${s}</b><span class="who">${u.length<b.length&&u.length<4?u.map(n=>img(n,n)).join(''):''}</span><span class="n">${u.length}/${b.length}</span></div>`).join('')}
  $('build').innerHTML=h;jump();
  if(view=='weapons'&&!$('detail').open)setHash(buildHash())}
+const say=t=>{if($('count').textContent!=t)$('count').textContent=t};
 const jump=()=>{$('jump').hidden=seen||!B.size||view!='weapons';$('jump').textContent=`Your build (${B.size})`};
 
 /* ---------- lists ---------- */
@@ -90,8 +91,9 @@ const PAGE={
   return head('Stats')+g(D.stats.filter(x=>pic(x)&&!f(x)))+sec('More player stats',g(D.stats.filter(x=>!pic(x)&&!f(x))))+sec('Enemies and the map',g(D.stats.filter(f)))+sec('How it works',D.rules.map(r=>`<details class="panel rule" id="r-${r.slug}"><summary>${r.name}</summary>${list(r.facts)}${extra(r)}</details>`).join(''))+sec('Powerups and pickups',cards(D.powerups))+sec('Status effects',cards(D.status))},
  shop:()=>head('Shop')+cards(D.shop)+groups(D.music,e=>e.group=='Other'?'Other music':`${e.group} music`,l=>`<ul class="panel songs">${l.map(m=>`<li>${esc(m.name)}${m.boss?'<span>Boss</span>':''}</li>`).join('')}</ul>`),
  skins:()=>head('Hats and skins')+sec('Hats',`<div class="panel weps">${D.hats.map(e=>tile(e)).join('')}</div>`)+D.characters.map(c=>sec(c.name,`<div class="panel weps">${c.skins.map(s=>tile(get('skin',s),get('skin',s).label)).join('')}</div>`)).join('')};
+const luckTable=()=>table(['Luck','Common','Uncommon','Rare','Epic','Legendary'],Object.entries(D.tables.luck).map(([l,v])=>[l,...Object.values(v).map(x=>x.toFixed(1)+'%')])),chestTable=()=>table(['Luck','Common','Rare','Epic','Legendary'],D.tables.chestLuck.map(([l,...v])=>[l,...v.map(x=>x.toFixed(1)+'%')]));
 function extra(r){
- if(r.name=='Level-ups')return '<h3>Rarity by Luck</h3>'+table(['Luck','Common','Uncommon','Rare','Epic','Legendary'],Object.entries(D.tables.luck).map(([l,v])=>[l,...Object.values(v).map(x=>x.toFixed(1)+'%')]));
+ if(r.name=='Level-ups')return '<h3>Rarity by Luck</h3>'+luckTable();
  if(r.name=='Gold and chests')return '<h3>Chest price</h3>'+table(['Chests bought','Gold'],Object.entries(D.tables.chest).map(([n,g])=>[n,g.toLocaleString('en')]));
  return ''}
 
@@ -100,23 +102,23 @@ const REV={};// who mentions what
 for(const e of all){const s=JSON.stringify([e.name,e.effect,e.facts,e.stacking,e.passive]);for(const m of s.matchAll(LK))if(m[1]!=e.key)(REV[m[1]]??=new Set).add(e)}
 const refs=(e,f)=>[...REV[e.key]||[]].filter(f);
 const block=(h,x)=>x?`<h3>${h}</h3>${x}`:'';
-const grid=r=>`<dl class="grid">${r.filter(x=>x&&x[1]!=null&&x[1]!=='').map(([k,v,n])=>`<div><dt>${k}</dt><dd>${v}${n?`<small>${n}</small>`:''}</dd></div>`).join('')}</dl>`;
+const grid=r=>`<dl class="grid">${r.filter(x=>x&&x[1]!=null&&x[1]!=='').map(([k,v,n])=>`<div><dt>${k}</dt><dd>${v}${n?`<small${/^-/.test(n)?' class="neg"':''}>${n}</small>`:''}</dd></div>`).join('')}</dl>`;
 const howto=e=>{if(e.rarity=='Quest')return '';const q=quest(e.quest);return block('How to unlock',(q?`<a class="panel item" href="#${q.key}"><img src="${I['ui/Quests']}" alt=""><div><b>${esc(title(q))}</b><span>${q.difficulty} quest, gives ${q.silver} silver</span></div></a>`:'<p>Available from the start.</p>')+(e.price?`<p class="cost">${img('ui/Silver')}Costs ${e.price} silver${q?' once the quest is done':''}</p>`:''))};
 const BODY={
  character:e=>`<p class="lead">${esc(e.desc)}</p>${block('Starts with',chips('weapon',[e.weapon]))}<h3>Passive: ${esc(e.passive.name)}</h3><div class="with">${img('passive/'+e.name)}<p>${rich(e.passive.effect)}</p></div>${list(e.passive.facts)}${block('Start stats',grid(e.start.map(([s,v,t])=>[`<a class="ln" href="#stat/${slug(s)}">${s}</a>`,t||v,t?v:'']))+'<p class="hint">Everything else starts at the normal value.</p>')}
   ${Object.entries(e.fit.scale).map(([s,l])=>block(`Weapons that use ${s}`,chips('weapon',l))).join('')}${block(`Weapons that scale like ${e.weapon}`,chips('weapon',e.fit.share))}${e.fit.passiveTomes.length?block('Tomes for the passive',chips('tome',e.fit.passiveTomes)):''}${block(`Tomes for ${e.weapon}`,chips('tome',e.fit.weaponTomes))}
-  <p><button class="btn" data-plan="${esc(e.name)}">Start a build</button></p>${howto(e)}${e.visible?`<p>Shows up in the character list after ${e.visible} quests.</p>`:''}${block('Skins',chips('skin',e.skins))}`,
+  <p class="act"><button class="btn" data-plan="${esc(e.name)}">Start a build</button></p>${howto(e)}${e.visible?`<p>Shows up in the character list after ${e.visible} quests.</p>`:''}${block('Skins',chips('skin',e.skins))}`,
  weapon:e=>`<p class="lead">${esc(e.desc)}</p>${e.effect?`<p>${rich(e.effect)}</p>`:''}${list(e.facts)}<p><button class="btn" data-add="${esc(e.name)}">${B.has(e.name)?'Remove from build':'Add to build'}</button></p>${block('At level 1',grid(e.base))}${block('Upgrades',grid(e.upgrades.map(([s,v])=>[s,v]))+'<p class="hint">Values are for a Common upgrade. Legendary gives twice as much.</p>')}${block('Tomes that help',chips('tome',D.statOrder.filter(s=>e.stats.includes(s)&&D.tomes[s]).map(s=>D.tomes[s])))}${block('Characters',chips('character',D.characters.filter(c=>c.weapon==e.name||Object.values(c.fit.scale).flat().includes(e.name)).map(c=>c.name)))}${howto(e)}`,
  tome:e=>{const w=W.filter(w=>w.stats.includes(e.stat));return `${e.name=='Chaos Tome'?'<p class="lead">Raises a random stat each time.</p>'+block('What it can roll',table(['Stat','Base value'],D.tables.chaos)):grid([['Per level',e.perLevel],['Stat',get('stat',e.stat)?`<a class="ln" href="#stat/${slug(e.stat)}">${e.stat}</a>`:e.stat]])}${list(e.facts)}${w.length?block(w.length==W.length?'Weapons':'Weapons that scale with it',w.length==W.length?'<p>Every weapon scales with it.</p>':chips('weapon',w.map(x=>x.name))):''}${block('Characters',chips('character',D.characters.filter(c=>c.fit.passiveTomes.includes(e.name)||c.fit.weaponTomes.includes(e.name)&&w.length<W.length).map(c=>c.name)))}${howto(e)}`},
- item:e=>`<p class="lead">${rich(e.effect)}</p>${list(e.facts)}${block('More copies',e.stacking&&e.rarity!='Quest'?`<p>${rich(e.stacking)}</p>`:'')}${block('Text in the game',e.text?`<p class="quote">${esc(e.text)}</p>`:'')}${howto(e)}`,
+ item:e=>`<p class="lead">${rich(e.effect)}</p>${list(e.facts)}${block('More copies',e.stacking&&e.rarity!='Quest'?`<p>${rich(e.stacking)}</p>`:'')}${/\dn\b|\bn\b/.test(plain([e.stacking,...e.facts].join(' ')))?'<p class="hint">n is how many copies you have.</p>':''}${block('Text in the game',e.text?`<p class="quote">${esc(e.text)}</p>`:'')}${howto(e)}`,
  quest:e=>`${heading(e)!=title(e)||/\[\[/.test(e.name)?`<p class="lead">${rich(e.name)}</p>`:''}${list(e.facts)}${block('Unlocks',e.unlocks.length?`<div class="chips">${e.unlocks.map(u=>chip(...u)).join('')}</div>`:'<p>Only silver.</p>')}${grid([['Difficulty',e.difficulty],['Silver',e.silver]])}`,
  challenge:e=>`${e.desc?`<p class="lead">${esc(e.desc)}</p>`:''}${list(e.rules)}${grid([['Map',`<a class="ln" href="#map/${slug(e.map)}">${e.map}</a>`],['Tier',e.tier],['To win',e.win],['Difficulty',e.difficulty],['Silver for the first win',e.silver],['Silver in the run',e.mult+'×']])}${e.needs?`<p>Opens after ${many(e.needs,'challenge')} on this map and tier.</p>`:''}${e.by?`<p class="hint">Idea by ${esc(e.by)}</p>`:''}`,
  map:e=>`<p class="lead">${esc(e.desc)}</p>${list(e.facts)}${block('Stages',`<div class="stages">${e.stages.map((s,i)=>stage(e,s,i)).join('')}</div>`)}${block('Enemies',chips('enemy',D.enemies.filter(x=>x.maps.includes(e.name)).map(x=>x.name)))}${block('Shrines and objects',chips('object',D.objects.filter(x=>x.maps.includes(e.name)).map(x=>x.name)))}${block('Challenges',`<div class="chips">${D.challenges.filter(c=>c.map==e.name).map(c=>`<a class="chip" href="#${c.key}">${pic(c)}<span>${esc(c.name)} ${c.tier}</span></a>`).join('')}</div>`)}${howto(e)}${block('Music',`<p>${e.music.map(esc).join(', ')}</p>`)}`,
- object:e=>`<p class="lead">${rich(e.effect)}</p>${list(e.facts)}${e.name=='Charge Shrine'?block('Possible rewards',table(['Stat','Common','Uncommon','Rare','Epic','Legendary'],D.tables.charge)):''}${e.name=='Shrine of Balance'?block('Possible trades',table(['Stat','Better','Worse'],D.tables.balance)):''}${grid([['Maps',e.maps.map(m=>`<a class="ln" href="#map/${slug(m)}">${m}</a>`).join(', ')],['How many',rich(e.count)]])}`,
+ object:e=>`<p class="lead">${rich(e.effect)}</p>${list(e.facts)}${e.name=='Charge Shrine'?block('Possible rewards',table(['Stat','Common','Uncommon','Rare','Epic','Legendary'],D.tables.charge))+block('Rarity by Luck',luckTable()):''}${e.name=='Chest'?block('Item rarity by Luck',chestTable())+block('Price',table(['Chests bought','Gold'],Object.entries(D.tables.chest).map(([n,g])=>[n,g.toLocaleString('en')]))):''}${e.name=='Shrine of Balance'?block('Possible trades',table(['Stat','Better','Worse'],D.tables.balance)):''}${grid([['Maps',e.maps.map(m=>`<a class="ln" href="#map/${slug(m)}">${m}</a>`).join(', ')],['How many',rich(e.count)]])}`,
  enemy:e=>`${grid([['HP',e.hp?e.hp.toLocaleString('en'):'Cannot be killed'],['Damage',e.damage??'Kills at once'],['Speed',e.speed],['First appears',e.first==null?null:e.first<1?'From the start':'After '+mins(e.first/60)],['Spawn cost',e.cost]])}<p class="hint">Base values. They grow with time, stage, tier and Difficulty.</p>${e.traits.length?list(e.traits):''}${list(e.facts)}${block('Special attacks',e.attacks.length?`<p>${e.attacks.map(esc).join(', ')}</p>`:'')}${block('Where',e.maps.length?`<div class="chips">${e.maps.map(m=>chip('map',m)).join('')}</div>`:'')}${list(where(e))}`,
- stat:e=>`${grid([['Starts at',e.base],['Limit',e.cap]])}${list(e.facts)}${block('Tome',STOME[e.name]?chips('tome',[STOME[e.name]]):'')}${e.scale?block('Weapons',W.every(w=>w.stats.includes(e.name))?'<p>Every weapon scales with it.</p>':chips('weapon',W.filter(w=>w.stats.includes(e.name)).map(w=>w.name))):''}${block('Items',(l=>l.length?chips('item',l):'')(D.items.filter(i=>i.stats.includes(e.name)).map(i=>i.name)))}${block('Characters',(l=>l.length?chips('character',l):'')(D.characters.filter(c=>c.passive.stats.includes(e.name)||c.start.some(s=>s[0]==e.name&&!s[1].startsWith('-'))).map(c=>c.name)))}`,
+ stat:e=>`${grid([['Starts at',e.base],['Limit',e.cap]])}${list(e.facts)}${e.name=='Luck'?block('Upgrades and shrines',luckTable())+block('Items from chests',chestTable()):''}${block('Tome',STOME[e.name]?chips('tome',[STOME[e.name]]):'')}${e.scale?block('Weapons',W.every(w=>w.stats.includes(e.name))?'<p>Every weapon scales with it.</p>':chips('weapon',W.filter(w=>w.stats.includes(e.name)).map(w=>w.name))):''}${block('Items',(l=>l.length?chips('item',l):'')(D.items.filter(i=>i.stats.includes(e.name)).map(i=>i.name)))}${block('Characters',(l=>l.length?chips('character',l):'')(D.characters.filter(c=>c.passive.stats.includes(e.name)||c.start.some(s=>s[0]==e.name&&!s[1].startsWith('-'))).map(c=>c.name)))}`,
  status:e=>`<p class="lead">${rich(e.effect)}</p>${list(e.facts)}`,powerup:e=>`<p class="lead">${rich(e.effect)}</p>${grid([['Lasts',e.duration]])}${list(e.facts)}`,rule:e=>list(e.facts)+extra(e),
- shop:e=>`<p class="lead">${esc(e.desc)}</p>${e.prices.length>1?`<p>${rich(e.gives)}</p>`:''}${list(e.facts)}${block('Price in silver',table(['Level','Price','Total'],e.prices.map((p,i)=>[i+1,p,e.prices.slice(0,i+1).reduce((a,b)=>a+b).toLocaleString('en')])))}${howto(e)}${e.name=='Tome Slots'||e.name=='Weapon Slots'?`<p>The second slot needs its own quest: ${rich(quest(e.name=='Tome Slots'?'tomeSlots2':'weaponSlots2').name)}.</p>`:''}`,
+ shop:e=>`<p class="lead">${esc(e.desc)}</p>${e.prices.length>1?`<p>${rich(e.gives)}</p>`:''}${list(e.facts)}${block('Price in silver',table(['Level','Price','Total'],e.prices.map((p,i)=>[i+1,p,e.prices.slice(0,i+1).reduce((a,b)=>a+b).toLocaleString('en')])))}${howto(e)}${e.name=='Tome Slots'||e.name=='Weapon Slots'?`<p class="act">The second slot needs its own quest: ${rich(quest(e.name=='Tome Slots'?'tomeSlots2':'weaponSlots2').name)}.</p>`:''}`,
  hat:e=>`<p class="lead">${esc(e.desc)}</p>${howto(e)}`,skin:e=>`<div class="chips">${chip('character',e.character)}</div>${howto(e)}`,music:e=>`<p>${e.group} music${e.boss?', boss fight':''}. You can pick it with the <a class="ln" href="#shop/boombox">Boombox</a>.</p>`};
 const where=e=>Object.entries(e.when.reduce((o,[m,s,t])=>((o[`${t} on ${m}`]??=new Set).add(s),o),{})).map(([k,s])=>{const l=[...s].sort();return get('map',k.split(' on ')[1]).stages.length<2?k:`${k}, stage${l.length>1?'s':''} ${l.join(', ').replace(/, (\d)$/,' and $1')}`});
 const SUB={character:()=>'Character',weapon:()=>'Weapon',tome:()=>'Tome',item:e=>`<span class="${e.rarity}">${e.rarity}</span> item`,quest:()=>'Quest',challenge:e=>`Challenge, ${e.map} tier ${e.tier}`,map:()=>'Map',object:e=>({shrine:'Shrine',quest:'Quest find',secret:'Secret',event:'Event'}[e.kind]||'Map object'),enemy:e=>e.kind=='Normal'?'Enemy':e.kind=='Special'?'Special enemy':e.kind,stat:()=>'Stat',status:()=>'Status effect',powerup:e=>e.duration?'Powerup':'Pickup',rule:()=>'How it works',shop:()=>'Shop',hat:()=>'Hat',skin:e=>`${e.character} skin`,music:()=>'Music'};
@@ -133,28 +135,34 @@ function search(q){const w=norm(q).split(/\s+/).filter(Boolean),full=w.join(' ')
  return all.filter(e=>w.every(x=>e.hay.includes(x))).map(e=>[e.nm==full?0:e.nm.startsWith(full)?1:(' '+e.nm).includes(' '+full)?2:w.every(x=>e.nm.includes(x))?3:4,e]).sort((a,b)=>a[0]-b[0])}
 const open=new Set;
 function results(){const r=search(found),g={};for(const [s,e] of r)(g[e.t]??=[s,[]])[1].push(e);
- const n=r.length;return `<div class="head"><h1>${n?many(n,'result'):'Nothing found'}</h1></div>`+(n?Object.entries(g).sort((a,b)=>a[1][0]-b[1][0]).map(([t,[,l]])=>sec(TYPES[t][0],cards(open.has(t)?l:l.slice(0,6))+(l.length>6&&!open.has(t)?`<button class="link all" data-all="${t}">Show all ${l.length}</button>`:''))).join(''):'<p class="empty">Try fewer or shorter words.</p>')}
+ const n=r.length;say(n?many(n,'result'):'Nothing found');return `<div class="head"><h1>${n?many(n,'result'):'Nothing found'}</h1></div>`+(n?Object.entries(g).sort((a,b)=>a[1][0]-b[1][0]).map(([t,[,l]])=>sec(TYPES[t][0],cards(open.has(t)?l:l.slice(0,6))+(l.length>6&&!open.has(t)?`<button class="link all" data-all="${t}">Show all ${l.length}</button>`:''))).join(''):'<p class="empty">Try fewer or shorter words.</p>')}
 
 /* ---------- which page is open: the address decides, so Back and links work ---------- */
 const setHash=h=>{try{history.replaceState(history.state,'',h||location.pathname+location.search)}catch{}};
 let base='';
-function show(v){view=v;
- $('weapons').hidden=v!='weapons';$('builds').hidden=v!='builds';$('page').hidden=v=='weapons'||v=='builds';
+const spot=a=>{if(!a||a==document.body||a.closest('dialog'))return '';const k=['data-view','data-qt','data-s','data-w','data-pick','href'].find(k=>a.hasAttribute(k)),b=a.closest('[id]');return k&&b&&b!=a?`#${b.id} [${k}="${CSS.escape(a.getAttribute(k))}"]`:''};
+function show(v){const f=spot(document.activeElement);view=v;
+ $('v-weapons').hidden=v!='weapons';$('v-builds').hidden=v!='builds';$('page').hidden=v=='weapons'||v=='builds';
  $('links').innerHTML=VIEWS.map(([k,l])=>`<a href="${k=='weapons'?buildHash()||'#':'#'+k}" data-view="${k}"${k==v?' aria-current="page"':''}>${l}</a>`).join('');
  const a=$('links').querySelector('[aria-current]');if(a)$('links').scrollLeft=a.offsetLeft-$('links').clientWidth/2+a.offsetWidth/2;
- if(v=='weapons')draw();else if(v=='builds')plans();else $('page').innerHTML=v=='search'?results():PAGE[v]();
+ if(v=='weapons')draw();else if(v=='builds')plans();else{const k=[v,found,v=='quests'&&qtype,...open].join('|');if(k!=drawn){drawn=k;$('page').innerHTML=v=='search'?results():PAGE[v]()}}
+ if(f&&document.activeElement==document.body)document.querySelector(f)?.focus({preventScroll:true});
  jump()}
 function route(first){
- const h=decodeURI(location.hash.slice(1)),e=E[h.split('/')[0]]?.[h.split('/')[1]];
+ const h=location.hash.slice(1),mine=history.state;if(first&&!mine)history.replaceState({},'');
+ const e=E[h.split('/')[0]]?.[h.split('/')[1]];
  if(e){if(!view){base=HOME[e.t]=='weapons'?'':'#'+HOME[e.t];show(HOME[e.t])}detail(e);return}
  if($('detail').open){$('detail').close()}document.title='Megabonk Compendium';base=location.hash;
  const v=h=='tomelist'?'tomes':h.startsWith('find=')?'search':VIEWS.some(x=>x[0]==h)?h:'weapons';
- if(v=='weapons'&&(first||h||view!='weapons'))readBuild(h);
- if(v=='search'){found=new URLSearchParams(h).get('find')||'';if(document.activeElement!=$('q'))$('q').value=found}else{found='';$('q').value=''}
+ // A build changed on a detail page wins over the older address, but not over a pasted link
+ if(v=='weapons'){if((first||h||view!='weapons')&&!(dirty&&mine))readBuild(h);dirty=false}
+ if(v=='search'){found=new URLSearchParams(h).get('find')||'';if($('q').value.trim()!=found)$('q').value=found}else{found='';$('q').value=''}
  const same=v==view;show(v);if(!same&&!first)scrollTo(0,history.state?.y||0)}
 const go=(h,s)=>{const y=scrollY;history.replaceState({...history.state,y},'');history.pushState(s||{},'',h||location.pathname+location.search);route()};
-const closeDetail=()=>{const n=history.state?.depth;if(n)history.go(-n);else{setHash(base);route()}};
-addEventListener('popstate',()=>route());
+const leave=()=>{if(location.hash.includes('/')&&!location.hash.includes('='))setHash(base);route()};
+const closeDetail=()=>{const n=history.state?.depth;if(n){after=leave;history.go(-n)}else leave()};
+let after=null;// what to do once the browser has gone back
+addEventListener('popstate',()=>{if($('pick').open)$('pick').close();if(after){const f=after;after=null;f()}else route()});
 document.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
  const a=e.target.closest('a[href^="#"]');
@@ -163,22 +171,22 @@ document.addEventListener('click',e=>{
   const h=a.getAttribute('href');if(h.includes('/'))go(h,{depth:(history.state?.depth||0)+1});
   else{if(a.dataset.view&&a.dataset.view==view)scrollTo({top:0});else go(a.dataset.view=='weapons'?buildHash():h)}
   return}
- const t=e.target.closest('button');if(!t)return;const {s,w,qt,add,plan}=t.dataset,box=t.closest('#stats,#weps');
+ const t=e.target.closest('button');if(!t)return;const {s,w,qt,add,plan}=t.dataset,box=t.closest('#statpick,#weps');
  if(t.id=='dx')return closeDetail();
  if(qt){qtype=qt;show('quests');return}
- if(t.dataset.all){open.add(t.dataset.all);show('search');return}
- if(add){tog(B,add);t.textContent=B.has(add)?'Remove from build':'Add to build';if(!base||base.includes('='))base=buildHash();draw();return}
+ if(t.dataset.all){const n=t.parentNode.querySelectorAll('.item').length,k=t.dataset.all;open.add(k);show('search');document.querySelectorAll(`#page a[href^="#${k}/"]`)[n]?.focus({preventScroll:true});return}
+ if(add){tog(B,add);t.textContent=B.has(add)?'Remove from build':'Add to build';dirty=true;draw();return}
  if(plan){addPlan([CH[plan].weapon],plan);return}
  if(t.id=='who'){choose({live:true},'c');return}
  if(s)tog(S,s);else if(w)tog(B,w);else if(t.id=='save'){addPlan([...B],C);return}else if(t.id=='clear'){B.clear();C=''}else if(t.id=='all'||t.id=='any')mode=t.id;else return;
- draw();if(box)box.querySelector(s?`[data-s="${s}"]`:`[data-w="${CSS.escape(w)}"]`)?.focus({preventScroll:true})});
+ draw();if(!box)(w&&document.querySelector('#build .picked button')||$('who')).focus({preventScroll:true});if(box)box.querySelector(s?`[data-s="${s}"]`:`[data-w="${CSS.escape(w)}"]`)?.focus({preventScroll:true})});
 $('detail').addEventListener('cancel',e=>{e.preventDefault();closeDetail()});
 $('detail').addEventListener('click',e=>{if(e.target==$('detail'))closeDetail()});
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;jump()},{rootMargin:'0px 0px -80px'}).observe($('build'));
-let before='';
-$('q').addEventListener('input',()=>{const q=$('q').value.trim();open.clear();
- if(!q){if(view=='search'){setHash(before);route();$('q').focus()}return}
- if(view!='search'){before=view=='weapons'?buildHash():'#'+view;go('#find='+encodeURIComponent(q))}else{setHash('#find='+encodeURIComponent(q));route()}scrollTo(0,0)});
+function find(){const q=$('q').value.trim();if(after)return;open.clear();
+ if(!q){if(view=='search'){if(history.state?.find){after=()=>{const v=$('q').value;route();if(v){$('q').value=v;find()}};history.back()}else{setHash('');route()}}return}
+ if(view!='search')go('#find='+encodeURIComponent(q),{find:true});else{setHash('#find='+encodeURIComponent(q));route()}scrollTo(0,0)}
+$('q').addEventListener('input',find);
 document.addEventListener('keydown',e=>{if(e.key=='/'&&!e.target.closest('input,textarea,dialog')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('q').focus()}else if(e.key=='Escape'&&document.activeElement==$('q')&&$('q').value){$('q').value='';$('q').dispatchEvent(new Event('input'))}else if(e.key=='Enter'&&e.target==$('q')&&view=='search')$('q').blur()});
 $('note').textContent=`Megabonk ${D.gameVersion}. Fan-made, not affiliated. Art belongs to the game's developers.`;
 
@@ -188,32 +196,32 @@ const load=()=>{try{const a=JSON.parse(localStorage.getItem(KEY));return Array.i
 let P=load(),pick=null,gone=null,timer;
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{alert('Your browser blocked saving.')}};
 const slots=(p,k,l)=>`<button class="slots" data-pick="${k}" aria-label="${l}: ${p[k].join(', ')||'none'}">${p[k].map(n=>`<span class="slot" data-n="${n}">${img(n)}</span>`).join('')}${p[k].length?'':`<span class="slot">+</span>${l}`}</button>`;
-const QT=Object.fromEntries(D.quests.map(q=>[norm(q.name),q]));
-const goal=p=>{const q=QT[norm(p.quest).replace(/\.$/,'')];return q?.unlocks.length?`<div class="chips goal">${q.unlocks.map(u=>chip(...u)).join('')}</div>`:''};
+const qkey=s=>norm(s).trim().replace(/\.$/,''),QT=Object.fromEntries([...D.quests.map(q=>[qkey(q.name),q]),...D.oldQuests.map(([t,id])=>[qkey(t),quest(id)])]);
+const goal=p=>{const q=QT[qkey(p.quest)];return q?.unlocks.length?`<div class="chips goal">${q.unlocks.map(u=>chip(...u)).join('')}</div>`:''};
 function plans(){$('plans').innerHTML=[...P].sort((a,b)=>a.done-b.done).map(p=>`<div class="panel plan${p.done?' done':''}" data-id="${esc(p.id)}"><div class="ptop"><input type="checkbox" aria-label="Done" ${p.done?'checked':''}><input class="field" data-f="quest" list="questlist" placeholder="Quest" aria-label="Quest" value="${esc(p.quest)}"><button class="x" data-del aria-label="Delete build">×</button></div>${goal(p)}<button class="slots" data-pick="c" aria-label="Character: ${p.c||'none'}"><span class="slot">${p.c?img('character/'+p.c):'+'}</span>${p.c||'Character'}</button>${slots(p,'w','Weapons')}${slots(p,'t','Tomes')}<textarea class="field" data-f="note" rows="2" placeholder="Note" aria-label="Note">${esc(p.note)}</textarea></div>`).join('')||'<p class="empty">No builds yet</p>'}
 function addPlan(w=[],c=''){const p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),quest:'',note:'',c,w,t:[],done:false};P.unshift(p);store();if($('detail').open)$('detail').close();go('#builds');scrollTo(0,0);plans();document.querySelector(`[data-id="${p.id}"] [data-f=quest]`).focus()}
 const LABEL={w:'Weapons',t:'Tomes',c:'Character'};
-function choose(p,k){pick={id:p.id,live:p.live,k};$('ptitle').textContent=LABEL[k];grid2();$('pick').showModal()}
+function choose(p,k){pick={id:p.id,live:p.live,k};$('ptitle').textContent=LABEL[k];grid2();history.pushState({...history.state,pick:true},'');$('pick').showModal()}
 const cur=()=>pick.live?{c:C,w:[...B],t:[]}:P.find(x=>x.id==pick.id);
 // Green marks: weapons and tomes that fit the build's character
 function grid2(){const p=cur(),k=pick.k,f=CH[p.c]?.fit,good=f?k=='w'?[...Object.values(f.scale).flat(),...f.share,CH[p.c].weapon]:[...f.passiveTomes,...p.w.length?[]:f.weaponTomes]:[];
  $('pgrid').innerHTML=(k=='w'?W:k=='t'?D.allTomes:D.characters).map(o=>{const n=k=='t'?p.w.filter(x=>by[x].stats.includes(o.stat)).length:0,on=k=='c'?p.c==o.name:p[k].includes(o.name);return `<button class="wep${good.includes(o.name)&&!on?' fit':''}" data-o="${o.name}"${k=='c'?'':` data-n="${o.name}"`} aria-pressed="${on}"${good.includes(o.name)?` aria-description="Fits ${p.c}"`:''}>${n?`<small>${n}/${p.w.length}</small>`:''}${pic(o)}<span>${k=='t'?o.stat:o.name}</span></button>`}).join('')}
-$('builds').addEventListener('click',e=>{
+$('v-builds').addEventListener('click',e=>{
  if(e.target.id=='new')return addPlan();
  const c=e.target.closest('[data-id]');if(!c||e.target.closest('a'))return;const p=P.find(x=>x.id==c.dataset.id),k=e.target.closest('[data-pick]');
  if(k)choose(p,k.dataset.pick);
  else if(e.target.closest('[data-del]')){gone=[P.indexOf(p),p];P.splice(gone[0],1);store();plans();$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,8000)}});
-$('builds').addEventListener('input',e=>{const c=e.target.closest('[data-id]');if(!c)return;const p=P.find(x=>x.id==c.dataset.id);
+$('v-builds').addEventListener('input',e=>{const c=e.target.closest('[data-id]');if(!c)return;const p=P.find(x=>x.id==c.dataset.id);
  if(e.target.type=='checkbox'){p.done=e.target.checked;store();plans()}else{p[e.target.dataset.f]=e.target.value;store()}});
-$('builds').addEventListener('change',e=>{if(e.target.dataset.f!='quest')return;const c=e.target.closest('[data-id]'),p=P.find(x=>x.id==c.dataset.id);c.querySelector('.goal')?.remove();e.target.parentNode.insertAdjacentHTML('afterend',goal(p))});
+$('v-builds').addEventListener('change',e=>{if(e.target.dataset.f!='quest')return;const c=e.target.closest('[data-id]'),p=P.find(x=>x.id==c.dataset.id);c.querySelector('.goal')?.remove();e.target.parentNode.insertAdjacentHTML('afterend',goal(p))});
 $('undo').addEventListener('click',()=>{P.splice(gone[0],0,gone[1]);store();plans();$('toast').hidden=true});
 $('pick').addEventListener('click',e=>{if(e.target==$('pick')||e.target.id=='pdone')return $('pick').close();
  const o=e.target.closest('[data-o]');if(!o)return;const n=o.dataset.o;
  if(pick.k=='c'){if(pick.live)C=C==n?'':n;else{const p=cur();p.c=p.c==n?'':n;store()}return $('pick').close()}
  const a=cur()[pick.k],i=a.indexOf(n);i<0?a.push(n):a.splice(i,1);store();grid2();$('pgrid').querySelector(`[data-o="${CSS.escape(n)}"]`).focus({preventScroll:true})});
-$('pick').addEventListener('close',()=>{hide();if(pick.live){draw();$('who').focus();return}plans();document.querySelector(`[data-id="${pick.id}"] [data-pick=${pick.k}]`)?.focus()});
+$('pick').addEventListener('close',()=>{const end=()=>{hide();if(pick.live){draw();$('who').focus();return}plans();document.querySelector(`[data-id="${pick.id}"] [data-pick=${pick.k}]`)?.focus()};if(history.state?.pick){after=end;history.back()}else end()});
 addEventListener('storage',e=>{if(e.key==KEY&&!$('pick').open){P=load();plans()}});
-$('questlist').innerHTML=[...new Set([...D.quests.map(title),...D.oldQuests])].map(q=>`<option value="${esc(q)}"></option>`).join('');
+$('questlist').innerHTML=D.quests.map(q=>`<option value="${esc(title(q))}">${esc(q.unlocks.map(u=>u[1]).join(', '))}</option>`).join('');
 
 /* ---------- hover card: a weapon's stats, or what a tome gives per level ---------- */
 const SH={'Damage':'Dmg','Attack Speed':'Atk spd','Projectile Count':'Proj','Size':'Size','Duration':'Dur','Projectile Speed':'Proj spd','Projectile Bounces':'Bounce','Crit Chance':'Crit','Crit Damage':'Crit dmg','Knockback':'Knock'};

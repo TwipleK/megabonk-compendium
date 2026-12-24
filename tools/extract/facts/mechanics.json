@@ -297,7 +297,7 @@
    "base": "1x",
    "cap": null,
    "how": [
-    "Price = (30 x 1.22^chests + 35 x chests + extra) x Chest price, rounded, where chests = chests bought in this run.",
+    "Multiplies the price of every Chest, which already goes up with each one you buy.",
     "Extra after 10 chests: 300 per chest over 10. After 20: also 550 per chest over 20. After 30: also 1200 per chest over 30.",
     "After 40: also 2400 per chest over 30. After 50: also 4500 per chest over 30. Both count from 30, so the price jumps at chest 41 and 51.",
     "First chest 30, second 72, third 115."
@@ -463,9 +463,7 @@
    "base": "0%",
    "cap": null,
    "how": [
-    "Each better rarity gets more likely compared to the one below it: the ratio between two neighboring rarities is multiplied by 1.5^(1.5 x ln(1 + Luck)), which is about (1 + Luck)^0.61. Examples: 1.52x at 100% Luck, 1.95x at 200%.",
-    "Upgrade and shrine offers, Common / Uncommon / Rare / Epic / Legendary: at 0% Luck 75.1% / 15.0% / 7.5% / 2.0% / 0.4%, at 100% 60.2% / 18.3% / 14.0% / 5.7% / 1.8%, at 200% 48.8% / 19.0% / 18.6% / 9.7% / 4.0%.",
-    "Items from normal chests, Common / Rare / Epic / Legendary: at 0% Luck 75.7% / 16.2% / 6.5% / 1.6%, at 100% 62.4% / 20.4% / 12.4% / 4.7%, at 200% 52.5% / 22.0% / 17.1% / 8.4%.",
+    "Better rarities get more likely, see the tables. The exact rule: each rarity becomes 1.5^(1.5 x ln(1 + Luck)) times more likely compared to the one below it, so 1.52x at 100% Luck and 1.95x at 200%.",
     "Shrine offer values by rarity: Common 1x, Uncommon 1.2x, Rare 1.4x, Epic 1.6x, Legendary 2x.",
     "Luck does not change drop chances, the chance of item effects, or the rarity of Shady Guys and Microwaves."
    ],

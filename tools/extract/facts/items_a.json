@@ -203,7 +203,7 @@
    "details": [
     "HP Regen is counted per minute, so +45 is 0.75 HP per second."
    ],
-   "stacking": "+45 per copy, linear: 45 / 135 / 450 HP per minute with 1 / 3 / 10 copies.",
+   "stacking": "1/3/10 copies: +45/+135/+450 HP per minute.",
    "text": "Increase HP Regen by +45",
    "stats": [
     "HealthRegen"
@@ -387,7 +387,7 @@
    "effect": "Charged shrines become healing zones, and later stages get 2 extra Charge Shrines",
    "details": [
     "A Charge Shrine you have charged leaves a healing zone that stays.",
-    "The zone reaches 8 + 2n m and heals 2.5% of your max HP per copy every half second.",
+    "The zone reaches 10 m with one copy and heals 2.5% of your max HP per copy every half second.",
     "Healing bonuses apply and the heal can go into overheal.",
     "Existing zones get stronger when you pick up more copies.",
     "The extra shrines appear when a new stage is created, not on the current one."
@@ -407,7 +407,7 @@
     "Both parts are added to your other percentage bonuses.",
     "Max HP can never drop below 1."
    ],
-   "stacking": "Linear: +20% / +60% / +200% Damage and -5% / -15% / -50% Max HP with 1 / 3 / 10 copies.",
+   "stacking": "1/3/10 copies: +20%/+60%/+200% Damage and -5%/-15%/-50% Max HP.",
    "text": "+20% Damage at the cost of -5% Max HP.",
    "stats": [
     "DamageMultiplier",

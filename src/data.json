@@ -1691,7 +1691,7 @@
 "base": [
 [
 "Damage",
-"0"
+"1 to 6"
 ],
 [
 "Projectiles",
@@ -2139,8 +2139,7 @@
 "facts": [
 "Without it, an upgrade improves 2 stats. A Common upgrade improves only 1 stat half of the time.",
 "Never more stats than the weapon has upgradable stats.",
-"Only affects weapon upgrades, not tomes.",
-"You can only hold 1."
+"Only affects weapon upgrades, not tomes."
 ],
 "stacking": "Max 1 copy",
 "tags": [
@@ -2194,7 +2193,7 @@
 "facts": [
 "Overheal lets healing go above Max HP: +75% means 75% of your Max HP on top."
 ],
-"stacking": "+75% Overheal and +20% Lifesteal per copy (linear)",
+"stacking": "Each copy gives the same again.",
 "tags": [
 "passive stats"
 ],
@@ -2445,7 +2444,7 @@
 "Soul hits trigger on-hit items at 85% chance.",
 "Souls appear when the enemy's body is removed, so enemies that despawn also release them."
 ],
-"stacking": "Damage per soul 1.75 x n x base damage - 9. Always 2 souls",
+"stacking": "Each copy adds another 1.75x base damage per soul. It is always 2 souls.",
 "tags": [
 "on kill",
 "summon"
@@ -2499,7 +2498,7 @@
 "effect": "Every 15 s, pulls in all XP within 150 m",
 "text": "Periodically drag in all XP around you",
 "facts": [],
-"stacking": "Every 15 / n s: 15/5/1.5 s. Radius 100 + 50n m: 150/250/600 m with 1/3/10 copies",
+"stacking": "1/3/10 copies: every 15/5/1.5 s, reaching 150/250/600 m. Each copy adds 50 m.",
 "tags": [],
 "price": 10,
 "quest": "suckyMagnet",
@@ -2550,7 +2549,7 @@
 "Current Overheal counts as Max HP for this bonus.",
 "The bonus is updated every second."
 ],
-"stacking": "Each copy: +10 Max HP and another +20% Damage per 100 Max HP (linear)",
+"stacking": "Each copy gives the same again.",
 "tags": [
 "passive stats"
 ],
@@ -2593,7 +2592,7 @@
 "The first blast comes 2 s after you pick up a copy.",
 "The text's radius numbers are double the real reach."
 ],
-"stacking": "Cooldown 45 - 3n s, min 5 s (at 14 copies). Real radius 25 + 5n m, max 125 m. 1/3/10 copies: 42/36/15 s and 30/40/75 m",
+"stacking": "1/3/10 copies: every 42/36/15 s, reaching 30/40/75 m. Each copy: 3 s less (down to 5 s at 14 copies) and 5 m more (up to 125 m).",
 "tags": [
 "aura"
 ],
@@ -2780,7 +2779,7 @@
 "Hits from bosses are not fully blocked: you still take 25%.",
 "Only works on hits that come from an enemy."
 ],
-"stacking": "Reflected damage 100% + 25% per copy: 125%/175%/350% with 1/3/10 copies. Cooldown 8 - n s, min 4 s at 4 copies: 7/5/4 s",
+"stacking": "1/3/10 copies: reflects 125%/175%/350% of the damage, every 7/5/4 s. Each copy: +25% and 1 s less, down to 4 s at 4 copies.",
 "tags": [
 "when hit"
 ],
@@ -2967,7 +2966,7 @@
 "text": "Charging a Charge Shrine will turn it into a healing zone. Also spawn +2 extra Charge Shrine for future stages.",
 "facts": [
 "A [[object/charge-shrine|Charge Shrine]] you have charged leaves a healing zone that stays.",
-"The zone reaches 8 + 2n m and heals 2.5% of your max HP per copy every half second.",
+"The zone reaches 10 m with one copy and heals 2.5% of your max HP per copy every half second.",
 "Healing bonuses apply and the heal can go into overheal.",
 "Existing zones get stronger when you pick up more copies.",
 "The extra shrines appear when a new stage is created, not on the current one."
@@ -2990,7 +2989,7 @@
 "Both parts are added to your other percentage bonuses.",
 "Max HP can never drop below 1."
 ],
-"stacking": "Linear: +20% / +60% / +200% Damage and -5% / -15% / -50% Max HP with 1 / 3 / 10 copies.",
+"stacking": "1/3/10 copies: +20%/+60%/+200% Damage and -5%/-15%/-50% Max HP.",
 "tags": [
 "passive stats"
 ],
@@ -3612,7 +3611,7 @@
 "facts": [
 "HP Regen is counted per minute, so +45 is 0.75 HP per second."
 ],
-"stacking": "+45 per copy, linear: 45 / 135 / 450 HP per minute with 1 / 3 / 10 copies.",
+"stacking": "1/3/10 copies: +45/+135/+450 HP per minute.",
 "tags": [
 "passive stats"
 ],
@@ -5315,7 +5314,7 @@ null
 ]
 ],
 "facts": [
-"Counts 6 enemies: Skeleton, [[enemy/golden-skeleton|Golden Skeleton]], [[enemy/xp-skeleton|XP Skeleton]], [[enemy/armored-skeleton|Armored Skeleton]], [[enemy/dusty-skeleton|Dusty Skeleton]] and Dusty [[enemy/armored-skeleton|Armored Skeleton]]. The Skeleton King does not count."
+"Counts 6 enemies: Skeleton, [[enemy/golden-skeleton|Golden Skeleton]], [[enemy/xp-skeleton|XP Skeleton]], [[enemy/armored-skeleton|Armored Skeleton]], [[enemy/dusty-skeleton|Dusty Skeleton]] and [[enemy/armored-dusty-skeleton|Armored Dusty Skeleton]]. [[enemy/calciums-dad|Calcium's Dad]] does not count."
 ]
 },
 {
@@ -6959,7 +6958,7 @@ null
 ]
 ],
 "facts": [
-"Works on tier 2 and tier 3, on every stage. As [[character/calcium|Calcium]], open the 4 graves in the Desert one after another and kill the ghost of each. The next one appears after each kill. Then touch the statue and kill the Skeleton King."
+"Works on tier 2 and tier 3, on every stage. As [[character/calcium|Calcium]], open the 4 graves in the Desert one after another and kill the ghost of each. The next one appears after each kill. Then touch the statue and kill [[enemy/calciums-dad|Calcium's Dad]]."
 ]
 },
 {
@@ -10485,12 +10484,10 @@ null
 "count": "46 on Forest and Desert, 69 on Graveyard, times your chest amount stat",
 "effect": "Pay gold for a random item. The price goes up with every paid chest in the run.",
 "facts": [
-"Price = Chest price x (30 x 1.22^n + 35n + extra), rounded. n = paid chests opened this run. It does not reset between stages.",
+"Price = Chest price x (30 x 1.22^n + 35n + extra), rounded. n is the number of paid chests opened this run. It does not reset between stages.",
 "Extra: +300 x (n - 10) above 10 chests, +550 x (n - 20) above 20, +1200 x (n - 30) above 30, +2400 x (n - 30) above 40, +4500 x (n - 30) above 50. All that apply are added together.",
 "Each chest spot has a 5% chance to hold a free chest instead.",
 "The turbo challenge uses a fixed 92 chests before the map multiplier. A challenge without items has no chests.",
-"Item rarity at 0% Luck: Common 75.7%, Rare 16.2%, Epic 6.5%, Legendary 1.6%.",
-"At 50% Luck: 68.5 / 18.8 / 9.6 / 3.1%. At 100%: 62.4 / 20.4 / 12.4 / 4.7%. At 200%: 52.5 / 22.0 / 17.1 / 8.4%.",
 "Rarities with no unlocked and unbanished item are skipped.",
 "The Key item gives a chance to open a chest for free: n / (n + 10), so 9.1% with 1 Key, 33% with 5, 50% with 10. A chest opened this way does not raise the price."
 ],
@@ -10648,12 +10645,11 @@ null
 "facts": [
 "Leaving the circle drains the charge 4 times as fast as it fills.",
 "The 3 offers are always different stats, picked evenly from 28 stats.",
-"Each offer rolls its own rarity. At 0% Luck: Common 75.1%, Uncommon 15.0%, Rare 7.5%, Epic 2.0%, Legendary 0.4%.",
-"At 50% Luck: 67.1 / 17.2 / 11.0 / 3.7 / 1.0%. At 100%: 60.2 / 18.3 / 14.0 / 5.7 / 1.8%. At 200%: 48.8 / 19.0 / 18.6 / 9.7 / 4.0%.",
+"Each offer rolls its own rarity. Luck helps, see the table.",
 "Rarity multiplies the value: Uncommon x1.2, Rare x1.4, Epic x1.6, Legendary x2.",
 "0.8% of Charge Shrines are golden. All 3 offers are then Legendary.",
 "[[item/wrench|Wrench]]: +7.5% reward value and 4% less charge time per copy. The charge time never drops below 0.2 seconds.",
-"Beacon: charged shrines get a healing zone with a radius of 8 + 2n that heals every 0.5 seconds.",
+"Beacon: charged shrines get a healing zone with a radius of 10 m, plus 2 m for each further Beacon, that heals every 0.5 seconds.",
 "You can decline the offer.",
 "The [[tome/chaos-tome|Chaos Tome]] quest needs every Charge Shrine on all 3 stages, each charged without leaving the circle."
 ],
@@ -10936,17 +10932,17 @@ null
 "icon": "object/Bandit statue"
 },
 {
-"name": "Desert graves and Skeleton King statue",
+"name": "Desert graves and skeleton statue",
 "kind": "secret",
 "maps": [
 "Desert"
 ],
 "count": "4 graves and 1 statue, only as [[character/calcium|Calcium]] on tier 2 or higher",
-"effect": "Beat 4 grave ghosts and then the Skeleton King to unlock Graveyard.",
+"effect": "Beat 4 grave ghosts and then [[enemy/calciums-dad|Calcium's Dad]] to unlock Graveyard.",
 "facts": [
 "Only the first grave is there at the start. Each ghost you beat makes the next one appear, and the statue comes last. An arrow shows the way.",
 "The ghosts are a Ghost, a [[enemy/black-ghost|Black Ghost]], a [[enemy/purple-ghost|Purple Ghost]] and a [[enemy/red-ghost|Red Ghost]], each 2.5 times as big and with 100 times the health.",
-"The Skeleton King has 65 times his normal health."
+"[[enemy/calciums-dad|Calcium's Dad]] has 65 times his normal health here."
 ],
 "quests": [],
 "icon": "object/Desert grave"
@@ -11218,7 +11214,7 @@ null
 "first": 0,
 "traits": [],
 "attacks": [
-"Cactus projectile"
+"Shoots cactus spikes"
 ],
 "when": [],
 "facts": []
@@ -11237,7 +11233,7 @@ null
 "first": null,
 "traits": [],
 "attacks": [
-"Stone"
+"Throws stones"
 ],
 "when": [
 [
@@ -11274,7 +11270,7 @@ null
 "Poisons you"
 ],
 "attacks": [
-"Scorpion spikes"
+"Spikes"
 ],
 "when": [
 [
@@ -11376,9 +11372,9 @@ null
 "first": null,
 "traits": [],
 "attacks": [
-"Desert pillars",
-"Laser disco",
-"Laser target"
+"Aimed laser",
+"Spinning lasers",
+"Stone pillars"
 ],
 "when": [
 [
@@ -11403,9 +11399,9 @@ null
 "first": null,
 "traits": [],
 "attacks": [
-"Desert pillars",
-"Laser disco",
-"Laser target"
+"Aimed laser",
+"Spinning lasers",
+"Stone pillars"
 ],
 "when": [
 [
@@ -11430,9 +11426,9 @@ null
 "first": null,
 "traits": [],
 "attacks": [
-"Desert pillars",
-"Laser disco",
-"Laser target"
+"Aimed laser",
+"Spinning lasers",
+"Stone pillars"
 ],
 "when": [
 [
@@ -11581,7 +11577,7 @@ null
 "first": null,
 "traits": [],
 "attacks": [
-"Root"
+"Roots"
 ],
 "when": [
 [
@@ -11606,7 +11602,7 @@ null
 "first": null,
 "traits": [],
 "attacks": [
-"Root"
+"Roots"
 ],
 "when": [
 [
@@ -11631,7 +11627,7 @@ null
 "first": null,
 "traits": [],
 "attacks": [
-"Root"
+"Roots"
 ],
 "when": [
 [
@@ -11981,7 +11977,7 @@ null
 ],
 "attacks": [
 "Darkness",
-"Ghost root",
+"Ghost roots",
 "Ghost spikes"
 ],
 "when": [
@@ -12028,8 +12024,8 @@ null
 "Flies"
 ],
 "attacks": [
-"Pig mud splash",
-"Sphere slam"
+"Ground slam",
+"Mud splash"
 ],
 "when": [
 [
@@ -12054,8 +12050,8 @@ null
 "first": null,
 "traits": [],
 "attacks": [
-"Bone pillars",
-"Laser target"
+"Aimed laser",
+"Bone pillars"
 ],
 "when": [
 [
@@ -12097,7 +12093,7 @@ null
 "first": null,
 "traits": [],
 "attacks": [
-"Stone"
+"Throws stones"
 ],
 "when": [
 [
@@ -12132,8 +12128,8 @@ null
 "first": null,
 "traits": [],
 "attacks": [
-"Pig mud splash",
-"Sphere slam"
+"Ground slam",
+"Mud splash"
 ],
 "when": [
 [
@@ -12167,9 +12163,7 @@ null
 "traits": [
 "Never elite"
 ],
-"attacks": [
-"Bandit"
-],
+"attacks": [],
 "when": [],
 "facts": []
 },
@@ -12186,9 +12180,7 @@ null
 "traits": [
 "Never elite"
 ],
-"attacks": [
-"Bush"
-],
+"attacks": [],
 "when": [],
 "facts": []
 },
@@ -12618,7 +12610,7 @@ null
 "base": "1x",
 "cap": null,
 "facts": [
-"Price = (30 x 1.22^chests + 35 x chests + extra) x Chest price, rounded, where chests = chests bought in this run.",
+"Multiplies the price of every Chest, which already goes up with each one you buy.",
 "Extra after 10 chests: 300 per chest over 10. After 20: also 550 per chest over 20. After 30: also 1200 per chest over 30.",
 "After 40: also 2400 per chest over 30. After 50: also 4500 per chest over 30. Both count from 30, so the price jumps at chest 41 and 51.",
 "First chest 30, second 72, third 115."
@@ -12768,9 +12760,7 @@ null
 "base": "0%",
 "cap": null,
 "facts": [
-"Each better rarity gets more likely compared to the one below it: the ratio between two neighboring rarities is multiplied by 1.5^(1.5 x ln(1 + Luck)), which is about (1 + Luck)^0.61. Examples: 1.52x at 100% Luck, 1.95x at 200%.",
-"Upgrade and shrine offers, Common / Uncommon / Rare / Epic / Legendary: at 0% Luck 75.1% / 15.0% / 7.5% / 2.0% / 0.4%, at 100% 60.2% / 18.3% / 14.0% / 5.7% / 1.8%, at 200% 48.8% / 19.0% / 18.6% / 9.7% / 4.0%.",
-"Items from normal chests, Common / Rare / Epic / Legendary: at 0% Luck 75.7% / 16.2% / 6.5% / 1.6%, at 100% 62.4% / 20.4% / 12.4% / 4.7%, at 200% 52.5% / 22.0% / 17.1% / 8.4%.",
+"Better rarities get more likely, see the tables. The exact rule: each rarity becomes 1.5^(1.5 x ln(1 + Luck)) times more likely compared to the one below it, so 1.52x at 100% Luck and 1.95x at 200%.",
 "Shrine offer values by rarity: Common 1x, Uncommon 1.2x, Rare 1.4x, Epic 1.6x, Legendary 2x.",
 "Luck does not change drop chances, the chance of item effects, or the rarity of Shady Guys and [[object/microwave|Microwaves]]."
 ],
@@ -12860,13 +12850,6 @@ null
 "facts": [
 "Damage dealt while Echo is active is stored and then dealt in one hit when it ends.",
 "Comes only from the [[weapon/space-noodle|Space Noodle]] weapon."
-]
-},
-{
-"name": "Charm",
-"effect": "Not in the game",
-"facts": [
-"The code for it exists, but the only item that uses it (Weeb Headset) is not in the game data, and the effect itself is not finished."
 ]
 },
 {
@@ -13074,9 +13057,9 @@ null
 "You can gain at most 10,000 gold in a single frame. You can hold up to 2,147,483,647 gold.",
 "Pots give 30% of the current chest price as gold, at most 1,000. Big pots give double.",
 "Every pot that is not a silver pot also gives Luck for the run: 0.25% on stage 1, 0.5% on stage 2, 0.75% on stage 3. Big pots give 1.5x.",
-"Price with n chests bought this run = 30 x 1.22^n + 35 x n, times your Chest Price stat. Past 10 chests add 300 x (n - 10), past 20 add 550 x (n - 20), past 30 add 1,200 x (n - 30), past 40 add 2,400 x (n - 30), past 50 add 4,500 x (n - 30).",
+"A Chest costs more with every one you buy, see the table. Your Chest Price stat multiplies it.",
 "The count carries over to the next stage and resets on a new run.",
-"[[object/shady-guy|Shady Guy]] price = 30 x 1.22^(0.65 x n) x stage number x Chest Price, then x1, 2, 4 or 8 for Common, Rare, Epic, Legendary."
+"[[object/shady-guy|Shady Guy]] price with n chests bought = 30 x 1.22^(0.65 x n) x stage number x Chest Price, then x1, 2, 4 or 8 for Common, Rare, Epic, Legendary."
 ]
 },
 {
@@ -13246,6 +13229,36 @@ null
 "40": 118811,
 "50": 726147
 },
+"chestLuck": [
+[
+"0%",
+75.7,
+16.2,
+6.5,
+1.6
+],
+[
+"50%",
+68.5,
+18.8,
+9.6,
+3.1
+],
+[
+"100%",
+62.4,
+20.4,
+12.4,
+4.7
+],
+[
+"200%",
+52.5,
+22.0,
+17.1,
+8.4
+]
+],
 "charge": [
 [
 "Max HP",
@@ -15036,122 +15049,45 @@ null
 }
 ],
 "oldQuests": [
-"Kill 1,000 skeletons",
-"Get the Damage Tome to level 7",
-"Kill 15,000 Goblins",
-"Poison 50,000 enemies with Moldy Cheese",
-"Get the Thorns Tome to level 9",
-"Find and defeat Bandit in the Desert",
-"Kill 100 enemies using Tornado weapon while carried by a tornado on Desert",
-"Find and defeat Bush in the Forest",
-"Complete Forest Tier 1",
-"Find and release Monke in the Forest",
-"Complete Desert Tier 1",
-"Use a Microwave to duplicate Ice Crystal 3 times in a row",
-"Complete Forest Tier 2",
-"Complete 6 Challenges",
-"Complete 2 Challenges",
-"Complete Desert Tier 2",
-"Complete 100 Quests",
-"Complete Forest Tier 3",
-"Kill Spooky Steve",
-"Teleport to the 2nd stage on Forest Tier 2 as CL4NK",
-"As Calcium on Desert Tier 2, summon and defeat the undead boss.",
-"Block 500 damage with Armor as Sir Oofie",
-"Don't take any damage for 2 minutes",
-"Kill 2,000 enemies using the Sword",
-"Find the hidden Banana",
-"Kill 7,500 enemies",
-"Get Knockback Tome to level 10",
-"Get the Bloody Tome to level 12",
-"Kill 12,500 enemies using the Sword",
-"Get Luck Tome to level 12",
+[
 "Kill 1,000 Wisp as Fox on Desert",
-"Freeze 1,000 enemies with the Ice Cube",
+"dragonsBreath"
+],
+[
 "5% chance to find upon breaking a Tumbleweed on Desert Stage 1",
-"Kill 7,500 enemies with Slutty Rocket",
-"Kill Scorpionussy Miniboss on Desert 3 times",
+"katana"
+],
+[
 "5% chance to find upon breaking a Tumbleweed on Desert Stage 2",
-"Kill 15,000 enemies as CL4NK",
-"Get the Precision Tome to level 10",
-"Complete Desert Tier 2 as Tony McZoom",
-"Charge a Charge Shrine during a Sandstorm on Desert",
-"Get the Lightning Staff to level 15",
-"Defeat a Stage Boss without picking up any items, powerups or using shrines.",
-"Get Cursed Tome to level 20 in under 10 minutes",
-"Kill Big Bob on Graveyard",
-"Kill 5,000 enemies as Sir Oofie",
-"Use Shrine of Succ 8 times.",
-"Kill 12,500 enemies",
-"Upgrade Axe to level 10",
-"Fire 5,000 projectiles",
-"Block 250 attacks with Aegis",
-"0.01% chance to drop when killing an enemy",
-"Beat the Stage Boss in under 5 minutes",
-"Break 20 pots in a single run",
+"shotgun"
+],
+[
 "Charge all Charge Shrine on a Tier 3 run across all 3 stages without leaving the charge zone",
-"Upgrade Cooldown Tome to Level 5",
-"Defeat a Stage Boss in under 30 seconds",
-"Kill 100 cactus enemies with Thorns damage",
-"Die 10 times",
-"Crit 100 times",
-"Survive the Final Swarm for 60 seconds",
-"Get 50 kills with Frostwalker",
-"Purchase 25 chests",
+"chaosTome"
+],
+[
 "Find on Graveyard",
+"oldMask"
+],
+[
 "Obtain 40% Difficulty",
-"Defeat a Miniboss in 25 seconds",
-"Upgrade Agility Tome to Level 5",
-"Kill 5,000 enemies with the Sword",
-"Heal for 350 HP using Lifesteal",
-"Increase Max HP with Blood Magic 400 times",
-"Upgrade XP Tome to Level 8",
-"Break 150 pots",
-"Kill 500 enemies while standing still",
+"skuleg"
+],
+[
 "Upgrade Regen Tome to lvl 8",
-"Use a Microwave to duplicate Moldy Cheese 3 times in a row",
-"As Roberto, break every pumpkin on Graveyard",
-"Survive the Final Swarm for 2 minutes",
-"Kill Big Bob on Graveyard using the damage from a lamp as the killing blow.",
-"Get the Cursed Tome to level 10",
-"Reach level 30 as Calcium",
-"Kill 10,000 enemies as Birdo",
-"Defeat a Stage Boss with less than 10% HP left",
-"Kill 5,000 enemies as Amog",
-"Kill 3,000 enemies with Sniper Rifle",
+"leechingCrystal"
+],
+[
 "Obtain 3 Leeching Crystal in a run",
-"Defeat a Stage Boss as Athena, landing the killing blow with Aegis",
-"Upgrade Attraction Tome to Level 8",
-"Kill 5,000 enemies with Slutty Rocket",
-"Kill 2,000 enemies using Poison damage",
-"Upgrade both Cooldown Tome and Agility Tome to Level 5 in a run",
-"Complete 3 Challenges",
-"Reach Level 50 as Vlad",
-"Get Max HP to 500",
-"Kill 4,000 enemies using fire damage",
-"Defeat a Final Boss 2 times",
-"Kill a first Stage Boss without taking any damage that run",
-"Kill 10,000 enemies using the Dexecutioner",
-"Kill 3,000 enemies using lightning damage",
-"Open every chest and pot in the first crypt on Graveyard.",
+"kevin"
+],
+[
 "Find in the crypt on Graveyard",
-"Survive the Final Swarm for 6 minutes",
+"snek"
+],
+[
 "Complete a stage with at least 2 Boss Curse activated",
-"Complete every single Charge Shrine on the map",
-"As Vlad, use Pot (stainless steel) to upgrade any weapon above the max level of 40",
-"Complete 40 Quests",
-"Complete 20 Quests",
-"Complete 30 Quests",
-"Complete 35 Quests",
-"Complete 25 Quests",
-"Find and activate all the boomboxes on Forest",
-"Complete 55 Quests",
-"Complete 45 Quests",
-"Purchase 40 unlocks",
-"Complete 5 Challenges",
-"Complete 10 Challenges",
-"Complete 20 Challenges",
-"Avoid taking Fall Damage 10 times by hugging walls",
-"Complete 30 Challenges"
+"speedBoi"
+]
 ]
 }

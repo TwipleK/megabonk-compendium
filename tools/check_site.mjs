@@ -12,7 +12,7 @@ async function run(size,phone){
  const open=async h=>{await p.goto('about:blank');await p.goto(page0+h)}
  const picked=()=>$(()=>[...document.querySelectorAll('#weps [aria-pressed=true]')].map(x=>x.dataset.w))
  // links people saved before this version
- await open('#s=Damage%2CSize&w=Sword%2CAxe&m=any');ok(L+'old link weapons',(await picked()).join()=='Sword,Axe',await picked());ok(L+'old link stats',await $(()=>[...document.querySelectorAll('#stats [aria-pressed=true]')].map(x=>x.dataset.s).join())=='Damage,Size');ok(L+'old link mode',await $(()=>document.getElementById('any').getAttribute('aria-pressed'))=='true')
+ await open('#s=Damage%2CSize&w=Sword%2CAxe&m=any');ok(L+'old link weapons',(await picked()).join()=='Sword,Axe',await picked());ok(L+'old link stats',await $(()=>[...document.querySelectorAll('#statpick [aria-pressed=true]')].map(x=>x.dataset.s).join())=='Damage,Size');ok(L+'old link mode',await $(()=>document.getElementById('any').getAttribute('aria-pressed'))=='true')
  await open("#w=Dragon%27s+Breath");ok(L+'old link with apostrophe',(await picked()).join()=="Dragon's Breath")
  await open('#w=Sword,Nonsense&s=Nope');ok(L+'unknown names ignored',(await picked()).join()=='Sword')
  for(const [h,t] of [['#items','Items'],['#builds','Builds'],['#tomelist','Tomes']]){await open(h);ok(L+'old page '+h,await $(()=>[...document.querySelectorAll('h1')].find(x=>x.offsetParent)?.textContent)==t)}
@@ -31,8 +31,24 @@ async function run(size,phone){
  await p.goBack();await p.waitForTimeout(80);ok(L+'back to weapons keeps the build',(await picked()).join()=='Bow')
  await open('#item/anvil');await p.keyboard.press('Escape');await p.waitForTimeout(100);ok(L+'Escape on a direct link',await $(()=>location.hash+document.getElementById('detail').open)=='#itemsfalse',await $(()=>location.hash))
  await open('');await p.locator('.wt .inf').first().click({force:true});await p.locator('#dbody [data-add]').click();await p.locator('#dx').click();await p.waitForTimeout(150);ok(L+'add from detail',(await picked()).join()=='Flamewalker',await $(()=>location.hash))
+ // a weapon added on a detail page must stay, also when the build was in the address or found by search
+ const shut=async()=>{await p.locator('#dx').click();await p.waitForTimeout(120)}
+ await open('#w=Bow');await p.locator('.wt .inf[href="#weapon/sword"]').click({force:true});await p.locator('#dbody [data-add]').click();await shut();ok(L+'add keeps the old picks',(await picked()).sort().join()=='Bow,Sword',await $(()=>location.hash))
+ await open('#w=Bow');await p.locator('#q').fill('katana');await p.locator('#page a[href="#weapon/katana"]').click();await p.locator('#dbody [data-add]').click();await shut();await p.locator('#q').fill('');await p.waitForTimeout(120);ok(L+'add after a search',(await picked()).sort().join()=='Bow,Katana',await $(()=>location.hash))
+ ok(L+'cleared search leaves no extra step',await $(()=>document.getElementById('q').value+view)=='weapons');ok(L+'search keeps the focus',await $(()=>document.activeElement.id)=='q')
+ await open('#item/anvil');await p.locator('#dbody a[href="#quest/anvil"]').first().click();await shut();ok(L+'one click closes a shared link',await $(()=>location.hash+document.getElementById('detail').open)=='#itemsfalse',await $(()=>location.hash))
+ for(const h of ['#w=100%','#find=100%'])await open(h);ok(L+'stray % in the address',await p.locator('#links a').count()==12)
+ // the picker is one step for Back
+ await open('#builds');await p.locator('.plan [data-pick=t]').first().click();await p.goBack();await p.waitForTimeout(120);ok(L+'Back closes only the picker',await $(()=>location.hash+document.getElementById('pick').open)=='#buildsfalse');ok(L+'focus returns to the build',await $(()=>document.activeElement.dataset.pick)=='t')
+ await open('#w=Bow');await p.locator('#who').click();await p.locator('#pgrid [data-o=Fox]').click();await p.waitForTimeout(120);ok(L+'character picked next to the weapons',await $(()=>location.hash)=='#w=Bow&c=Fox',await $(()=>location.hash))
+ // drawing again keeps focus and open sections
+ await open('#stats');await p.locator('#page details summary').first().click();await p.locator('#page a[href="#status/burn"]').click();await shut();ok(L+'sections stay open',await p.locator('#page details[open]').count()==1);ok(L+'focus returns to the list',await $(()=>document.activeElement.getAttribute('href'))=='#status/burn')
+ await open('#quests');await p.locator('[data-qt=Items]').click();ok(L+'filter keeps the focus',await $(()=>document.activeElement.dataset.qt)=='Items')
+ ok(L+'quest suggestions name the reward',await $(()=>[...document.querySelectorAll('#questlist option')].find(o=>o.value=='Kill 1,000 skeletons')?.textContent)=='Calcium')
+ await $(()=>localStorage.setItem('megabonk-builds',JSON.stringify([{id:'a1',quest:'Obtain 40% Difficulty',note:'<b>x</b>',w:[],t:[]}])));await open('#builds');ok(L+'old quest wording still known',await p.locator('.goal a[href="#item/skuleg"]').count()==1)
+ await open('#w=Flamewalker')
  // search
- await p.locator('#q').fill('anvil');ok(L+'search finds item first',await $(()=>document.querySelector('#page a.item')?.getAttribute('href'))=='#item/anvil');await p.locator('#q').fill('');ok(L+'clearing search returns',(await picked()).join()=='Flamewalker')
+ await p.locator('#q').fill('anvil');ok(L+'search finds item first',await $(()=>document.querySelector('#page a.item')?.getAttribute('href'))=='#item/anvil');await p.locator('#q').fill('');await p.waitForTimeout(120);ok(L+'clearing search returns',(await picked()).join()=='Flamewalker')
  const miss=await $(()=>all.filter(e=>!search(title(e)).some(r=>r[1]==e)).map(e=>e.key));ok(L+'search finds every entry by name',!miss.length,miss.slice(0,5))
  for(const h of ['#find=%25','#find=%3Cb%3E','#nothing','#item/none'])await open(h)
  // every list and every detail page

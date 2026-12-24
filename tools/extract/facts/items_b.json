@@ -24,7 +24,7 @@
     "Current Overheal counts as Max HP for this bonus.",
     "The bonus is updated every second."
    ],
-   "stacking": "Each copy: +10 Max HP and another +20% Damage per 100 Max HP (linear)",
+   "stacking": "Each copy gives the same again.",
    "text": "Increase Damage by +20% per 100 Max HP",
    "stats": [
     "MaxHealth",
@@ -61,7 +61,7 @@
     "The first blast comes 2 s after you pick up a copy.",
     "The text's radius numbers are double the real reach."
    ],
-   "stacking": "Cooldown 45 - 3n s, min 5 s (at 14 copies). Real radius 25 + 5n m, max 125 m. 1/3/10 copies: 42/36/15 s and 30/40/75 m",
+   "stacking": "1/3/10 copies: every 42/36/15 s, reaching 30/40/75 m. Each copy: 3 s less (down to 5 s at 14 copies) and 5 m more (up to 125 m).",
    "text": "A sphere of light explodes every 45s, killing all nearby enemies. Stacks reduce cooldown by 3s and increases radius by 10m.",
    "stats": [],
    "tags": [
@@ -220,7 +220,7 @@
     "Hits from bosses are not fully blocked: you still take 25%.",
     "Only works on hits that come from an enemy."
    ],
-   "stacking": "Reflected damage 100% + 25% per copy: 125%/175%/350% with 1/3/10 copies. Cooldown 8 - n s, min 4 s at 4 copies: 7/5/4 s",
+   "stacking": "1/3/10 copies: reflects 125%/175%/350% of the damage, every 7/5/4 s. Each copy: +25% and 1 s less, down to 4 s at 4 copies.",
    "text": "Reflect any incoming damage back to the attacker, and gain a short invulnerability.",
    "stats": [],
    "tags": [
@@ -345,8 +345,7 @@
    "details": [
     "Without it, an upgrade improves 2 stats. A Common upgrade improves only 1 stat half of the time.",
     "Never more stats than the weapon has upgradable stats.",
-    "Only affects weapon upgrades, not tomes.",
-    "You can only hold 1."
+    "Only affects weapon upgrades, not tomes."
    ],
    "stacking": "Max 1 copy",
    "text": "Weapon Upgrades can now have +1 stats",
@@ -391,7 +390,7 @@
    "details": [
     "Overheal lets healing go above Max HP: +75% means 75% of your Max HP on top."
    ],
-   "stacking": "+75% Overheal and +20% Lifesteal per copy (linear)",
+   "stacking": "Each copy gives the same again.",
    "text": "Healing above Max HP allows you to Overheal by 75%. Also gives 20% Lifesteal.",
    "stats": [
     "Overheal",
@@ -603,7 +602,7 @@
     "Soul hits trigger on-hit items at 85% chance.",
     "Souls appear when the enemy's body is removed, so enemies that despawn also release them."
    ],
-   "stacking": "Damage per soul 1.75 x n x base damage - 9. Always 2 souls",
+   "stacking": "Each copy adds another 1.75x base damage per soul. It is always 2 souls.",
    "text": "Killing an enemy summons 2 homing souls",
    "stats": [],
    "tags": [
@@ -648,7 +647,7 @@
   "Sucky Magnet": {
    "effect": "Every 15 s, pulls in all XP within 150 m",
    "details": [],
-   "stacking": "Every 15 / n s: 15/5/1.5 s. Radius 100 + 50n m: 150/250/600 m with 1/3/10 copies",
+   "stacking": "1/3/10 copies: every 15/5/1.5 s, reaching 150/250/600 m. Each copy adds 50 m.",
    "text": "Periodically drag in all XP around you",
    "stats": [],
    "tags": [],
