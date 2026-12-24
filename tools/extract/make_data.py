@@ -250,6 +250,8 @@ def linker(names):
     return lambda t, me=None: rx.sub(lambda m: m[0] if LINK[m[1]] == me else f"[[{'/'.join(LINK[m[1]])}|{m[1]}]]", t)
 lq = linker(LINK); lf = linker([n for n in LINK if n not in LOOSE])
 for q in quests: q["name"] = lq(q["name"]); q["facts"] = [lf(x) for x in q["facts"]]
+for q in quests:
+    if q["id"] == "calcium": q["facts"] = [x.replace("[[enemy/calciums-dad|Calcium's Dad]]", "Calcium's Dad") for x in q["facts"]]   # it says he does not count
 def walk(kind, xs, keys=("effect", "facts", "stacking", "count", "gives")):
     for x in xs:
         me = (kind, slug(x["name"]))

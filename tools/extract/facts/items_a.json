@@ -174,7 +174,7 @@
     "Freeze lasts 2.5 + 0.1n seconds, up to 6, times your Duration stat, rounded to the nearest half second.",
     "Each enemy can be frozen at most 15 times. This limit shrinks late in the final swarm and reaches 0 after 50 minutes."
    ],
-   "stacking": "Chance is n / (n + 10), so each copy adds less and it never reaches 100%: 9.1% / 23.1% / 50% with 1 / 3 / 10 copies. Freeze time after rounding: 2.5 / 3 / 3.5 seconds.",
+   "stacking": "1/3/10 copies: 9.1%/23.1%/50% chance and 2.5/3/3.5 s of freeze. Each copy adds less chance, and it never reaches 100%.",
    "text": "7.5% chance to freeze enemies upon hitting them.",
    "stats": [],
    "tags": [
@@ -189,7 +189,7 @@
     "You still need enough gold to open the chest.",
     "A free chest does not raise the price of the next one."
    ],
-   "stacking": "Chance is n / (n + 10), so each copy adds less and it never reaches 100%: 9.1% / 23.1% / 50% with 1 / 3 / 10 copies.",
+   "stacking": "1/3/10 copies: 9.1%/23.1%/50% chance. Each copy adds less, and it never reaches 100%.",
    "text": "+10% chance to open chests for free",
    "stats": [],
    "tags": [

@@ -579,6 +579,13 @@
     "facts": [
      "Has 2,147,483,647 HP, which never changes, and the same base damage, so touching it is deadly. Base speed 6.5, and it gets faster every second."
     ]
+   },
+   {
+    "enemy": "CalciumDad",
+    "facts": [
+     "As Calcium on Desert tier 2 or higher he also comes out of the skeleton statue, with 65 times his normal health."
+    ],
+    "evidence": "InteractableSkeletonKingStatue.SpawnEnemy"
    }
   ],
   "evidence": "EnemyStats; CombatScaling; RunConfig.GetEnemyHp/Speed/Damage; Enemy.InitEnemy; EnemyManager.SpawnBoss, GetNumMaxEnemies; BaseSummoner; StageSummoner; SwarmSummoner; SummonerController; EffectManager.OnEnemyDied, CheckChestSpawn; KillEnemyTrigger.OnTriggerEnter (canOneshotRedGhost true for nuke and lamp, false for the lantern item); StageSummoner.GetNumTargetEnemies divides the stage timer by MapData.stageDuration = 600",

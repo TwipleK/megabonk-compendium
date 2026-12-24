@@ -41,6 +41,11 @@ async function run(size,phone){
  // the picker is one step for Back
  await open('#builds');await p.locator('.plan [data-pick=t]').first().click();await p.goBack();await p.waitForTimeout(120);ok(L+'Back closes only the picker',await $(()=>location.hash+document.getElementById('pick').open)=='#buildsfalse');ok(L+'focus returns to the build',await $(()=>document.activeElement.dataset.pick)=='t')
  await open('#w=Bow');await p.locator('#who').click();await p.locator('#pgrid [data-o=Fox]').click();await p.waitForTimeout(120);ok(L+'character picked next to the weapons',await $(()=>location.hash)=='#w=Bow&c=Fox',await $(()=>location.hash))
+ await p.goForward();await p.waitForTimeout(150);ok(L+'Forward does not lose the character',await $(()=>location.hash)=='#w=Bow&c=Fox',await $(()=>location.hash))
+ await open('#characters');await p.locator('a.item[href="#character/fox"]').click();await p.locator('#dx').dblclick({force:true}).catch(()=>{});await p.waitForTimeout(200);ok(L+'double click on close stays here',p.url().endsWith('#characters'),p.url())
+ await open('#s=Damage,Size');await p.locator('#any').focus();await p.keyboard.press('Enter');ok(L+'All/Any keeps the focus',await $(()=>document.activeElement.id)=='any')
+ await open('#w=Bow');await p.locator('.wt .inf[href="#weapon/axe"]').focus();await p.keyboard.press('Enter');await p.locator('#dbody [data-add]').click();await p.keyboard.press('Escape');await p.waitForTimeout(150);ok(L+'focus returns after adding',await $(()=>document.activeElement.getAttribute('href'))=='#weapon/axe')
+ await p.locator('#q').fill('anvil');await p.goBack();await p.waitForTimeout(80);await p.goForward();await p.waitForTimeout(80);ok(L+'result count is read out',/result/.test(await $(()=>document.getElementById('count').textContent)))
  // drawing again keeps focus and open sections
  await open('#stats');await p.locator('#page details summary').first().click();await p.locator('#page a[href="#status/burn"]').click();await shut();ok(L+'sections stay open',await p.locator('#page details[open]').count()==1);ok(L+'focus returns to the list',await $(()=>document.activeElement.getAttribute('href'))=='#status/burn')
  await open('#quests');await p.locator('[data-qt=Items]').click();ok(L+'filter keeps the focus',await $(()=>document.activeElement.dataset.qt)=='Items')

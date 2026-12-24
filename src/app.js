@@ -126,7 +126,7 @@ function detail(e){
  const q=e.t=='quest'?[]:refs(e,x=>x.t=='quest'),o=refs(e,x=>x.t!='quest'),skins=q.filter(x=>x.type=='Skins'&&e.t!='character'),rest=q.filter(x=>!skins.includes(x)&&x.id!=e.quest);
  $('dbody').innerHTML=`<div class="dhead"><div class="dt">${pic(e)}<div><h2 id="dname" tabindex="-1">${esc(heading(e))}</h2><span>${SUB[e.t](e)}</span></div></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="dmain">${BODY[e.t](e)}
  ${block('Quests that need it',rest.length?cards(rest.slice(0,40)):'')}${skins.length?`<details class="more"><summary>${many(skins.length,'skin quest')}</summary>${cards(skins)}</details>`:''}${block('Also mentioned by',o.length?`<div class="chips">${o.map(x=>chip(x.t,x.slug)).join('')}</div>`:'')}</div>`;
- hide();const d=$('detail');if(!d.open)d.showModal();d.scrollTop=0;$('dname').focus({preventScroll:true});document.title=`${heading(e)} - Megabonk Compendium`}
+ hide();const d=$('detail');if(!d.open){opener=spot(document.activeElement);d.showModal()}d.scrollTop=0;$('dname').focus({preventScroll:true});document.title=`${heading(e)} - Megabonk Compendium`}
 
 /* ---------- search: every word must appear; names count more than texts ---------- */
 const norm=s=>plain(s).toLowerCase().replace(/’/g,"'");
@@ -135,7 +135,7 @@ function search(q){const w=norm(q).split(/\s+/).filter(Boolean),full=w.join(' ')
  return all.filter(e=>w.every(x=>e.hay.includes(x))).map(e=>[e.nm==full?0:e.nm.startsWith(full)?1:(' '+e.nm).includes(' '+full)?2:w.every(x=>e.nm.includes(x))?3:4,e]).sort((a,b)=>a[0]-b[0])}
 const open=new Set;
 function results(){const r=search(found),g={};for(const [s,e] of r)(g[e.t]??=[s,[]])[1].push(e);
- const n=r.length;say(n?many(n,'result'):'Nothing found');return `<div class="head"><h1>${n?many(n,'result'):'Nothing found'}</h1></div>`+(n?Object.entries(g).sort((a,b)=>a[1][0]-b[1][0]).map(([t,[,l]])=>sec(TYPES[t][0],cards(open.has(t)?l:l.slice(0,6))+(l.length>6&&!open.has(t)?`<button class="link all" data-all="${t}">Show all ${l.length}</button>`:''))).join(''):'<p class="empty">Try fewer or shorter words.</p>')}
+ const n=r.length;return `<div class="head"><h1>${n?many(n,'result'):'Nothing found'}</h1></div>`+(n?Object.entries(g).sort((a,b)=>a[1][0]-b[1][0]).map(([t,[,l]])=>sec(TYPES[t][0],cards(open.has(t)?l:l.slice(0,6))+(l.length>6&&!open.has(t)?`<button class="link all" data-all="${t}">Show all ${l.length}</button>`:''))).join(''):'<p class="empty">Try fewer or shorter words.</p>')}
 
 /* ---------- which page is open: the address decides, so Back and links work ---------- */
 const setHash=h=>{try{history.replaceState(history.state,'',h||location.pathname+location.search)}catch{}};
@@ -146,23 +146,25 @@ function show(v){const f=spot(document.activeElement);view=v;
  $('links').innerHTML=VIEWS.map(([k,l])=>`<a href="${k=='weapons'?buildHash()||'#':'#'+k}" data-view="${k}"${k==v?' aria-current="page"':''}>${l}</a>`).join('');
  const a=$('links').querySelector('[aria-current]');if(a)$('links').scrollLeft=a.offsetLeft-$('links').clientWidth/2+a.offsetWidth/2;
  if(v=='weapons')draw();else if(v=='builds')plans();else{const k=[v,found,v=='quests'&&qtype,...open].join('|');if(k!=drawn){drawn=k;$('page').innerHTML=v=='search'?results():PAGE[v]()}}
+ if(v!='weapons')say(v=='search'?$('page').querySelector('h1').textContent:'');
  if(f&&document.activeElement==document.body)document.querySelector(f)?.focus({preventScroll:true});
  jump()}
 function route(first){
  const h=location.hash.slice(1),mine=history.state;if(first&&!mine)history.replaceState({},'');
  const e=E[h.split('/')[0]]?.[h.split('/')[1]];
  if(e){if(!view){base=HOME[e.t]=='weapons'?'':'#'+HOME[e.t];show(HOME[e.t])}detail(e);return}
- if($('detail').open){$('detail').close()}document.title='Megabonk Compendium';base=location.hash;
+ const from=$('detail').open&&opener;if($('detail').open)$('detail').close();document.title='Megabonk Compendium';base=location.hash;
  const v=h=='tomelist'?'tomes':h.startsWith('find=')?'search':VIEWS.some(x=>x[0]==h)?h:'weapons';
  // A build changed on a detail page wins over the older address, but not over a pasted link
  if(v=='weapons'){if((first||h||view!='weapons')&&!(dirty&&mine))readBuild(h);dirty=false}
  if(v=='search'){found=new URLSearchParams(h).get('find')||'';if($('q').value.trim()!=found)$('q').value=found}else{found='';$('q').value=''}
- const same=v==view;show(v);if(!same&&!first)scrollTo(0,history.state?.y||0)}
+ const same=v==view;show(v);if(!same&&!first)scrollTo(0,history.state?.y||0);
+ if(from&&(document.activeElement==document.body||$('detail').contains(document.activeElement)))document.querySelector(from)?.focus({preventScroll:true})}
 const go=(h,s)=>{const y=scrollY;history.replaceState({...history.state,y},'');history.pushState(s||{},'',h||location.pathname+location.search);route()};
 const leave=()=>{if(location.hash.includes('/')&&!location.hash.includes('='))setHash(base);route()};
-const closeDetail=()=>{const n=history.state?.depth;if(n){after=leave;history.go(-n)}else leave()};
-let after=null;// what to do once the browser has gone back
-addEventListener('popstate',()=>{if($('pick').open)$('pick').close();if(after){const f=after;after=null;f()}else route()});
+const closeDetail=()=>{if(after)return;const n=history.state?.depth;if(n){after=leave;history.go(-n)}else leave()};
+let after=null,opener='';// what to do once the browser has gone back
+addEventListener('popstate',()=>{if($('pick').open)$('pick').close();else if(!after&&history.state?.pick)return history.back();if(after){const f=after;after=null;f()}else route()});
 document.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
  const a=e.target.closest('a[href^="#"]');
@@ -179,7 +181,7 @@ document.addEventListener('click',e=>{
  if(plan){addPlan([CH[plan].weapon],plan);return}
  if(t.id=='who'){choose({live:true},'c');return}
  if(s)tog(S,s);else if(w)tog(B,w);else if(t.id=='save'){addPlan([...B],C);return}else if(t.id=='clear'){B.clear();C=''}else if(t.id=='all'||t.id=='any')mode=t.id;else return;
- draw();if(!box)(w&&document.querySelector('#build .picked button')||$('who')).focus({preventScroll:true});if(box)box.querySelector(s?`[data-s="${s}"]`:`[data-w="${CSS.escape(w)}"]`)?.focus({preventScroll:true})});
+ draw();if(!box&&(w||t.id=='clear'))(w&&document.querySelector('#build .picked button')||$('who')).focus({preventScroll:true});if(box)box.querySelector(s?`[data-s="${s}"]`:`[data-w="${CSS.escape(w)}"]`)?.focus({preventScroll:true})});
 $('detail').addEventListener('cancel',e=>{e.preventDefault();closeDetail()});
 $('detail').addEventListener('click',e=>{if(e.target==$('detail'))closeDetail()});
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;jump()},{rootMargin:'0px 0px -80px'}).observe($('build'));
@@ -237,4 +239,4 @@ function hint(e){
 document.addEventListener('pointerover',e=>{if(e.pointerType!='touch')hint(e)});
 document.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hint(e)});
 document.addEventListener('focusout',hide);document.documentElement.addEventListener('pointerleave',hide);addEventListener('scroll',hide,true);
-route(true);
+route(true);if(history.state?.pick)history.back();

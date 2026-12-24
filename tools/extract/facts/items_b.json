@@ -200,7 +200,7 @@
     "Size makes the radius bigger, but never more than 8 m. It is only read when you pick up a copy.",
     "The explosion cannot trigger other on-hit items."
    ],
-   "stacking": "Copies only add radius: 3 + n m, max 8 m at 5 copies. 1/3/10 copies: 4/6/8 m. Crit Chance stays +2%",
+   "stacking": "1/3/10 copies: 4/6/8 m radius. Each copy adds 1 m, up to 8 m at 5 copies. Crit Chance stays +2%.",
    "text": "Crits have a 50% chance to explode and damage nearby enemies for 50% damage",
    "stats": [
     "CritChance"
@@ -236,7 +236,7 @@
     "Size makes the radius bigger, but never more than 10 m. It is only read when you pick up a copy.",
     "The explosion cannot trigger other on-hit items."
    ],
-   "stacking": "+20 Thorns per copy. Radius 5 + n m, max 10 m at 5 copies: 6/8/10 m with 1/3/10 copies. Chance and explosion damage stay the same",
+   "stacking": "1/3/10 copies: 6/8/10 m radius. Each copy adds 20 Thorns and 1 m, up to 10 m at 5 copies. Chance and explosion damage stay the same.",
    "text": "Thorns damage has a 50% chance to explode and damage nearby enemies",
    "stats": [
     "Thorns"
@@ -330,7 +330,7 @@
     "Bonus = your current horizontal speed / base movement speed - 1. Moving 40% faster than base speed gives the full bonus of one copy.",
     "Updated every 0.25 s."
    ],
-   "stacking": "n x min(extra speed, 40% x n), so the cap grows with the square of your copies: +40%/+360%/+4,000% with 1/3/10 copies",
+   "stacking": "1/3/10 copies: at most +40%/+360%/+4,000%. Each copy raises both the strength and the limit, so the limit grows with the square of your copies.",
    "text": "The faster you move, the more Attack Speed you gain. Max 40% per stack.",
    "stats": [
     "AttackSpeed"
@@ -364,7 +364,7 @@
     "The text says 50%, but the game rolls twice with one copy, so it is 25%.",
     "Bloodmark stores 75% of base damage per stack, multiplied by your Damage, and bursts when it ends or when it is enough to kill."
    ],
-   "stacking": "0.5 stacks per hit per copy: 2 copies always add 1, 3 copies add 1 plus 50% for another, 10 copies add 5. Lifesteal adds n times as many stacks",
+   "stacking": "1 copy: 25% chance for 1 stack. 2 copies: always 1. 3 copies: 1, and a 50% chance for another. 10 copies: 5. Lifesteal adds 1/3/10 times as many stacks with 1/3/10 copies.",
    "text": "Lifesteal now triggers Bloodmark stacks. Also gain 50% chance to apply Bloodmark",
    "stats": [],
    "tags": [
@@ -636,7 +636,7 @@
     "Size makes the radius bigger, but never more than 8 m. It is only read when you pick up a copy.",
     "The explosion cannot trigger other on-hit items."
    ],
-   "stacking": "Copies only add radius: 3 + n m, max 8 m at 5 copies. 1/3/10 copies: 4/6/8 m",
+   "stacking": "1/3/10 copies: 4/6/8 m radius. Each copy adds 1 m, up to 8 m at 5 copies. Nothing else changes.",
    "text": "Attacks have a 25% chance to explode, dealing 65% Damage to surrounding enemies",
    "stats": [],
    "tags": [

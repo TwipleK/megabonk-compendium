@@ -2177,7 +2177,7 @@
 "The text says 50%, but the game rolls twice with one copy, so it is 25%.",
 "Bloodmark stores 75% of base damage per stack, multiplied by your Damage, and bursts when it ends or when it is enough to kill."
 ],
-"stacking": "0.5 stacks per hit per copy: 2 copies always add 1, 3 copies add 1 plus 50% for another, 10 copies add 5. Lifesteal adds n times as many stacks",
+"stacking": "1 copy: 25% chance for 1 stack. 2 copies: always 1. 3 copies: 1, and a 50% chance for another. 10 copies: 5. Lifesteal adds 1/3/10 times as many stacks with 1/3/10 copies.",
 "tags": [
 "on hit"
 ],
@@ -2484,7 +2484,7 @@
 "Size makes the radius bigger, but never more than 8 m. It is only read when you pick up a copy.",
 "The explosion cannot trigger other on-hit items."
 ],
-"stacking": "Copies only add radius: 3 + n m, max 8 m at 5 copies. 1/3/10 copies: 4/6/8 m",
+"stacking": "1/3/10 copies: 4/6/8 m radius. Each copy adds 1 m, up to 8 m at 5 copies. Nothing else changes.",
 "tags": [
 "on hit"
 ],
@@ -2734,7 +2734,7 @@
 "Size makes the radius bigger, but never more than 8 m. It is only read when you pick up a copy.",
 "The explosion cannot trigger other on-hit items."
 ],
-"stacking": "Copies only add radius: 3 + n m, max 8 m at 5 copies. 1/3/10 copies: 4/6/8 m. Crit Chance stays +2%",
+"stacking": "1/3/10 copies: 4/6/8 m radius. Each copy adds 1 m, up to 8 m at 5 copies. Crit Chance stays +2%.",
 "tags": [
 "on crit"
 ],
@@ -2798,7 +2798,7 @@
 "Size makes the radius bigger, but never more than 10 m. It is only read when you pick up a copy.",
 "The explosion cannot trigger other on-hit items."
 ],
-"stacking": "+20 Thorns per copy. Radius 5 + n m, max 10 m at 5 copies: 6/8/10 m with 1/3/10 copies. Chance and explosion damage stay the same",
+"stacking": "1/3/10 copies: 6/8/10 m radius. Each copy adds 20 Thorns and 1 m, up to 10 m at 5 copies. Chance and explosion damage stay the same.",
 "tags": [
 "when hit"
 ],
@@ -2931,7 +2931,7 @@
 "Bonus = your current horizontal speed / base movement speed - 1. Moving 40% faster than base speed gives the full bonus of one copy.",
 "Updated every 0.25 s."
 ],
-"stacking": "n x min(extra speed, 40% x n), so the cap grows with the square of your copies: +40%/+360%/+4,000% with 1/3/10 copies",
+"stacking": "1/3/10 copies: at most +40%/+360%/+4,000%. Each copy raises both the strength and the limit, so the limit grows with the square of your copies.",
 "tags": [
 "while moving"
 ],
@@ -3576,7 +3576,7 @@
 "Freeze lasts 2.5 + 0.1n seconds, up to 6, times your Duration stat, rounded to the nearest half second.",
 "Each enemy can be frozen at most 15 times. This limit shrinks late in the final swarm and reaches 0 after 50 minutes."
 ],
-"stacking": "Chance is n / (n + 10), so each copy adds less and it never reaches 100%: 9.1% / 23.1% / 50% with 1 / 3 / 10 copies. Freeze time after rounding: 2.5 / 3 / 3.5 seconds.",
+"stacking": "1/3/10 copies: 9.1%/23.1%/50% chance and 2.5/3/3.5 s of freeze. Each copy adds less chance, and it never reaches 100%.",
 "tags": [
 "on hit"
 ],
@@ -3594,7 +3594,7 @@
 "You still need enough gold to open the chest.",
 "A free chest does not raise the price of the next one."
 ],
-"stacking": "Chance is n / (n + 10), so each copy adds less and it never reaches 100%: 9.1% / 23.1% / 50% with 1 / 3 / 10 copies.",
+"stacking": "1/3/10 copies: 9.1%/23.1%/50% chance. Each copy adds less, and it never reaches 100%.",
 "tags": [
 "chests",
 "economy"
@@ -5314,7 +5314,7 @@ null
 ]
 ],
 "facts": [
-"Counts 6 enemies: Skeleton, [[enemy/golden-skeleton|Golden Skeleton]], [[enemy/xp-skeleton|XP Skeleton]], [[enemy/armored-skeleton|Armored Skeleton]], [[enemy/dusty-skeleton|Dusty Skeleton]] and [[enemy/armored-dusty-skeleton|Armored Dusty Skeleton]]. [[enemy/calciums-dad|Calcium's Dad]] does not count."
+"Counts 6 enemies: Skeleton, [[enemy/golden-skeleton|Golden Skeleton]], [[enemy/xp-skeleton|XP Skeleton]], [[enemy/armored-skeleton|Armored Skeleton]], [[enemy/dusty-skeleton|Dusty Skeleton]] and [[enemy/armored-dusty-skeleton|Armored Dusty Skeleton]]. Calcium's Dad does not count."
 ]
 },
 {
@@ -12060,7 +12060,9 @@ null
 "Miniboss"
 ]
 ],
-"facts": []
+"facts": [
+"As [[character/calcium|Calcium]] on Desert tier 2 or higher he also comes out of the skeleton statue, with 65 times his normal health."
+]
 },
 {
 "name": "Zombie",
