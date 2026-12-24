@@ -40,7 +40,7 @@
    "details": [
     "Damage is 1.5x base damage, multiplied by your Damage. It can crit.",
     "Base damage is 8 + your character level.",
-    "Bob lives 10 s, multiplied by Duration.",
+    "Bob lives 10 s. Duration counts twice for him: at 1.5x Duration he lives 22.5 s.",
     "Falling and jumping count too, because the full 3D distance is measured.",
     "Bob's hits can trigger on-hit items at full chance."
    ],
@@ -51,7 +51,7 @@
     "summon",
     "while moving"
    ],
-   "evidence": "ItemBobDead.Tick, GetDamage; EffectManager.SpawnGhostProjectile; ItemProjectile.Set"
+   "evidence": "ItemBobDead.Tick, GetDamage; EffectManager.SpawnGhostProjectile passes the duration on unchanged; ItemProjectile.Set multiplies it by Duration again"
   },
   "Bob's Light": {
    "effect": "Every 42 s, a blast of light kills all normal enemies within 30 m",
@@ -197,7 +197,7 @@
    "effect": "+2% Crit Chance, and crits have a 50% chance to explode for 50% of the crit's damage",
    "details": [
     "The explosion hits all enemies within 4 m, including the target.",
-    "Size makes the radius bigger, but it is only read when you pick up a copy.",
+    "Size makes the radius bigger, but never more than 8 m. It is only read when you pick up a copy.",
     "The explosion cannot trigger other on-hit items."
    ],
    "stacking": "Copies only add radius: 3 + n m, max 8 m at 5 copies. 1/3/10 copies: 4/6/8 m. Crit Chance stays +2%",
@@ -233,7 +233,7 @@
    "details": [
     "The explosion deals 50% of that hit's damage.",
     "Damage from Cactus, Aegis and Electric Plug can explode too.",
-    "Size makes the radius bigger, but it is only read when you pick up a copy.",
+    "Size makes the radius bigger, but never more than 10 m. It is only read when you pick up a copy.",
     "The explosion cannot trigger other on-hit items."
    ],
    "stacking": "+20 Thorns per copy. Radius 5 + n m, max 10 m at 5 copies: 6/8/10 m with 1/3/10 copies. Chance and explosion damage stay the same",
@@ -254,11 +254,13 @@
    ],
    "stacking": "+50% per copy (linear)",
    "text": "Deal 50% more Damage while airborne",
-   "stats": [],
+   "stats": [
+    "DamageMultiplier"
+   ],
    "tags": [
     "airborne"
    ],
-   "evidence": "ItemScarf.PreAttack"
+   "evidence": "ItemScarf.UpdateDamage when you leave or touch the ground: DamageMultiplier Addition 0.5 x amount"
   },
   "Shattered Knowledge": {
    "effect": "XP shards damage every enemy they fly through",
@@ -296,7 +298,7 @@
     "Updated every second."
    ],
    "stacking": "Each copy: +10% Armor and +2 Thorns per 1% Armor. The two multiply: its own Armor alone gives 20/180/2,000 Thorns with 1/3/10 copies",
-   "text": "",
+   "text": "Gain +2 Thorns for every 1% Armor. Also gain 10% Armor.",
    "stats": [
     "Armor",
     "Thorns"
@@ -341,7 +343,7 @@
   "Anvil": {
    "effect": "Weapon upgrades improve 1 more stat",
    "details": [
-    "Without it, an upgrade improves 2 stats, or 1 to 2 stats at one of the low rarities.",
+    "Without it, an upgrade improves 2 stats. A Common upgrade improves only 1 stat half of the time.",
     "Never more stats than the weapon has upgradable stats.",
     "Only affects weapon upgrades, not tomes.",
     "You can only hold 1."
@@ -357,7 +359,8 @@
   "Bloody Cleaver": {
    "effect": "Lifesteal adds Bloodmark, and hits have a 25% chance to add 1 Bloodmark stack",
    "details": [
-    "Every time Lifesteal triggers, the enemy gets that many Bloodmark stacks for 4 s.",
+    "Each time Lifesteal triggers, the enemy gets 1 Bloodmark stack per HP it gives you, for 4 s.",
+    "Lifesteal only triggers while your HP or Overheal is not full.",
     "On-hit Bloodmark lasts 5 s.",
     "The text says 50%, but the game rolls twice with one copy, so it is 25%.",
     "Bloodmark stores 75% of base damage per stack, multiplied by your Damage, and bursts when it ends or when it is enough to kill."
@@ -371,9 +374,9 @@
    "evidence": "ItemBloodyCleaver.ProcOnHitEffects; PlayerHealth.OnEnemyDamaged"
   },
   "Big Bonk": {
-   "effect": "Hits have a 2% chance to deal 20x damage",
+   "effect": "Hits have a 2% chance to deal 20x the hit's damage",
    "details": [
-    "All enemies within 7 m, including the target, also take 100% of the hit with strong knockback."
+    "All enemies within 7 m, including the target, also take 100% of the hit's damage with 1.25x knockback."
    ],
    "stacking": "+1.5% chance, +10x damage and +1 m radius (max 10 m) per extra copy: 2%/5%/15.5%, 20x/40x/110x, 7/9/10 m with 1/3/10 copies",
    "text": "2% chance to BONK an enemy, dealing 20x Damage",
@@ -403,7 +406,7 @@
    "effect": "Hits have a 23.1% chance to leave a fire field that deals 100% of the hit every 0.4 s",
    "details": [
     "The field lasts 2 s, multiplied by Duration (1 to 3 s).",
-    "It starts about 6.5 m wide in radius, multiplied by Size, and shrinks to 0.5 m.",
+    "Its radius starts at about 6.5 m, multiplied by Size, and shrinks to 0.5 m.",
     "Fire damage from your weapons gets the same chance to burn for 3 s.",
     "Burn deals 85% of base damage per second, multiplied by your Damage.",
     "The field itself does not cause burn or trigger on-hit items."
@@ -505,7 +508,7 @@
    "details": [
     "Freeze lasts 3 s, multiplied by Duration.",
     "Ice damage from other sources can freeze too.",
-    "Freeze, stun and charm share a limit of 15 affected enemies at once. After 20 min of the final swarm the limit slowly drops, to 0 at 50 min.",
+    "Each enemy can be frozen at most 15 times. This limit shrinks late in the final swarm and reaches 0 after 50 minutes.",
     "The extra Ice damage cannot trigger other on-hit items."
    ],
    "stacking": "Extra damage 40% per copy: 40%/120%/400%. Chance 0.2n / (0.2n + 0.5): 28.6%/54.5%/80%. Freeze chance 0.4n / (0.4n + 0.6): 40%/66.7%/87%",
@@ -521,6 +524,7 @@
    "details": [
     "An execute kills a normal enemy outright.",
     "Bosses lose 2% of max HP instead and give no Damage bonus.",
+    "Some ghosts cannot be executed either. They also lose 2% of max HP, but they do give the Damage bonus.",
     "Can execute at most once every 0.3 s.",
     "The Damage bonus is permanent for the run."
    ],
@@ -533,13 +537,13 @@
     "on hit",
     "on kill"
    ],
-   "evidence": "ItemJoesDagger.PreAttack; DamageUtility.ApplyExecute"
+   "evidence": "ItemJoesDagger.PreAttack; DamageUtility.ApplyExecute; EnemyData canBeExecuted=false on GhostPurple, GhostRed, GhostGrave1-4, GhostInvincible, GhostKing"
   },
   "Lightning Orb": {
    "effect": "Hits have a 26.5% chance to strike a random enemy within 40 m for 40% of the hit",
    "details": [
     "Lightning also gets a 26.5% chance to stun for 3 s, multiplied by Duration. This includes Lightning damage from other sources.",
-    "Freeze, stun and charm share a limit of 15 affected enemies at once. After 20 min of the final swarm the limit slowly drops, to 0 at 50 min.",
+    "Each enemy can be stunned at most 15 times. This limit shrinks late in the final swarm and reaches 0 after 50 minutes.",
     "The strike does not bounce and cannot trigger other on-hit items."
    ],
    "stacking": "Damage 40% per copy: 40%/120%/400%. Strike and stun chance 0.9 x 0.25n / (0.25n + 0.6): 26.5%/50%/72.6%",
@@ -630,7 +634,7 @@
    "effect": "Hits have a 25% chance to explode for 65% of the hit's damage in a 4 m radius",
    "details": [
     "Hits all enemies in range, including the target.",
-    "Size makes the radius bigger, but it is only read when you pick up a copy.",
+    "Size makes the radius bigger, but never more than 8 m. It is only read when you pick up a copy.",
     "The explosion cannot trigger other on-hit items."
    ],
    "stacking": "Copies only add radius: 3 + n m, max 8 m at 5 copies. 1/3/10 copies: 4/6/8 m",
@@ -712,15 +716,6 @@
  "unsure": [
   "Weeb Headset: leftover code only, not obtainable. It has a class and a factory case but no item data, name or description.",
   "Speed Boi: enemy movement and weapon cooldowns are slowed; I found no slowdown of the player's own velocity, but did not trace every timer in player movement.",
-  "Turbo Skates: the quadratic cap (0.4 x n squared) contradicts the text 'Max 40% per stack'. It is what the code does, not tested in game.",
-  "Soul Harvester: souls on despawn follows from the event it listens to, not tested in game.",
-  "Golden Ring: Shady Guy has its own 0.25% check for it, which looks unused because the ring is never put in the run's item pool.",
-  "Slutty Cannon: no kill check found although the text says on kill."
- ],
- "todo": [
-  "Spiky Shield: exact number formatting of the in-game text (text left empty)",
-  "Anvil: name of the rarity (value 1 in ERarity) at which upgrades improve only 1 or 2 stats before Anvil",
-  "Recheck sign and percent formatting of filled in placeholders against GetLocalizationKeys (Pumpkin +8, Snek +4, Credit Card, Pot, Wizard's Hat, Beefy Ring)",
-  "Check stats names against EStat enum file (validated here only by regex search)"
+  "Golden Ring: Shady Guy has its own 0.25% check for it, which looks unused because the ring is never put in the run's item pool."
  ]
 }

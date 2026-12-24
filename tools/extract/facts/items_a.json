@@ -53,7 +53,7 @@
     "Triggers every time damage gets through, including hits on your shield and Kevin's punches. Evaded and fully blocked hits do not count.",
     "Fires 1 + 2n spikes, up to 50, spread evenly in a full circle.",
     "Each spike deals 5n + Thorns damage, multiplied by your Damage stat. It can crit.",
-    "Each spike hits one enemy.",
+    "Spikes reach 15 m and each one hits one enemy.",
     "Spikes can trigger your on-hit items at half the normal chance."
    ],
    "stacking": "+2 spikes and +5 damage per spike per copy. Spikes: 3 / 7 / 21. Damage before Thorns: 5 / 15 / 50 with 1 / 3 / 10 copies.",
@@ -62,7 +62,7 @@
    "tags": [
     "when hit"
    ],
-   "evidence": "ItemCactus.OnTakeDamage and spike SphereCast; proc coefficient 0.5"
+   "evidence": "ItemCactus.OnTakeDamage and spike SphereCast (radius 0.5, max distance 15, one hit; raw disassembly); proc coefficient 0.5"
   },
   "Clover": {
    "effect": "+10% Luck",
@@ -120,7 +120,7 @@
     "Charge Shrines do not count, because you only stand in them. Talking to Shady Guy does not count either.",
     "Each ghost flies to an enemy, hits it once and is gone.",
     "Damage is 2 x base damage, multiplied by your Damage stat. Base damage here is 8 + your character level. It can crit.",
-    "Ghosts last 30 seconds before Duration bonuses. Projectile Speed makes them faster.",
+    "Ghosts last 30 seconds. Duration counts twice for them: at 1.5x Duration they last 67.5 seconds. Projectile Speed makes them faster.",
     "Ghosts trigger your on-hit items at the normal chance.",
     "Up to 180 ghosts can exist. After that, new damage is added to a ghost that is already flying."
    ],
@@ -133,7 +133,7 @@
     "shrines",
     "summon"
    ],
-   "evidence": "ItemGhost.OnInteract, EffectManager.SpawnGhostProjectile, PoolManager ghost pool 180, InteractableShadyGuy.Interact returns false"
+   "evidence": "ItemGhost.OnInteract, EffectManager.SpawnGhostProjectile, PoolManager ghost pool 180, InteractableShadyGuy.Interact returns false; Duration multiplied in ItemGhost.SpawnGhost and again in ItemProjectile.Set"
   },
   "Golden Glove": {
    "effect": "15% chance for 1 extra gold per kill",
@@ -257,7 +257,7 @@
    "tags": [
     "passive stats"
    ],
-   "evidence": "ItemOldMask stat modifier: EliteSpawnIncrease Flat 0.15 x amount; EnemyStats.GetEliteChance"
+   "evidence": "ItemOldMask stat modifier: EliteSpawnIncrease Flat 0.15 x amount; EnemyStats.GetEliteChance; the enemy spawn code compares a random roll directly with it"
   },
   "Skuleg": {
    "effect": "+7% Difficulty",
@@ -341,7 +341,8 @@
    "details": [
     "The game rolls the chance twice, so one copy really works 12.25% of the time instead of 35%.",
     "Each Bloodmark stack stores 0.75 x base damage, multiplied by your Damage stat. Base damage here is 8 + your character level.",
-    "The stored damage bursts when it is enough to kill the enemy, or when 5 seconds pass without a new stack.",
+    "The stored damage bursts when it is enough to kill the enemy, or when 5 seconds run out.",
+    "Each successful first roll resets the 5 seconds, even if the second roll adds no stack.",
     "Some attacks have a lower chance. The burst does not trigger on-hit items."
    ],
    "stacking": "First roll 35% per copy, then 1 sure stack for every full 100% and a second roll for the rest. Result: 12.25% with 1 copy, 49% with 2, 1 stack + 5% with 3, 3 stacks + 50% with 10.",
@@ -420,7 +421,7 @@
   "Brass Knuckles": {
    "effect": "+25% damage to enemies within 10 m",
    "details": [
-    "The bonus is added to your other percentage damage bonuses, not multiplied on top.",
+    "The bonus is a flat damage bonus like Gym Sauce: it is added first, then your percentage damage bonuses multiply the total.",
     "It also applies to most damage dealt by items."
    ],
    "stacking": "+25% damage and +2 m range per copy: 25% / 75% / 250% within 10 / 14 / 28 m with 1 / 3 / 10 copies.",
@@ -430,7 +431,7 @@
     "on hit",
     "aura"
    ],
-   "evidence": "ItemBrassKnuckles pre-attack: additive 0.25 x amount, range 8 + 2 x amount"
+   "evidence": "ItemBrassKnuckles pre-attack: 0.25 x amount added to the base (flat) part at StatComponents +20, not the additive part at +24; range 8 + 2 x amount"
   },
   "Campfire": {
    "effect": "Standing still gives +1,100 HP Regen, about 18 HP per second",
@@ -719,16 +720,7 @@
   }
  },
  "unsure": [
-  "Cactus: the spike range looks like 15 m (constant near the sphere cast), but it was not confirmed that this constant is the range, so it is left out.",
-  "Beacon: the Graveyard map multiplies placed shrines by 1.5, extra ones probably included. Not checked whether every Graveyard stage uses this placement code, so it is left out.",
-  "Ghost: the Duration stat is applied twice in the code (item and projectile). Only 'before Duration bonuses' is stated.",
   "Borgar: the code holds a max amount of 20, but no call to it was found. It may be unused, so it is left out.",
-  "Old Mask: 0.6% is the value returned by the game's elite chance function. Its caller was not read.",
   "Text fields: filled in from the format strings in GetDescription and the English text tables, not taken from the running game."
- ],
- "todo": [
-  "Old Mask: read the caller of EnemyStats.GetEliteChance to confirm the 0.6% base chance is used as is.",
-  "Cactus: confirm the 15 m spike range in the raw disassembly, then add it to details.",
-  "Beacon: check the second shrine placement path (MapGenerationController.GenerateMap) and the Graveyard x1.5 multiplier."
  ]
 }

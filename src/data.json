@@ -2077,7 +2077,7 @@
 "effect": "Weapon upgrades improve 1 more stat",
 "text": "Weapon Upgrades can now have +1 stats",
 "facts": [
-"Without it, an upgrade improves 2 stats, or 1 to 2 stats at one of the low rarities.",
+"Without it, an upgrade improves 2 stats. A Common upgrade improves only 1 stat half of the time.",
 "Never more stats than the weapon has upgradable stats.",
 "Only affects weapon upgrades, not tomes.",
 "You can only hold 1."
@@ -2093,10 +2093,10 @@
 {
 "name": "Big Bonk",
 "rarity": "Legendary",
-"effect": "Hits have a 2% chance to deal 20x damage",
+"effect": "Hits have a 2% chance to deal 20x the hit's damage",
 "text": "2% chance to BONK an enemy, dealing 20x Damage",
 "facts": [
-"All enemies within 7 m, including the target, also take 100% of the hit with strong knockback."
+"All enemies within 7 m, including the target, also take 100% of the hit's damage with 1.25x knockback."
 ],
 "stacking": "+1.5% chance, +10x damage and +1 m radius (max 10 m) per extra copy: 2%/5%/15.5%, 20x/40x/110x, 7/9/10 m with 1/3/10 copies",
 "tags": [
@@ -2112,7 +2112,8 @@
 "effect": "Lifesteal adds Bloodmark, and hits have a 25% chance to add 1 Bloodmark stack",
 "text": "Lifesteal now triggers Bloodmark stacks. Also gain 50% chance to apply Bloodmark",
 "facts": [
-"Every time Lifesteal triggers, the enemy gets that many Bloodmark stacks for 4 s.",
+"Each time Lifesteal triggers, the enemy gets 1 Bloodmark stack per HP it gives you, for 4 s.",
+"Lifesteal only triggers while your HP or Overheal is not full.",
 "On-hit Bloodmark lasts 5 s.",
 "The text says 50%, but the game rolls twice with one copy, so it is 25%.",
 "Bloodmark stores 75% of base damage per stack, multiplied by your Damage, and bursts when it ends or when it is enough to kill."
@@ -2151,7 +2152,7 @@
 "text": "15% chance to summon dragonfire when hitting enemies. Fire damage can now apply burn.",
 "facts": [
 "The field lasts 2 s, multiplied by Duration (1 to 3 s).",
-"It starts about 6.5 m wide in radius, multiplied by Size, and shrinks to 0.5 m.",
+"Its radius starts at about 6.5 m, multiplied by Size, and shrinks to 0.5 m.",
 "Fire damage from your weapons gets the same chance to burn for 3 s.",
 "Burn deals 85% of base damage per second, multiplied by your Damage.",
 "The field itself does not cause burn or trigger on-hit items."
@@ -2251,7 +2252,7 @@
 "facts": [
 "Freeze lasts 3 s, multiplied by Duration.",
 "Ice damage from other sources can freeze too.",
-"Freeze, stun and charm share a limit of 15 affected enemies at once. After 20 min of the final swarm the limit slowly drops, to 0 at 50 min.",
+"Each enemy can be frozen at most 15 times. This limit shrinks late in the final swarm and reaches 0 after 50 minutes.",
 "The extra Ice damage cannot trigger other on-hit items."
 ],
 "stacking": "Extra damage 40% per copy: 40%/120%/400%. Chance 0.2n / (0.2n + 0.5): 28.6%/54.5%/80%. Freeze chance 0.4n / (0.4n + 0.6): 40%/66.7%/87%",
@@ -2270,6 +2271,7 @@
 "facts": [
 "An execute kills a normal enemy outright.",
 "Bosses lose 2% of max HP instead and give no Damage bonus.",
+"Some ghosts cannot be executed either. They also lose 2% of max HP, but they do give the Damage bonus.",
 "Can execute at most once every 0.3 s.",
 "The Damage bonus is permanent for the run."
 ],
@@ -2291,7 +2293,7 @@
 "text": "25% chance to summon lightning when hitting enemies. Lightning can now stun enemies.",
 "facts": [
 "Lightning also gets a 26.5% chance to stun for 3 s, multiplied by Duration. This includes Lightning damage from other sources.",
-"Freeze, stun and charm share a limit of 15 affected enemies at once. After 20 min of the final swarm the limit slowly drops, to 0 at 50 min.",
+"Each enemy can be stunned at most 15 times. This limit shrinks late in the final swarm and reaches 0 after 50 minutes.",
 "The strike does not bounce and cannot trigger other on-hit items."
 ],
 "stacking": "Damage 40% per copy: 40%/120%/400%. Strike and stun chance 0.9 x 0.25n / (0.25n + 0.6): 26.5%/50%/72.6%",
@@ -2420,7 +2422,7 @@
 "text": "Attacks have a 25% chance to explode, dealing 65% Damage to surrounding enemies",
 "facts": [
 "Hits all enemies in range, including the target.",
-"Size makes the radius bigger, but it is only read when you pick up a copy.",
+"Size makes the radius bigger, but never more than 8 m. It is only read when you pick up a copy.",
 "The explosion cannot trigger other on-hit items."
 ],
 "stacking": "Copies only add radius: 3 + n m, max 8 m at 5 copies. 1/3/10 copies: 4/6/8 m",
@@ -2507,7 +2509,7 @@
 "facts": [
 "Damage is 1.5x base damage, multiplied by your Damage. It can crit.",
 "Base damage is 8 + your character level.",
-"Bob lives 10 s, multiplied by Duration.",
+"Bob lives 10 s. Duration counts twice for him: at 1.5x Duration he lives 22.5 s.",
 "Falling and jumping count too, because the full 3D distance is measured.",
 "Bob's hits can trigger on-hit items at full chance."
 ],
@@ -2670,7 +2672,7 @@
 "text": "Crits have a 50% chance to explode and damage nearby enemies for 50% damage",
 "facts": [
 "The explosion hits all enemies within 4 m, including the target.",
-"Size makes the radius bigger, but it is only read when you pick up a copy.",
+"Size makes the radius bigger, but never more than 8 m. It is only read when you pick up a copy.",
 "The explosion cannot trigger other on-hit items."
 ],
 "stacking": "Copies only add radius: 3 + n m, max 8 m at 5 copies. 1/3/10 copies: 4/6/8 m. Crit Chance stays +2%",
@@ -2734,7 +2736,7 @@
 "facts": [
 "The explosion deals 50% of that hit's damage.",
 "Damage from Cactus, [[weapon/aegis|Aegis]] and [[item/electric-plug|Electric Plug]] can explode too.",
-"Size makes the radius bigger, but it is only read when you pick up a copy.",
+"Size makes the radius bigger, but never more than 10 m. It is only read when you pick up a copy.",
 "The explosion cannot trigger other on-hit items."
 ],
 "stacking": "+20 Thorns per copy. Radius 5 + n m, max 10 m at 5 copies: 6/8/10 m with 1/3/10 copies. Chance and explosion damage stay the same",
@@ -2762,7 +2764,9 @@
 ],
 "price": 0,
 "quest": null,
-"stats": []
+"stats": [
+"Damage"
+]
 },
 {
 "name": "Shattered Knowledge",
@@ -2824,7 +2828,7 @@
 "name": "Spiky Shield",
 "rarity": "Epic",
 "effect": "+10% Armor, and +2 Thorns for every 1% Armor",
-"text": "",
+"text": "Gain +2 Thorns for every 1% Armor. Also gain 10% Armor.",
 "facts": [
 "Uses your Armor before diminishing returns.",
 "Updated every second."
@@ -2943,7 +2947,7 @@
 "effect": "+25% damage to enemies within 10 m",
 "text": "Deal +25% more damage to nearby enemies.",
 "facts": [
-"The bonus is added to your other percentage damage bonuses, not multiplied on top.",
+"The bonus is a flat damage bonus like [[item/gym-sauce|Gym Sauce]]: it is added first, then your percentage damage bonuses multiply the total.",
 "It also applies to most damage dealt by items."
 ],
 "stacking": "+25% damage and +2 m range per copy: 25% / 75% / 250% within 10 / 14 / 28 m with 1 / 3 / 10 copies.",
@@ -3294,7 +3298,8 @@
 "facts": [
 "The game rolls the chance twice, so one copy really works 12.25% of the time instead of 35%.",
 "Each Bloodmark stack stores 0.75 x base damage, multiplied by your Damage stat. Base damage here is 8 + your character level.",
-"The stored damage bursts when it is enough to kill the enemy, or when 5 seconds pass without a new stack.",
+"The stored damage bursts when it is enough to kill the enemy, or when 5 seconds run out.",
+"Each successful first roll resets the 5 seconds, even if the second roll adds no stack.",
 "Some attacks have a lower chance. The burst does not trigger on-hit items."
 ],
 "stacking": "First roll 35% per copy, then 1 sure stack for every full 100% and a second roll for the rest. Result: 12.25% with 1 copy, 49% with 2, 1 stack + 5% with 3, 3 stacks + 50% with 10.",
@@ -3370,7 +3375,7 @@
 "Triggers every time damage gets through, including hits on your shield and Kevin's punches. Evaded and fully blocked hits do not count.",
 "Fires 1 + 2n spikes, up to 50, spread evenly in a full circle.",
 "Each spike deals 5n + Thorns damage, multiplied by your Damage stat. It can crit.",
-"Each spike hits one enemy.",
+"Spikes reach 15 m and each one hits one enemy.",
 "Spikes can trigger your on-hit items at half the normal chance."
 ],
 "stacking": "+2 spikes and +5 damage per spike per copy. Spikes: 3 / 7 / 21. Damage before Thorns: 5 / 15 / 50 with 1 / 3 / 10 copies.",
@@ -3449,7 +3454,7 @@
 "[[object/charge-shrine|Charge Shrines]] do not count, because you only stand in them. Talking to [[object/shady-guy|Shady Guy]] does not count either.",
 "Each ghost flies to an enemy, hits it once and is gone.",
 "Damage is 2 x base damage, multiplied by your Damage stat. Base damage here is 8 + your character level. It can crit.",
-"Ghosts last 30 seconds before Duration bonuses. Projectile Speed makes them faster.",
+"Ghosts last 30 seconds. Duration counts twice for them: at 1.5x Duration they last 67.5 seconds. Projectile Speed makes them faster.",
 "Ghosts trigger your on-hit items at the normal chance.",
 "Up to 180 ghosts can exist. After that, new damage is added to a ghost that is already flying."
 ],
