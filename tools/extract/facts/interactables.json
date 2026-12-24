@@ -11,14 +11,14 @@
    "count": "46 on Forest and Desert, 69 on Graveyard, times your chest amount stat",
    "effect": "Pay gold for a random item. The price goes up with every paid chest in the run.",
    "details": [
-    "Price = chest price stat x (30 x 1.22^n + 35n + extra), rounded. n = paid chests opened this run. It does not reset between stages.",
+    "Price = Chest price x (30 x 1.22^n + 35n + extra), rounded. n = paid chests opened this run. It does not reset between stages.",
     "Extra: +300 x (n - 10) above 10 chests, +550 x (n - 20) above 20, +1200 x (n - 30) above 30, +2400 x (n - 30) above 40, +4500 x (n - 30) above 50. All that apply are added together.",
     "Each chest spot has a 5% chance to hold a free chest instead.",
     "The turbo challenge uses a fixed 92 chests before the map multiplier. A challenge without items has no chests.",
     "Item rarity at 0% Luck: Common 75.7%, Rare 16.2%, Epic 6.5%, Legendary 1.6%.",
     "At 50% Luck: 68.5 / 18.8 / 9.6 / 3.1%. At 100%: 62.4 / 20.4 / 12.4 / 4.7%. At 200%: 52.5 / 22.0 / 17.1 / 8.4%.",
     "Rarities with no unlocked and unbanished item are skipped.",
-    "The Key item gives 10% per copy to open a chest for free. A chest opened this way does not raise the price."
+    "The Key item gives a chance to open a chest for free: n / (n + 10), so 9.1% with 1 Key, 33% with 5, 50% with 10. A chest opened this way does not raise the price."
    ],
    "unlocks": [
     "a_key"
@@ -71,7 +71,7 @@
    "details": [
     "The first elite on the first stage always drops one, unless it came from a Challenge shrine.",
     "Bosses and minibosses always drop one, except on the final boss stage.",
-    "Other enemies: 0.05% x powerup chance stat x a time factor. The time factor climbs from 0 to 2 over 420 seconds since the last such chest. Elites have double the chance."
+    "Other enemies: 0.05% x Powerup Drop Chance x a time factor. The time factor climbs from 0 to 2 in the 7 minutes after the last such chest. Elites have double the chance."
    ],
    "unlocks": [],
    "evidence": "EffectManager chest drop on enemy death, OpenChest"
@@ -92,7 +92,7 @@
     "Gold = 30% of the current chest price, at most 1000.",
     "Permanent Luck: 0.25% on stage 1, 0.5% on stage 2, 0.75% on stage 3.",
     "Pumpkin item: +18% XP and gold per copy.",
-    "A health orb heals 33% of your max health. The powerup boost stat raises this."
+    "A health orb heals 33% of your max HP. Powerup Multiplier raises this."
    ],
    "unlocks": [
     "a_goldenSneakers",
@@ -189,7 +189,7 @@
     "Leaving the circle drains the charge 4 times as fast as it fills.",
     "The 3 offers are always different stats, picked evenly from 28 stats.",
     "Each offer rolls its own rarity. At 0% Luck: Common 75.1%, Uncommon 15.0%, Rare 7.5%, Epic 2.0%, Legendary 0.4%.",
-    "At 50% Luck: 67.1 / 17.2 / 11.0 / 3.8 / 1.0%. At 100%: 60.2 / 18.3 / 14.0 / 5.7 / 1.8%. At 200%: 48.8 / 19.0 / 18.6 / 9.7 / 4.0%.",
+    "At 50% Luck: 67.1 / 17.2 / 11.0 / 3.7 / 1.0%. At 100%: 60.2 / 18.3 / 14.0 / 5.7 / 1.8%. At 200%: 48.8 / 19.0 / 18.6 / 9.7 / 4.0%.",
     "Rarity multiplies the value: Uncommon x1.2, Rare x1.4, Epic x1.6, Legendary x2.",
     "0.8% of Charge Shrines are golden. All 3 offers are then Legendary.",
     "Wrench: +7.5% reward value and 4% less charge time per copy. The charge time never drops below 0.2 seconds.",
@@ -231,9 +231,9 @@
     "Graveyard"
    ],
    "count": "About 2.8 per stage on Forest and Desert, about 4.7 on Graveyard",
-   "effect": "Adds one more stage boss when you start the boss.",
+   "effect": "For the rest of the stage, every miniboss event and the stage boss bring one more boss, and bosses have +16% HP.",
    "details": [
-    "Works once. Each used shrine adds 1 boss.",
+    "Works once. Every used shrine adds 1 more boss and another +16% HP. With 2 curses you fight 3 bosses with 1.32x HP each.",
     "The portal only opens when all bosses are dead.",
     "Does not spawn until you have more than 2 runs on your save.",
     "On Graveyard each used curse also adds 1 more ghost to every coffin."
@@ -296,7 +296,7 @@
    "count": "8 on Forest and Desert, 12 on Graveyard",
    "effect": "Raises Difficulty by 5% for the rest of the run and drops gold.",
    "details": [
-    "Gold = 10% of the current chest price, at least 25.",
+    "Gold = 10% of the current chest price, at least 25, before Gold Gain.",
     "Works once."
    ],
    "unlocks": [],
@@ -330,9 +330,9 @@
    "count": "About 2.8 per stage on Forest and Desert, about 4.7 on Graveyard",
    "effect": "Sells 1 of 3 items for gold. He leaves after you buy one.",
    "details": [
-    "He shows up in one of 4 rarities. At 0% Luck: Common 53.3%, Rare 26.7%, Epic 13.3%, Legendary 6.7%.",
+    "He shows up in one of 4 rarities: Common 53.3%, Rare 26.7%, Epic 13.3%, Legendary 6.7%. Luck does not change this.",
     "He has up to 3 items. None of them is below his own rarity. Each rolls its rarity with half of your Luck and can be better.",
-    "Base price = chest price stat x 30 x 1.22^(0.65n) x stage number x rarity. n = paid chests this run.",
+    "Base price = Chest price x 30 x 1.22^(0.65n) x stage number x rarity. n = paid chests this run.",
     "Rarity multiplier: Common 1, Rare 2, Epic 4, Legendary 8.",
     "Every item gets its own random price multiplier between 0.5 and 1.5.",
     "If you leave without buying, he stays and you can come back.",
@@ -357,7 +357,7 @@
    "count": "1 or 2 per stage on Forest and Desert. 4, 6 or 8 on Graveyard",
    "effect": "Clones one of your items, but eats another random item of the same rarity.",
    "details": [
-    "Each Microwave works with one rarity only: Common 75%, Rare 15%, Epic 7.5%, Legendary 2.5% at 0% Luck. Luck improves this.",
+    "Each Microwave works with one rarity only: Common 75%, Rare 15%, Epic 7.5%, Legendary 2.5%. Luck does not change this.",
     "Uses: Common 3, Rare 2, Epic 2, Legendary 1.",
     "Price per use = 34% of the current chest price. It does not raise the chest price.",
     "You need at least 2 different items of that rarity.",
@@ -1267,7 +1267,7 @@
   "Corrupted chest type exists in code, but no prefab uses it.",
   "Boss Curse: unused curses very likely do not carry over, because the counter sits on an object that is reloaded with every stage. No line of code that resets it was found.",
   "Challenge shrine: the exact number of enemies depends on the wave strength formula, which is only described in words here.",
-  "Final boss: how much the pylons heal per tick was not worked out. When the Leave portal appears was not read.",
+  "Final boss: the pylons heal about 2.3% of the boss's max HP per minute, times a number of pylons. Whether that number is all pylons or only the active ones was not settled. When the Leave portal appears was not read.",
   "Tumbleweed: the silver amount per drop looks like 1, but the pickup value was not confirmed.",
   "Tornado: that they carry the player comes from the quest text. The lifting force was not worked out.",
   "Wrench at pylons: it shortens the charge time, but the exact amount is left out.",

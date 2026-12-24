@@ -8,7 +8,7 @@
    "how": [
     "Minimum 1.",
     "You gain +1 flat max HP per level (level 20 = +20), before percent bonuses.",
-    "When max HP goes up, you are healed by the same amount."
+    "When max HP goes up, you are healed by the same amount, times your Healing."
    ],
    "evidence": "PlayerStatsNew.GetBaseValue; PlayerHealth.OnLevelUp, UpdateMaxValues"
   },
@@ -58,7 +58,7 @@
    "how": [
     "Damage reduction = armor / (armor + 0.75) x 0.999.",
     "50% armor = 40% less damage, 100% = 57.1%, 200% = 72.7%.",
-    "Attacks flagged as boss damage use only half of that reduction, final boss attacks use three quarters.",
+    "Against boss attacks only half of that reduction counts, against final boss attacks three quarters.",
     "A hit deals at least 1 damage after armor."
    ],
    "evidence": "PlayerStatsNew.CheckFinalValue; DamageUtility.GetPlayerDamage"
@@ -144,7 +144,7 @@
    "cap": null,
    "how": [
     "Time between attacks = weapon cooldown / (weapon attack speed x Attack Speed) + projectile count x time between shots in a burst.",
-    "Burst shots also come faster with Attack Speed, down to the weapon's minimum and one physics tick."
+    "Burst shots also come faster with Attack Speed, down to a minimum set by the weapon."
    ],
    "evidence": "WeaponUtility.GetWeaponCooldown, GetBurstInterval"
   },
@@ -467,7 +467,7 @@
     "Upgrade and shrine offers, Common / Uncommon / Rare / Epic / Legendary: at 0% Luck 75.1% / 15.0% / 7.5% / 2.0% / 0.4%, at 100% 60.2% / 18.3% / 14.0% / 5.7% / 1.8%, at 200% 48.8% / 19.0% / 18.6% / 9.7% / 4.0%.",
     "Items from normal chests, Common / Rare / Epic / Legendary: at 0% Luck 75.7% / 16.2% / 6.5% / 1.6%, at 100% 62.4% / 20.4% / 12.4% / 4.7%, at 200% 52.5% / 22.0% / 17.1% / 8.4%.",
     "Shrine offer values by rarity: Common 1x, Uncommon 1.2x, Rare 1.4x, Epic 1.6x, Legendary 2x.",
-    "Luck does not change drop chances or proc chances."
+    "Luck does not change drop chances, the chance of item effects, or the rarity of Shady Guys and Microwaves."
    ],
    "evidence": "PlayerStatsNew.GetBaseValue; Rarity.CalculateRarityWeights, GetUpgradeOfferRarity, GetEncounterOfferRarity, GetItemRarity, GetMultiplier; EncounterUtility.GetRandomStatOffers; ItemUtility.TryProc"
   },
@@ -509,9 +509,9 @@
    "Tier 1 / 2 / 3: HP x0.8 / 0.95 / 1.05, speed x0.85 / 0.98 / 1.065, damage x0.75 / 0.95 / 1.1. The Graveyard always counts as tier 3.",
    "Time bonus per minute: HP +0.1, damage +0.028, speed +0.025, knockback resistance +0.028, each times Enemy scaling. After 10 minutes HP is 2x. The clock keeps running across stages of a run and stops in the final boss stage.",
    "Stage HP bonus: stage 1 +0, stage 2 +27 x (1 + 0.45 x Difficulty), stage 3 +145 x (1 + 0.45 x Difficulty). Example: stage 2 at 10 minutes with 0% Difficulty = 1 + 1 + 27 = 29x HP before tier.",
-   "Damage = base damage x tier x (1 + time + stage + swarm + Difficulty), elites x1.5. Stage bonus: +2 in stage 2, +4 in stage 3.",
-   "Speed = base speed x tier x (1 + time + stage + swarm + 0.5 x Difficulty). Stage bonus: +0.18 in stage 2, +0.46 in stage 3. Maximum speed 90. After 12 minutes of final swarm the maximum rises by 6 per minute, up to 250.",
-   "In a crypt, enemies get +0.2 speed multiplier for every second you are over the time limit.",
+   "Damage = base damage x tier x (1 + time + stage + swarm + Difficulty) x Enemy damage, elites x1.5. Stage bonus: +2 in stage 2, +4 in stage 3. The Graveyard has only one stage, so it gets no stage bonus.",
+   "Speed = base speed x tier x (1 + time + stage + swarm + 0.5 x Difficulty) x Enemy speed. Stage bonus: +0.18 in stage 2, +0.46 in stage 3. Maximum speed 90. After 12 minutes of final swarm the maximum rises by 6 per minute, up to 250. Big Bob is the exception: his speed is always 10.",
+   "In a crypt, enemies get +0.2 added to that speed sum for every second you are over the time limit.",
    "Final swarm HP bonus: 4^minutes - 1 (1 min +3, 3 min +63, 5 min +1023). Damage bonus: 2^minutes - 1 (5 min +31). Speed bonus: half of the HP bonus, at most +20.",
    "All swarm enemies also have 1.3x HP and 1.2x speed.",
    "Bosses and minibosses have 2.5x HP in stage 2 and 5x in stage 3.",
@@ -528,14 +528,14 @@
   "spawning": [
    "The game earns spawn credits per second: Enemy amount x (1 + 0.5 x stage minutes) x (1 + 0.7 x Difficulty + 0.4 per stage after the first). Each enemy costs credits.",
    "Example: minute 6 of stage 1 with 0% Difficulty = 4 credits per second.",
-   "Target number of enemies: (5 + 200 x stage progress) x the same Difficulty and stage multiplier x Enemy amount. Above the target only 25% of the credits come in.",
+   "Target number of enemies: (5 + 20 per minute of the stage) x (1 + 0.7 x Difficulty + 0.4 per stage after the first) x Enemy amount. The first part stops growing at 205 after 10 minutes, no matter how long the stage is. At 9:00 it is 185, at 8:00 it is 165. Above the target only 25% of the credits come in.",
    "Spawns happen every 2 seconds, faster with Difficulty (100% = every 1 second, at least 0.2 seconds).",
    "At most 550 enemies at once. In the final swarm 400, and 300 after 2 minutes of it.",
    "Every 60 seconds one new enemy type can join. It must belong to the map and stage, be past its earliest time and be affordable. For the next 30 seconds only this new type spawns.",
    "Swarm events stop normal spawns and aim for (240 + 65 per stage after the first) x (1 + Difficulty) enemies.",
    "A miniboss slows normal spawns to 25% for 20 seconds, a stage boss to 50% for 30 seconds.",
    "When a new type is picked, all types that qualify are equally likely. The earliest time counts from the start of the stage.",
-   "Minibosses cost 40 credits and are also in this list, but one spawn wave never has that many credits without Enemy amount bonuses (at most about 18)."
+   "Minibosses cost 40 credits and are also in this list. Without Enemy amount bonuses one spawn wave has at most about 18 credits, so they do not show up as normal enemies."
   ],
   "ghosts": [
    "The final swarm starts when the stage timer runs out. When the stage boss dies, normal spawns stop and the timer jumps to 10 seconds left.",
@@ -571,19 +571,19 @@
    {
     "enemy": "GhostRed",
     "facts": [
-     "The nuke and the Graveyard lamp explosion kill it with only a 33% chance. If not, it loses 15% (nuke) or 4.5% (lamp) of its max HP.",
-     "The explosion of the Bob's Lantern item always kills it.",
+     "The Nuke powerup and the Graveyard lamp explosion always kill it.",
+     "The explosion of the Bob's Lantern item kills it with only a 33% chance. If not, it loses 4% of its max HP.",
      "Cannot be executed. Knockback resistance 50."
     ]
    },
    {
     "enemy": "GhostInvincible",
     "facts": [
-     "Has 2,147,483,647 base HP and damage, so touching it is deadly. Speed 6.5."
+     "Has 2,147,483,647 HP, which never changes, and the same base damage, so touching it is deadly. Base speed 6.5, and it gets faster every second."
     ]
    }
   ],
-  "evidence": "EnemyStats; CombatScaling; RunConfig.GetEnemyHp/Speed/Damage; Enemy.InitEnemy; EnemyManager.SpawnBoss, GetNumMaxEnemies; BaseSummoner; StageSummoner; SwarmSummoner; SummonerController; EffectManager.OnEnemyDied, CheckChestSpawn",
+  "evidence": "EnemyStats; CombatScaling; RunConfig.GetEnemyHp/Speed/Damage; Enemy.InitEnemy; EnemyManager.SpawnBoss, GetNumMaxEnemies; BaseSummoner; StageSummoner; SwarmSummoner; SummonerController; EffectManager.OnEnemyDied, CheckChestSpawn; KillEnemyTrigger.OnTriggerEnter (canOneshotRedGhost true for nuke and lamp, false for the lantern item); StageSummoner.GetNumTargetEnemies divides the stage timer by MapData.stageDuration = 600",
   "table": [
    {
     "enemy": "Bee",
@@ -1114,7 +1114,7 @@
      "Never elite",
      "Cannot be executed",
      "Flies",
-     "Knockback resistance 1e+10"
+     "Knockback resistance 10 billion"
     ]
    },
    {
@@ -1659,19 +1659,19 @@
    "name": "Burn",
    "effect": "Damage once per second",
    "details": [
-    "Deals 6.8 x Damage each second (0.85 x your base damage of 8).",
+    "Deals 0.85 x base damage x Damage each second. Base damage is 8 + your character level: 7.65 at level 1, 49.3 at level 50 (with 1x Damage).",
     "Does not stack. A new burn only refreshes the time.",
     "Cannot crit and does not trigger item effects.",
     "Items use 3 seconds, so 3 hits at 1x Duration."
    ],
-   "evidence": "DebuffFire.MyTick, GetStacks; MyPlayer..cctor; ItemDragonfire"
+   "evidence": "DebuffFire.MyTick; MyPlayer.OnLevelUp, CalculateBaseDamage (8 + level); ItemDragonfire"
   },
   {
    "name": "Freeze",
    "effect": "Enemy moves at 30% speed",
    "details": [
     "A frozen enemy still moves and can hurt you. It does not stand still.",
-    "No damage. Does not stack. Items use 3 seconds."
+    "No damage. Does not stack. Ice Cube freezes for 3 seconds, Ice Crystal for 2.5 + 0.1 per copy, at most 6."
    ],
    "evidence": "DebuffIce..cctor; EnemyMovementRb.SetVelocity; ItemIceCube"
   },
@@ -1696,12 +1696,12 @@
    "name": "Bloodmark",
    "effect": "Stored damage that bursts",
    "details": [
-    "Stored damage = stacks x 6 x Damage (0.75 x your base damage of 8 per stack). Stacks add up without a limit.",
+    "Stored damage = stacks x 0.75 x base damage x Damage. Base damage is 8 + your character level, so one stack stores 6.75 at level 1 and 43.5 at level 50 (with 1x Damage). Stacks add up without a limit.",
     "Bursts when it runs out, or as soon as the stored damage is enough to kill the enemy.",
     "If the enemy dies first, nothing bursts.",
     "Cannot crit, does not trigger item effects and does not cause lifesteal. Items use 4 or 5 seconds."
    ],
-   "evidence": "DebuffBloodmark.AddStacks, OnEnemyDamaged, OnRemove, .ctor; ItemBloodyCleaver, ItemGlovesBlood, ItemUnstableTransfusion"
+   "evidence": "DebuffBloodmark.AddStacks, OnEnemyDamaged, OnRemove, .ctor; ItemBloodyCleaver, ItemGlovesBlood, ItemUnstableTransfusion; MyPlayer.OnLevelUp, CalculateBaseDamage (8 + level)"
   },
   {
    "name": "Echo",
@@ -1837,7 +1837,7 @@
     "Reaches 75 units, multiplied by Powerup Multiplier. The blast grows to full size in about 1 second.",
     "It kills elites too.",
     "Bosses and minibosses lose 15% of their max HP instead.",
-    "Each Red Ghost has a 33% chance to die, otherwise it also loses 15% of its max HP."
+    "Red Ghosts die too."
    ],
    "evidence": "PowerupConstants.GetExplosionRadius; Explosion.Start, FixedUpdate; KillEnemyTrigger.OnTriggerEnter; raw.json KillEnemyTrigger and collider of NukePickupEffect"
   }
@@ -1854,7 +1854,7 @@
    "name": "XP",
    "effect": "Gives XP",
    "details": [
-    "Each enemy drops its own XP value. Close drops merge.",
+    "Every enemy is worth 1 XP, an elite 10 XP, before XP Gain. Close drops merge.",
     "Pickup speed is higher after 10 seconds of final swarm."
    ],
    "evidence": "Pickup; PickupManager; EffectManager.OnEnemyDied"
@@ -1894,13 +1894,12 @@
   "Fall damage: safe up to a landing speed of 30 + Jump Height (37 by default). Above that 10 + 80 x (speed - 37) / 147. It never takes your last HP. Armor and shield help.",
   "No fall damage: Spaceman always, everyone else when crouching or sliding while landing on a slope. Calcium and Tony McZoom do not need to crouch for it.",
   "The same enemy can only hit you by touch once every 0.3 seconds.",
-  "Item effects on hit only trigger if the hit has a proc coefficient above 0."
+  "Damage from poison, burn and Bloodmark never triggers item effects."
  ],
  "unsure": [
   "A function for late final swarm armor and evasion penetration exists (0.0002 per minute after 60 minutes), but no other code calls it. It seems unused (EnemyStats.GetEvasionAndArmorPenetration).",
-  "Enemies have a 'nuke protection' flag in the data (Red Ghost, bosses, minibosses), but I found no code that reads it. The nuke rule above comes from KillEnemyTrigger.",
-  "Stage HP and damage numbers for Forest, Desert and Graveyard come from the stage number only. The Graveyard counts as stage 1 for them.",
-  "The nuke reach of 75 units assumes the explosion object is not scaled by a parent when it is spawned."
+  "The enemy data has a 'nuke protection' setting (Red Ghost, bosses, minibosses), but no code that reads it was found. The nuke rule above comes from the explosion's own code.",
+  "The nuke reach of 75 units assumes that nothing else resizes the explosion when it appears. bonk.wiki says 150, but that is the width of the blast, not its reach."
  ],
  "todo": []
 }
