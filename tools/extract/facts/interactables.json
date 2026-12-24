@@ -1259,7 +1259,6 @@
  },
  "unsure": [
   "All counts are what the game tries to place. A spot that cannot be placed is skipped, so the real number can be lower.",
-  "Beacon heal: 2.5% x n of max health per tick is likely, but the health field was not confirmed, so it is left out of the facts.",
   "New saves seem to fix the rarity of the first 6 chests (1 Rare, 3 Epic, 6 Legendary, others Common). Off by one is possible, so it is left out of the facts.",
   "Corrupted chest type exists in code, but no prefab uses it.",
   "Boss Curse: unused curses very likely do not carry over, because the counter sits on an object that is reloaded with every stage. No line of code that resets it was found.",
