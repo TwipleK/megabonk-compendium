@@ -15,7 +15,7 @@ for s in raw['SkinData']: want[f"skin/{char[s['character']]} {en(s)}"]=pid(s['ic
 for s in raw['ShopItemData']: want['shop/'+s['name']]=pid(s['icon'])
 for m in raw['MapData']:
     if m['isEnabled']: want['map/'+en(m)]=pid(m['mapIconBig'])
-for c in raw['ChallengeData']: want['challenge/'+en(c)]=pid(c['icon'])
+for c in raw['ChallengeData']: want['challenge/'+c['name'][2:]]=pid(c['icon'])
 for i in raw['ItemData']:
     if i['rarity']=='Quest': want['item/'+en(i)]=pid(i['icon'])
 byname={v[1]:(f,int(k)) for f in('sharedassets2.assets','sharedassets1.assets') for k,v in names[f].items() if v[0]=='Texture2D'}

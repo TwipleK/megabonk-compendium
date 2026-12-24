@@ -1,0 +1,1281 @@
+{
+ "interactables": [
+  {
+   "name": "Chest",
+   "kind": "chest",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "46 on Forest and Desert, 69 on Graveyard, times your chest amount stat",
+   "effect": "Pay gold for a random item. The price goes up with every paid chest in the run.",
+   "details": [
+    "Price = chest price stat x (30 x 1.22^n + 35n + extra), rounded. n = paid chests opened this run. It does not reset between stages.",
+    "Extra: +300 x (n - 10) above 10 chests, +550 x (n - 20) above 20, +1200 x (n - 30) above 30, +2400 x (n - 30) above 40, +4500 x (n - 30) above 50. All that apply are added together.",
+    "Each chest spot has a 5% chance to hold a free chest instead.",
+    "The turbo challenge uses a fixed 92 chests before the map multiplier. A challenge without items has no chests.",
+    "Item rarity at 0% Luck: Common 75.7%, Rare 16.2%, Epic 6.5%, Legendary 1.6%.",
+    "At 50% Luck: 68.5 / 18.8 / 9.6 / 3.1%. At 100%: 62.4 / 20.4 / 12.4 / 4.7%. At 200%: 52.5 / 22.0 / 17.1 / 8.4%.",
+    "Rarities with no unlocked and unbanished item are skipped.",
+    "The Key item gives 10% per copy to open a chest for free. A chest opened this way does not raise the price."
+   ],
+   "unlocks": [
+    "a_key"
+   ],
+   "evidence": "MoneyUtility.GetChestPrice, SpawnInteractables.SpawnChests, Rarity.GetItemRarity, InteractableChest, ItemKey.OnInitOrAmountChanged"
+  },
+  {
+   "name": "Free Chest",
+   "kind": "chest",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "5% of all chest spots",
+   "effect": "Costs nothing and does not raise the price of other chests.",
+   "details": [
+    "Same item rarity chances as a normal chest."
+   ],
+   "unlocks": [],
+   "evidence": "SpawnInteractables.SpawnChests, InteractableChest"
+  },
+  {
+   "name": "Crypt chest",
+   "kind": "chest",
+   "maps": [
+    "Graveyard"
+   ],
+   "count": "2 in every crypt room. One room type has 1 more, or Snek in its place",
+   "effect": "Free chest inside the crypt.",
+   "details": [
+    "Costs nothing and does not raise the chest price.",
+    "Same item rarity chances as a normal chest."
+   ],
+   "unlocks": [
+    "a_potSteel"
+   ],
+   "evidence": "level2 CryptGeneration room prefabs, InteractableChest type FreeCrypt, DungeonSnekSpawner.Start, AchievementTracker.CheckPotUnlock"
+  },
+  {
+   "name": "Enemy chest drop",
+   "kind": "chest",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "No fixed number",
+   "effect": "Some enemies drop a free chest. You can pick it up after 0.6 seconds.",
+   "details": [
+    "The first elite on the first stage always drops one, unless it came from a Challenge shrine.",
+    "Bosses and minibosses always drop one, except on the final boss stage.",
+    "Other enemies: 0.05% x powerup chance stat x a time factor. The time factor climbs from 0 to 2 over 420 seconds since the last such chest. Elites have double the chance."
+   ],
+   "unlocks": [],
+   "evidence": "EffectManager chest drop on enemy death, OpenChest"
+  },
+  {
+   "name": "Small pot",
+   "kind": "container",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "40 per stage on Forest and Desert, plus 8 per Pumpkin item. On Graveyard only inside the crypt",
+   "effect": "Break it for XP, gold or a health orb, plus a little permanent Luck.",
+   "details": [
+    "45% XP, 45% gold, 10% one health orb. In a challenge without XP: 90% gold, 10% health.",
+    "XP = 7.5% of the XP your current level needs, rounded, plus 3.",
+    "Gold = 30% of the current chest price, at most 1000.",
+    "Permanent Luck: 0.25% on stage 1, 0.5% on stage 2, 0.75% on stage 3.",
+    "Pumpkin item: +18% XP and gold per copy.",
+    "A health orb heals 33% of your max health. The powerup boost stat raises this."
+   ],
+   "unlocks": [
+    "a_goldenSneakers",
+    "a_xpTome",
+    "a_potSteel"
+   ],
+   "evidence": "RandomObjectPlacer.GenerateInteractables, RandomObjectSpawner; MapGraveyard.randomObjectsOverride; InteractablePot; ItemPumpkin.GetExtraPotsSmall; PlayerHealth.OnPickup"
+  },
+  {
+   "name": "Big pot",
+   "kind": "container",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "15 per stage on Forest and Desert, plus 2 per Pumpkin item. On Graveyard only inside the crypt",
+   "effect": "Double the XP or gold of a small pot and 1.5 times the Luck.",
+   "details": [
+    "Permanent Luck: 0.375% on stage 1, 0.75% on stage 2, 1.125% on stage 3.",
+    "Same drop chances as a small pot."
+   ],
+   "unlocks": [
+    "a_goldenSneakers",
+    "a_xpTome",
+    "a_potSteel"
+   ],
+   "evidence": "RandomObjectPlacer.GenerateInteractables, RandomObjectSpawner; MapGraveyard.randomObjectsOverride; InteractablePot; ItemPumpkin.GetExtraPotsBig"
+  },
+  {
+   "name": "Small silver pot",
+   "kind": "container",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "6 per stage on Forest and Desert, 12 on Graveyard",
+   "effect": "Gives 1 silver.",
+   "details": [
+    "No XP, gold or Luck.",
+    "Only spawns if silver pots are turned on in the settings."
+   ],
+   "unlocks": [],
+   "evidence": "RandomObjectPlacer.RandomObjectSpawner, MapGraveyard.randomObjectsOverride, setting enable_silver_pots, InteractablePot"
+  },
+  {
+   "name": "Big silver pot",
+   "kind": "container",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "1 on Forest and Desert, 2 on Graveyard",
+   "effect": "Gives 2 silver.",
+   "details": [
+    "No XP, gold or Luck.",
+    "Only spawns if silver pots are turned on in the settings."
+   ],
+   "unlocks": [],
+   "evidence": "RandomObjectPlacer.RandomObjectSpawner, MapGraveyard.randomObjectsOverride, setting enable_silver_pots, InteractablePot"
+  },
+  {
+   "name": "Pumpkin",
+   "kind": "container",
+   "maps": [
+    "Graveyard"
+   ],
+   "count": "75 small and 30 big on Graveyard",
+   "effect": "A pot with a different look. Same rewards as a pot.",
+   "details": [
+    "Replaces the normal pots outside the crypt.",
+    "A small pumpkin gives the same as a small pot, a big pumpkin the same as a big pot.",
+    "The Pumpkin item does not add more of them. It only adds normal pots, which this map does not place outside the crypt.",
+    "The quest asks you to break every pumpkin on the map as Roberto."
+   ],
+   "unlocks": [
+    "a_pumpkin"
+   ],
+   "evidence": "MapGraveyard.randomObjectsOverride, RandomObjectPlacer.RandomObjectSpawner (extra pots only for PotSmall and PotBig), InteractablePot"
+  },
+  {
+   "name": "Charge Shrine",
+   "kind": "shrine",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "15 on Forest and Desert, 22 on Graveyard. Each Beacon adds 2 before the Graveyard x1.5",
+   "effect": "Stand in the circle for 5 seconds, then pick 1 of 3 permanent stat boosts.",
+   "details": [
+    "Leaving the circle drains the charge 4 times as fast as it fills.",
+    "The 3 offers are always different stats, picked evenly from 28 stats.",
+    "Each offer rolls its own rarity. At 0% Luck: Common 75.1%, Uncommon 15.0%, Rare 7.5%, Epic 2.0%, Legendary 0.4%.",
+    "At 50% Luck: 67.1 / 17.2 / 11.0 / 3.8 / 1.0%. At 100%: 60.2 / 18.3 / 14.0 / 5.7 / 1.8%. At 200%: 48.8 / 19.0 / 18.6 / 9.7 / 4.0%.",
+    "Rarity multiplies the value: Uncommon x1.2, Rare x1.4, Epic x1.6, Legendary x2.",
+    "0.8% of Charge Shrines are golden. All 3 offers are then Legendary.",
+    "Wrench: +7.5% reward value and 4% less charge time per copy. The charge time never drops below 0.2 seconds.",
+    "Beacon: charged shrines get a healing zone with a radius of 8 + 2n that heals every 0.5 seconds.",
+    "You can decline the offer.",
+    "The Chaos Tome quest needs every Charge Shrine on all 3 stages, each charged without leaving the circle."
+   ],
+   "unlocks": [
+    "a_suckyMagnet",
+    "a_chaosTome",
+    "a_tornado"
+   ],
+   "evidence": "ChargeShrine.Update, Complete, FindChargeTime; EncounterUtility.GetRandomStatOffers; EncounterData.GetOffers; ItemWrench; ItemBeacon; AchievementTracker.OnShrineCharged; EncounterUi.Open"
+  },
+  {
+   "name": "Shrine of Succ",
+   "kind": "shrine",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "About 2.8 per stage on Forest and Desert, about 4.7 on Graveyard",
+   "effect": "Pulls in all XP lying on the map.",
+   "details": [
+    "Works once."
+   ],
+   "unlocks": [
+    "a_attractionTome"
+   ],
+   "evidence": "InteractableShrineMagnet.Interact, PickupManager.PickupAllXp, SpawnInteractables.SpawnShrines, achievement data"
+  },
+  {
+   "name": "Boss Curse",
+   "kind": "shrine",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "About 2.8 per stage on Forest and Desert, about 4.7 on Graveyard",
+   "effect": "Adds one more stage boss when you start the boss.",
+   "details": [
+    "Works once. Each used shrine adds 1 boss.",
+    "The portal only opens when all bosses are dead.",
+    "Does not spawn until you have more than 2 runs on your save.",
+    "On Graveyard each used curse also adds 1 more ghost to every coffin."
+   ],
+   "unlocks": [
+    "a_speedBoi",
+    "a_hatHeadset"
+   ],
+   "evidence": "InteractableShrineCursed.Interact, SummonerController.SpawnStageBoss, SpawnInteractables.SpawnShrines, AchievementTracker.OnStageBossDefeated, OnStageBossDefeatedNum, InteractableCoffin.Interact"
+  },
+  {
+   "name": "Challenge shrine",
+   "kind": "shrine",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "About 2.8 per stage on Forest and Desert, about 4.7 on Graveyard",
+   "effect": "Summons a group of one enemy type. Kill them all and a free chest drops.",
+   "details": [
+    "The game picks one enemy type that can appear on this map and stage.",
+    "The size of the group follows the current strength of the enemy waves, times a random 3 to 5.",
+    "50% chance that the group is made only of elites.",
+    "When the last enemy of the group dies, a free chest appears at that spot.",
+    "Works once."
+   ],
+   "unlocks": [],
+   "evidence": "InteractableShrineChallenge.Interact, EnemyDied; ChallengeSummoner.Init, SpawnEnemies, GetInitialCredits"
+  },
+  {
+   "name": "Moai",
+   "kind": "shrine",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "About 2.8 per stage on Forest and Desert, about 4.7 on Graveyard",
+   "effect": "Pick 1 of 2 or 3 free items. How lucky you get depends on the mood of the Moai.",
+   "details": [
+    "The mood is random. Bad, neutral and good each have a 33% chance.",
+    "Bad: 2 items, rolled with half of your Luck. Neutral: 3 items with your normal Luck. Good: 3 items with 1.5 times your Luck.",
+    "1% chance for the best mood: 3 Legendary items.",
+    "The text tells you the mood. The backflip, the thumbs-up and one more line mean 3 Legendary items.",
+    "You can use refreshes and banishes here.",
+    "Works once."
+   ],
+   "unlocks": [],
+   "evidence": "InteractableShrineMoai.Interact, LevelupScreen.ShowLevelupScreen, LevelupScreen.Refresh, InventoryUtility.GetRandomItemsMoai, text table Game_Moai"
+  },
+  {
+   "name": "Greed Shrine",
+   "kind": "shrine",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "8 on Forest and Desert, 12 on Graveyard",
+   "effect": "Raises Difficulty by 5% for the rest of the run and drops gold.",
+   "details": [
+    "Gold = 10% of the current chest price, at least 25.",
+    "Works once."
+   ],
+   "unlocks": [],
+   "evidence": "InteractableShrineGreed.Interact, prefab GreedShrine statEffect Difficulty 0.05, RandomObjectPlacer.GenerateInteractables"
+  },
+  {
+   "name": "Shrine of Balance",
+   "kind": "shrine",
+   "maps": [
+    "Graveyard"
+   ],
+   "count": "About 4.7 per stage",
+   "effect": "Pick 1 of 2 deals. Each doubles one stat and halves another.",
+   "details": [
+    "The 4 stats in the two deals are all different, picked evenly from 25 stats.",
+    "It never touches Projectile Count, Extra Jumps, Difficulty or Elite Spawn Increase.",
+    "Works once.",
+    "You can decline both deals."
+   ],
+   "unlocks": [],
+   "evidence": "EncounterUtility.GetBalanceShrineOffers, EncounterData.GetOffers, InteractableShrineBalance.Interact, EncounterUi.Open"
+  },
+  {
+   "name": "Shady Guy",
+   "kind": "merchant",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "About 2.8 per stage on Forest and Desert, about 4.7 on Graveyard",
+   "effect": "Sells 1 of 3 items for gold. He leaves after you buy one.",
+   "details": [
+    "He shows up in one of 4 rarities. At 0% Luck: Common 53.3%, Rare 26.7%, Epic 13.3%, Legendary 6.7%.",
+    "He has up to 3 items. None of them is below his own rarity. Each rolls its rarity with half of your Luck and can be better.",
+    "Base price = chest price stat x 30 x 1.22^(0.65n) x stage number x rarity. n = paid chests this run.",
+    "Rarity multiplier: Common 1, Rare 2, Epic 4, Legendary 8.",
+    "Every item gets its own random price multiplier between 0.5 and 1.5.",
+    "If you leave without buying, he stays and you can come back.",
+    "The Golden Ring has only a 0.25% chance to be in his pool."
+   ],
+   "unlocks": [
+    "a_hatShadyBlack",
+    "a_hatShadyBlue",
+    "a_hatShadyPink",
+    "a_hatShadyGold"
+   ],
+   "evidence": "InteractableShadyGuy.Start, FindItems, UpdatePrices, OnShadyGuyDone; InventoryUtility.GetRandomItemsShadyGuy; MoneyUtility.GetItemPriceShadyGuy; Rarity.GetShadyGuyRarity; UpgradePicker.SelectItem"
+  },
+  {
+   "name": "Microwave",
+   "kind": "machine",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "1 or 2 per stage on Forest and Desert. 4, 6 or 8 on Graveyard",
+   "effect": "Clones one of your items, but eats another random item of the same rarity.",
+   "details": [
+    "Each Microwave works with one rarity only: Common 75%, Rare 15%, Epic 7.5%, Legendary 2.5% at 0% Luck. Luck improves this.",
+    "Uses: Common 3, Rare 2, Epic 2, Legendary 1.",
+    "Price per use = 34% of the current chest price. It does not raise the chest price.",
+    "You need at least 2 different items of that rarity.",
+    "You pick the item to clone. One copy of a random different item of the same rarity is removed.",
+    "Cooking time: Common 4 seconds, Rare 6, Epic 8, Legendary 10. Then you have to pick the item up.",
+    "After you take the last item, the Microwave explodes."
+   ],
+   "unlocks": [
+    "a_noelle",
+    "a_poisonGloves",
+    "a_hatMicrowave"
+   ],
+   "evidence": "InteractableMicrowave.Start, Interact, GetUses, GetPrice, GetCookTime, CookItem.MoveNext; RandomObjectPlacer; MapGraveyard.randomObjectsOverride"
+  },
+  {
+   "name": "Boss portal",
+   "kind": "portal",
+   "maps": [
+    "Forest",
+    "Desert"
+   ],
+   "count": "1 per stage",
+   "effect": "Summons the stage boss. Beat it to open the portal to the next stage.",
+   "details": [
+    "Bosses = 1 + used Boss Curses. The portal opens when all of them are dead.",
+    "Killing the last boss also pulls in all XP on the map.",
+    "Your tier sets how far you can go. Tier 1 ends on stage 1, tier 2 on stage 2, tier 3 goes on to stage 3 and the final boss.",
+    "On the last stage of your tier no portal opens after the boss."
+   ],
+   "unlocks": [
+    "a_clank",
+    "a_robinette",
+    "a_chadwell",
+    "a_ninja",
+    "a_vlad",
+    "a_cursedTome",
+    "a_holyBook",
+    "a_speedBoi",
+    "a_gamerGoggles",
+    "a_bossBuster",
+    "a_heroSword",
+    "a_spaceNoodle",
+    "a_quinsMask",
+    "a_hatHeadset",
+    "a_skin_amogSpeedrun",
+    "a_skin_athenaSpeedrun",
+    "a_skin_banditSpeedrun",
+    "a_skin_birdoSpeedrun",
+    "a_skin_bushSpeedrun",
+    "a_skin_calciumSpeedrun",
+    "a_skin_cl4nkSpeedrun",
+    "a_skin_diceheadSpeedrun",
+    "a_skin_foxSpeedrun",
+    "a_skin_megachadSpeedrun",
+    "a_skin_monkeSpeedrun",
+    "a_skin_ninjaSpeedrun",
+    "a_skin_noelleSpeedrun",
+    "a_skin_ogreSpeedrun",
+    "a_skin_robertoSpeedrun",
+    "a_skin_robinetteSpeedrun",
+    "a_skin_sirChadwellSpeedrun",
+    "a_skin_sirOofieSpeedrun",
+    "a_skin_spacemanSpeedrun",
+    "a_skin_tonyMcZoomSpeedrun",
+    "a_skin_vladSpeedrun"
+   ],
+   "evidence": "InteractableBossSpawner.Interact, OnEnemyReleasedFromPool, CanSpawnPortal; SummonerController.SpawnStageBoss; AchievementTracker.OnStageBossDefeated"
+  },
+  {
+   "name": "Banana",
+   "kind": "secret",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "1 per stage until its unlock is done",
+   "effect": "Touch it to unlock the Bananarang. You also get the weapon for this run.",
+   "details": [
+    "The quest calls it the hidden Banana."
+   ],
+   "unlocks": [
+    "a_bananarang"
+   ],
+   "evidence": "EffectManager.OnMapGenerationComplete, InteractableBananarang.Interact"
+  },
+  {
+   "name": "Monke cage and golden key",
+   "kind": "quest",
+   "maps": [
+    "Forest"
+   ],
+   "count": "1 cage and 1 key per stage until the unlock is done",
+   "effect": "Pick up the golden key, then open the cage to unlock Monke.",
+   "details": [
+    "You can't open the cage without the key.",
+    "The freed Monke runs off and vanishes after at most 120 seconds. You don't have to chase it."
+   ],
+   "unlocks": [
+    "a_monke"
+   ],
+   "evidence": "EffectManager.OnMapGenerationComplete, InteractableCage.CanInteract, Interact; InteractableCageKey.Interact; QuestMonke.FixedUpdate"
+  },
+  {
+   "name": "Boombox",
+   "kind": "quest",
+   "maps": [
+    "Forest"
+   ],
+   "count": "3 per stage until the unlock is done",
+   "effect": "Turn on all 3 to unlock the Boombox.",
+   "details": [
+    "Each one can be used once."
+   ],
+   "unlocks": [
+    "a_boombox"
+   ],
+   "evidence": "EffectManager.OnMapGenerationComplete, InteractableBoombox.Interact, AchievementTracker.OnInteracted"
+  },
+  {
+   "name": "Gift",
+   "kind": "quest",
+   "maps": [
+    "Forest"
+   ],
+   "count": "1 per stage until the unlock is done",
+   "effect": "Open it and pick up the hat inside to unlock the Santa Hat.",
+   "details": [
+    "You wear the hat right away."
+   ],
+   "unlocks": [
+    "a_santaHat"
+   ],
+   "evidence": "EffectManager.OnMapGenerationComplete, InteractableGift.Interact, InteractableUnlock.Interact"
+  },
+  {
+   "name": "Frog egg",
+   "kind": "secret",
+   "maps": [
+    "Forest"
+   ],
+   "count": "1 per stage",
+   "effect": "Break it and kill the 3 frogs to unlock a frog hat.",
+   "details": [
+    "Stage 1 has green frogs, stage 2 blue, stage 3 red. Each color has its own hat.",
+    "The frogs run away from you when you come close.",
+    "If you already have the hat, killing all 3 frogs drops a free chest."
+   ],
+   "unlocks": [
+    "a_hatFrog1",
+    "a_hatFrog2",
+    "a_hatFrog3"
+   ],
+   "evidence": "EffectManager.OnMapGenerationComplete; InteractableEgg.Interact, Update, OnEnemyReleasedFromPool; prefabs QuestEgg"
+  },
+  {
+   "name": "Sus bush",
+   "kind": "secret",
+   "maps": [
+    "Forest"
+   ],
+   "count": "1 per stage",
+   "effect": "Shake it to fight Bush. Beat Bush to unlock the character.",
+   "details": [
+    "Bush has 10,000 base health, and 1.5 times that if you already unlocked the character."
+   ],
+   "unlocks": [
+    "a_bush"
+   ],
+   "evidence": "SpawnInteractables.SpawnOther; InteractableCharacterFight.Interact, SpawnEnemy, OnEnemyDied; EnemyData Bush"
+  },
+  {
+   "name": "Bandit statue",
+   "kind": "secret",
+   "maps": [
+    "Desert"
+   ],
+   "count": "1 per stage",
+   "effect": "Touch it to fight Bandit. Beat Bandit to unlock the character.",
+   "details": [
+    "Bandit has 11,000 base health, and 1.5 times that if you already unlocked the character."
+   ],
+   "unlocks": [
+    "a_bandit"
+   ],
+   "evidence": "SpawnInteractables.SpawnOther; InteractableCharacterFight.Interact, SpawnEnemy, OnEnemyDied; EnemyData Bandit"
+  },
+  {
+   "name": "Desert graves and Skeleton King statue",
+   "kind": "secret",
+   "maps": [
+    "Desert"
+   ],
+   "count": "4 graves and 1 statue, only as Calcium on tier 2 or higher",
+   "effect": "Beat 4 grave ghosts and then the Skeleton King to unlock Graveyard.",
+   "details": [
+    "Only the first grave is there at the start. Each ghost you beat makes the next one appear, and the statue comes last. An arrow shows the way.",
+    "The ghosts are a Ghost, a Black Ghost, a Purple Ghost and a Red Ghost, each 2.5 times as big and with 100 times the health.",
+    "The Skeleton King has 65 times his normal health."
+   ],
+   "unlocks": [
+    "a_graveyard"
+   ],
+   "evidence": "EffectManager.OnMapGenerationComplete; InteractableDesertGrave.SpawnEnemy, OnEnemyDied; InteractableSkeletonKingStatue.SpawnEnemy, OnEnemyDied"
+  },
+  {
+   "name": "Coffin",
+   "kind": "event",
+   "maps": [
+    "Graveyard"
+   ],
+   "count": "4",
+   "effect": "Open it to fight a ghost miniboss. Beat it to get a Crypt Key.",
+   "details": [
+    "The order is the same every run: Jeff, Mike, Ted, Gary.",
+    "Each used Boss Curse adds 1 more copy of the ghost.",
+    "Fog closes in around the coffin until you pick up the key. You can't open another coffin before that.",
+    "The key appears when all ghosts of that coffin are dead. An arrow points to it."
+   ],
+   "unlocks": [],
+   "evidence": "InteractableCoffin.Interact, OnEnemyDied, CanInteract, OnInteracted; Graveyard tile set"
+  },
+  {
+   "name": "Old Mask",
+   "kind": "secret",
+   "maps": [
+    "Graveyard"
+   ],
+   "count": "Not fixed. It is part of one of the random map tiles",
+   "effect": "Pick it up to unlock the item Old Mask. You also get it for this run.",
+   "details": [
+    "It lies on one of the 12 special tile types, so it can be missing or show up more than once."
+   ],
+   "unlocks": [
+    "a_oldMask"
+   ],
+   "evidence": "Graveyard_Tile6 prefab, InteractableUnlock.Interact, MyAchievements.TryUnlock"
+  },
+  {
+   "name": "Final boss portal",
+   "kind": "portal",
+   "maps": [
+    "Forest",
+    "Desert"
+   ],
+   "count": "1, on stage 3 only",
+   "effect": "Takes you straight to the final boss arena. There is no stage boss before it.",
+   "details": [
+    "The boss takes your weapons away one by one, 3 seconds apart.",
+    "At 75%, 50% and 25% boss health, 3 pylons rise from the ground. The boss can't be hurt while any of them stands.",
+    "Stand next to a pylon for 5 seconds to turn it off. Wrench makes this faster. Active pylons heal the boss every 0.5 seconds.",
+    "When all pylons are off, you get a weapon back.",
+    "The final portal in the arena is called Leave. It ends the run as a win and saves your score."
+   ],
+   "unlocks": [
+    "a_energyCore",
+    "a_hatCheese",
+    "a_hatMedieval",
+    "a_skin_megachadKevin",
+    "a_skin_amogFinalBoss",
+    "a_skin_athenaFinalBoss",
+    "a_skin_banditFinalBoss",
+    "a_skin_birdoFinalBoss",
+    "a_skin_bushFinalBoss",
+    "a_skin_calciumFinalBoss",
+    "a_skin_cl4nkFinalBoss",
+    "a_skin_diceheadFinalBoss",
+    "a_skin_foxFinalBoss",
+    "a_skin_megachadFinalBoss",
+    "a_skin_monkeFinalBoss",
+    "a_skin_ninjaFinalBoss",
+    "a_skin_noelleFinalBoss",
+    "a_skin_ogreFinalBoss",
+    "a_skin_robertoFinalBoss",
+    "a_skin_robinetteFinalBoss",
+    "a_skin_sirChadwellFinalBoss",
+    "a_skin_sirOofieFinalBoss",
+    "a_skin_spacemanFinalBoss",
+    "a_skin_tonyMcZoomFinalBoss",
+    "a_skin_vladFinalBoss"
+   ],
+   "evidence": "InteractableBossSpawnerFinal.Interact, MapController.LoadFinalStage; FinalFightController.OnEnemyDamage, StartPylons, OnPylonCharged, TakeWeapons, PylonHealing; BossPylon; InteractablePortalFinal.DoFinishGame"
+  },
+  {
+   "name": "Tumbleweed",
+   "kind": "container",
+   "maps": [
+    "Desert"
+   ],
+   "count": "1 new one every 2.2 seconds. Each lasts 45 to 60 seconds",
+   "effect": "Rolls across the desert. Break it for XP or silver.",
+   "details": [
+    "75% chance for XP: 10% of the XP your current level needs, rounded up, at least 5.",
+    "25% chance for silver.",
+    "On stage 1 each one has a 5% chance to drop the Katana until you have unlocked it.",
+    "On stage 2 each one has a 5% chance to drop the Shotgun until you have unlocked it.",
+    "You have to pick the weapon up. You unlock it and get it for this run right away."
+   ],
+   "unlocks": [
+    "a_katana",
+    "a_shotgun"
+   ],
+   "evidence": "InteractableTumbleWeed.Interact, Spawn; MapEventsDesert.Tick; AchievementTracker.OnInteracted; EffectManager.TrySpawnKatanaQuest, TrySpawnShotgunQuest; InteractableUnlock.Interact"
+  },
+  {
+   "name": "Luck Tome drop",
+   "kind": "secret",
+   "maps": [
+    "Forest",
+    "Desert",
+    "Graveyard"
+   ],
+   "count": "At most 1 per run, until you have unlocked it",
+   "effect": "Every enemy you kill has a 0.01% chance to drop the Luck Tome.",
+   "details": [
+    "Pick it up to unlock it. You also get the tome for this run."
+   ],
+   "unlocks": [
+    "a_luckTome"
+   ],
+   "evidence": "AchievementTracker (enemy killed handler, a_luckTome target 0.01%), EffectManager.TrySpawnLuckQuest, InteractableUnlock.Interact"
+  },
+  {
+   "name": "Gravestone",
+   "kind": "container",
+   "maps": [
+    "Graveyard"
+   ],
+   "count": "22",
+   "effect": "Adds 5% Difficulty and 10% XP gain for the rest of the run and wakes 1 ghost.",
+   "details": [
+    "The first one you break wakes a Ghost, the second a Black Ghost, the third a Purple Ghost. All later ones wake a Red Ghost."
+   ],
+   "unlocks": [],
+   "evidence": "InteractableGravestone.Interact, prefab statEffects, MapGraveyard.randomObjectsOverride, RandomObjectPlacer.GenerateInteractables"
+  },
+  {
+   "name": "Crypt",
+   "kind": "event",
+   "maps": [
+    "Graveyard"
+   ],
+   "count": "2 visits: one at the start of the run, one before the boss",
+   "effect": "A timed run through 3 random rooms with free chests and pots.",
+   "details": [
+    "You start the Graveyard run inside the first crypt. Its exit leads to the map.",
+    "The second crypt opens at the crypt door once you hold 4 Crypt Keys. Its exit leads to the boss, Big Bob.",
+    "Entering the second crypt removes all enemies on the map and stops the final swarm.",
+    "Each room adds time to the clock, from 11 to 28 seconds. The first crypt gives you 1.2 times the total, the second exactly the total.",
+    "When the time is up, Spooky Steve appears close to you and hunts you.",
+    "Some rooms have lava and jump pads. One room type has a pressure plate that opens a blocked path."
+   ],
+   "unlocks": [
+    "a_potSteel",
+    "a_snek",
+    "a_roberto",
+    "a_skin_amogCrypt",
+    "a_skin_athenaCrypt",
+    "a_skin_banditCrypt",
+    "a_skin_birdoCrypt",
+    "a_skin_bushCrypt",
+    "a_skin_calciumCrypt",
+    "a_skin_cl4nkCrypt",
+    "a_skin_diceheadCrypt",
+    "a_skin_foxCrypt",
+    "a_skin_megachadCrypt",
+    "a_skin_monkeCrypt",
+    "a_skin_ninjaCrypt",
+    "a_skin_noelleCrypt",
+    "a_skin_ogreCrypt",
+    "a_skin_robertoCrypt",
+    "a_skin_robinetteCrypt",
+    "a_skin_sirChadwellCrypt",
+    "a_skin_sirOofieCrypt",
+    "a_skin_spacemanCrypt",
+    "a_skin_tonyMcZoomCrypt",
+    "a_skin_vladCrypt"
+   ],
+   "evidence": "MapGenerationController.CryptGeneration; InteractableCrypt.Interact, Teleport; InteractableCryptLeave.Teleport; RsgController.Generate, GenerateMap; GameManager.StartDungeon, Update; DungeonPressurePlate; AchievementTracker.OnCryptSpeedrun"
+  },
+  {
+   "name": "Snek",
+   "kind": "secret",
+   "maps": [
+    "Graveyard"
+   ],
+   "count": "1, only in one of the 9 crypt room types",
+   "effect": "Pickup in the crypt that unlocks the item Snek.",
+   "details": [
+    "It sits in the room with the pressure plate.",
+    "Once you have unlocked it, a free chest takes its place.",
+    "It does not appear in crypts with a fixed layout, only in random ones."
+   ],
+   "unlocks": [
+    "a_snek"
+   ],
+   "evidence": "DungeonSnekSpawner.Start, RsgController.isCurrentMapRandomSeed, InteractableUnlock.Interact, level2 Room1 prefab"
+  },
+  {
+   "name": "Boss lamps",
+   "kind": "event",
+   "maps": [
+    "Graveyard"
+   ],
+   "count": "4 in the boss room",
+   "effect": "Light them to break the armor of Big Bob.",
+   "details": [
+    "Stand next to a lamp for 3 seconds to light it.",
+    "Damage that Big Bob blocks: 99% with no lamp lit, 95% with 1, 80% with 2, 60% with 3, 0% with all 4.",
+    "A lit lamp can go out by itself after 20 to 75 seconds, but not while you stand next to it.",
+    "His darkness attack puts out every lamp you are not standing next to.",
+    "The lamps are not your only problem: lava rises 30 seconds into the fight and keeps coming back.",
+    "The exit opens after he is dead. All other enemies die with him."
+   ],
+   "unlocks": [
+    "a_scythe",
+    "a_bobsLantern",
+    "a_hatSunglasses"
+   ],
+   "evidence": "BossLamp.Update, FixedUpdate, Deactivate, ExtendRandomDeactivateTime; GraveyardBossRoom.RefreshBossArmor, DarknessExplosion, UpdateLava, BossFightOver"
+  }
+ ],
+ "map_events": [
+  {
+   "name": "Sandstorm",
+   "maps": [
+    "Desert"
+   ],
+   "details": [
+    "1 to 3 storms per stage, at random times. The first comes after 30 seconds at the earliest.",
+    "A storm lasts 8 to 18 seconds and fades in and out over 3 seconds.",
+    "It covers the map in thick fog.",
+    "No storms in the final boss arena.",
+    "Charge Shrines finished during a storm count for the Tornado quest (5 needed)."
+   ],
+   "unlocks": [
+    "a_tornado"
+   ],
+   "evidence": "MapEventsDesert.Init, TickStorms; DesertStorm.FadeIn; achievement data"
+  },
+  {
+   "name": "Tornadoes",
+   "maps": [
+    "Desert"
+   ],
+   "details": [
+    "25 tornadoes move around every stage.",
+    "Their size is random, from 0.5 to 4 times normal. Each one stays 30 to 45 seconds.",
+    "They can carry you into the air.",
+    "None in the final boss arena.",
+    "For the character Birdo, kill 100 enemies with the Tornado weapon while a tornado carries you."
+   ],
+   "unlocks": [
+    "a_birdo"
+   ],
+   "evidence": "MapEventsDesert.Init, EffectManager.SpawnTornadoes, Tornado.Start, Spawn; achievement data"
+  },
+  {
+   "name": "Crypt overtime",
+   "maps": [
+    "Graveyard"
+   ],
+   "details": [
+    "If you are too slow in a crypt, Spooky Steve appears close to you.",
+    "Beating him unlocks Roberto. His health is the highest number the game can store, which is 2,147,483,647."
+   ],
+   "unlocks": [
+    "a_roberto"
+   ],
+   "evidence": "GameManager.Update, StartDungeonOvertime; EnemyData GhostInvincible"
+  },
+  {
+   "name": "Rising lava",
+   "maps": [
+    "Graveyard"
+   ],
+   "details": [
+    "Only in the boss room.",
+    "The first lava starts to rise 30 seconds after the fight begins. It takes 4 seconds to rise.",
+    "It starts to sink 25 seconds after it began to rise. The next one starts 30 seconds after it is gone."
+   ],
+   "unlocks": [],
+   "evidence": "GraveyardBossRoom.FindNextLavaRise, UpdateLava, field defaults lavaInterval, lavaRiseTime, lavaDuration"
+  }
+ ],
+ "balance_offers": [
+  {
+   "stat": "MaxHealth",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "HealthRegen",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "Shield",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "Thorns",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "Armor",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "Evasion",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "SizeMultiplier",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "DurationMultiplier",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "ProjectileSpeedMultiplier",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "DamageMultiplier",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "AttackSpeed",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "Lifesteal",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "CritChance",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "CritDamage",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "EliteDamageMultiplier",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "KnockbackMultiplier",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "MoveSpeedMultiplier",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "JumpHeight",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "FallDamageReduction",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "PickupRange",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "Luck",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "GoldIncreaseMultiplier",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "XpIncreaseMultiplier",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "PowerupBoostMultiplier",
+   "up": "x2",
+   "down": "x0.5"
+  },
+  {
+   "stat": "PowerupChance",
+   "up": "x2",
+   "down": "x0.5"
+  }
+ ],
+ "charge_shrine_rewards": [
+  {
+   "stat": "MaxHealth",
+   "common": 15,
+   "uncommon": 18.0,
+   "rare": 21.0,
+   "epic": 24.0,
+   "legendary": 30,
+   "modifyType": "Flat"
+  },
+  {
+   "stat": "HealthRegen",
+   "common": 20,
+   "uncommon": 24.0,
+   "rare": 28.0,
+   "epic": 32.0,
+   "legendary": 40,
+   "modifyType": "Flat"
+  },
+  {
+   "stat": "Shield",
+   "common": 5,
+   "uncommon": 6.0,
+   "rare": 7.0,
+   "epic": 8.0,
+   "legendary": 10,
+   "modifyType": "Flat"
+  },
+  {
+   "stat": "Thorns",
+   "common": 5,
+   "uncommon": 6.0,
+   "rare": 7.0,
+   "epic": 8.0,
+   "legendary": 10,
+   "modifyType": "Flat"
+  },
+  {
+   "stat": "Armor",
+   "common": 0.05,
+   "uncommon": 0.06,
+   "rare": 0.07,
+   "epic": 0.08,
+   "legendary": 0.1,
+   "modifyType": "Flat"
+  },
+  {
+   "stat": "Evasion",
+   "common": 0.05,
+   "uncommon": 0.06,
+   "rare": 0.07,
+   "epic": 0.08,
+   "legendary": 0.1,
+   "modifyType": "Flat"
+  },
+  {
+   "stat": "Projectiles",
+   "common": 1,
+   "uncommon": 1.2,
+   "rare": 1.4,
+   "epic": 1.6,
+   "legendary": 2,
+   "modifyType": "Flat"
+  },
+  {
+   "stat": "Lifesteal",
+   "common": 0.06,
+   "uncommon": 0.072,
+   "rare": 0.084,
+   "epic": 0.096,
+   "legendary": 0.12,
+   "modifyType": "Flat"
+  },
+  {
+   "stat": "CritChance",
+   "common": 0.05,
+   "uncommon": 0.06,
+   "rare": 0.07,
+   "epic": 0.08,
+   "legendary": 0.1,
+   "modifyType": "Flat"
+  },
+  {
+   "stat": "Luck",
+   "common": 0.05,
+   "uncommon": 0.06,
+   "rare": 0.07,
+   "epic": 0.08,
+   "legendary": 0.1,
+   "modifyType": "Flat"
+  },
+  {
+   "stat": "Difficulty",
+   "common": 0.08,
+   "uncommon": 0.096,
+   "rare": 0.112,
+   "epic": 0.128,
+   "legendary": 0.16,
+   "modifyType": "Flat"
+  },
+  {
+   "stat": "ExtraJumps",
+   "common": 1,
+   "uncommon": 1.2,
+   "rare": 1.4,
+   "epic": 1.6,
+   "legendary": 2,
+   "modifyType": "Flat"
+  },
+  {
+   "stat": "SizeMultiplier",
+   "common": 0.08,
+   "uncommon": 0.096,
+   "rare": 0.112,
+   "epic": 0.128,
+   "legendary": 0.16,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "DurationMultiplier",
+   "common": 0.08,
+   "uncommon": 0.096,
+   "rare": 0.112,
+   "epic": 0.128,
+   "legendary": 0.16,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "ProjectileSpeedMultiplier",
+   "common": 0.1,
+   "uncommon": 0.12,
+   "rare": 0.14,
+   "epic": 0.16,
+   "legendary": 0.2,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "DamageMultiplier",
+   "common": 0.12,
+   "uncommon": 0.144,
+   "rare": 0.168,
+   "epic": 0.192,
+   "legendary": 0.24,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "AttackSpeed",
+   "common": 0.06,
+   "uncommon": 0.072,
+   "rare": 0.084,
+   "epic": 0.096,
+   "legendary": 0.12,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "CritDamage",
+   "common": 0.1,
+   "uncommon": 0.12,
+   "rare": 0.14,
+   "epic": 0.16,
+   "legendary": 0.2,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "EliteDamageMultiplier",
+   "common": 0.1,
+   "uncommon": 0.12,
+   "rare": 0.14,
+   "epic": 0.16,
+   "legendary": 0.2,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "KnockbackMultiplier",
+   "common": 0.1,
+   "uncommon": 0.12,
+   "rare": 0.14,
+   "epic": 0.16,
+   "legendary": 0.2,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "MoveSpeedMultiplier",
+   "common": 0.08,
+   "uncommon": 0.096,
+   "rare": 0.112,
+   "epic": 0.128,
+   "legendary": 0.16,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "JumpHeight",
+   "common": 0.1,
+   "uncommon": 0.12,
+   "rare": 0.14,
+   "epic": 0.16,
+   "legendary": 0.2,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "PickupRange",
+   "common": 0.2,
+   "uncommon": 0.24,
+   "rare": 0.28,
+   "epic": 0.32,
+   "legendary": 0.4,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "GoldIncreaseMultiplier",
+   "common": 0.075,
+   "uncommon": 0.09,
+   "rare": 0.105,
+   "epic": 0.12,
+   "legendary": 0.15,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "XpIncreaseMultiplier",
+   "common": 0.075,
+   "uncommon": 0.09,
+   "rare": 0.105,
+   "epic": 0.12,
+   "legendary": 0.15,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "EliteSpawnIncrease",
+   "common": 0.15,
+   "uncommon": 0.18,
+   "rare": 0.21,
+   "epic": 0.24,
+   "legendary": 0.3,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "PowerupBoostMultiplier",
+   "common": 0.1,
+   "uncommon": 0.12,
+   "rare": 0.14,
+   "epic": 0.16,
+   "legendary": 0.2,
+   "modifyType": "Addition"
+  },
+  {
+   "stat": "PowerupChance",
+   "common": 0.05,
+   "uncommon": 0.06,
+   "rare": 0.07,
+   "epic": 0.08,
+   "legendary": 0.1,
+   "modifyType": "Addition"
+  }
+ ],
+ "maps": {
+  "Forest": {
+   "facts": [
+    "3 stages, 600 seconds each.",
+    "Built from tiles: 15 x 15 on stages 1 and 2, 16 x 16 on stage 3.",
+    "All spawn multipliers are x1.",
+    "14 random shrine and merchant spots per stage, picked evenly from Challenge, Shrine of Succ, Moai, Shady Guy and Boss Curse.",
+    "1 Sus bush per stage, plus 1 frog egg.",
+    "Tier 3 ends with the final boss."
+   ]
+  },
+  "Desert": {
+   "facts": [
+    "3 stages, 600 seconds each.",
+    "Generated terrain. Stage 2 is 1.1 times and stage 3 is 1.2 times the size of stage 1.",
+    "All spawn multipliers are x1.",
+    "14 random shrine and merchant spots per stage, from the same 5 types as Forest.",
+    "120 cacti, 300 bushes and 15 houses per stage. Landmarks: 8, or 14 on stage 3.",
+    "Two of the cactus types hurt you when you touch them.",
+    "A tumbleweed spawns every 2.2 seconds.",
+    "1 to 3 sandstorms and 25 tornadoes per stage.",
+    "1 Bandit statue per stage.",
+    "Tier 3 ends with the final boss."
+   ]
+  },
+  "Graveyard": {
+   "facts": [
+    "1 stage, 600 seconds.",
+    "Built from tiles: 19 x 19.",
+    "Twice the shrine and merchant spots (28), 1.5 times the chests (69), 1.5 times the other objects.",
+    "Shrine of Balance is added to the random shrine types.",
+    "The crypt has 3 random rooms out of 9, plus a start, an end and a boss room.",
+    "75 small and 30 big pumpkins replace the normal pots.",
+    "22 gravestones and 4 coffins.",
+    "4, 6 or 8 Microwaves.",
+    "You start in the first crypt. The second one leads to the boss, Big Bob."
+   ]
+  }
+ },
+ "unsure": [
+  "All counts are what the game tries to place. A spot that cannot be placed is skipped, so the real number can be lower.",
+  "Beacon heal: 2.5% x n of max health per tick is likely, but the health field was not confirmed, so it is left out of the facts.",
+  "New saves seem to fix the rarity of the first 6 chests (1 Rare, 3 Epic, 6 Legendary, others Common). Off by one is possible, so it is left out of the facts.",
+  "Corrupted chest type exists in code, but no prefab uses it.",
+  "Boss Curse: unused curses very likely do not carry over, because the counter sits on an object that is reloaded with every stage. No line of code that resets it was found.",
+  "Challenge shrine: the exact number of enemies depends on the wave strength formula, which is only described in words here.",
+  "Final boss: how much the pylons heal per tick was not worked out. When the Leave portal appears was not read.",
+  "Tumbleweed: the silver amount per drop looks like 1, but the pickup value was not confirmed.",
+  "Tornado: that they carry the player comes from the quest text. The lifting force was not worked out.",
+  "Wrench at pylons: it shortens the charge time, but the exact amount is left out.",
+  "Hidden achievements a_bossCalcium, a_bossCowboy, a_bossFox, a_bossKnight, a_bossMegachad and a_bossSlayer have no text and were not traced.",
+  "Spooky Steve: whether anything can really kill him was not checked."
+ ],
+ "todo": []
+}

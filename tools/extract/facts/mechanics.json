@@ -1,0 +1,725 @@
+{
+ "stats": [
+  {
+   "stat": "MaxHealth",
+   "name": "Max HP",
+   "base": "100 HP",
+   "cap": "50,000",
+   "how": [
+    "Minimum 1.",
+    "You gain +1 flat max HP per level (level 20 = +20), before percent bonuses.",
+    "When max HP goes up, you are healed by the same amount."
+   ],
+   "evidence": "PlayerStatsNew.GetBaseValue; PlayerHealth.OnLevelUp, UpdateMaxValues"
+  },
+  {
+   "stat": "HealthRegen",
+   "name": "HP Regen",
+   "base": "10 HP per minute",
+   "cap": null,
+   "how": [
+    "Heals this many HP per minute, multiplied by the healing multiplier. 60 = 1 HP per second.",
+    "It never creates overheal.",
+    "Negative regen drains HP but cannot take you below 1 HP.",
+    "It also speeds up shield recharge: 2.5 shield per second for each point of regen, but at least 25 per second."
+   ],
+   "evidence": "PlayerHealth.UpdateRegenValues, Tick"
+  },
+  {
+   "stat": "Shield",
+   "name": "Shield",
+   "base": "0",
+   "cap": "50,000",
+   "how": [
+    "Takes damage before HP.",
+    "A hit that breaks the shield does not carry over: with 5 shield left, a 100 damage hit costs only the 5 shield.",
+    "Starts to recharge 6 seconds after the last damage taken. Damage from Kevin or negative regen does not reset this timer.",
+    "Recharges 25 per second, or 2.5 x HP Regen per second if that is higher (20 regen = 50 per second)."
+   ],
+   "evidence": "PlayerHealth.Damage, CheckShieldRecharge, UpdateRegenValues, Tick"
+  },
+  {
+   "stat": "Thorns",
+   "name": "Thorns",
+   "base": "0",
+   "cap": null,
+   "how": [
+    "Hits the attacker for your Thorns value each time an enemy damages you, and also when you evade.",
+    "Uses your Damage and Crit stats and can trigger on-hit item effects.",
+    "The Aegis weapon adds Thorns to its own base damage."
+   ],
+   "evidence": "PlayerHealth.Retaliate, Damage, Evade; WeaponUtility.GetDamageContainer, GetWeaponDamage"
+  },
+  {
+   "stat": "Armor",
+   "name": "Armor",
+   "base": "0%",
+   "cap": "99.9% (never reached)",
+   "how": [
+    "Damage reduction = armor / (armor + 0.75) x 0.999.",
+    "50% armor = 40% less damage, 100% = 57.1%, 200% = 72.7%.",
+    "Attacks flagged as boss damage use only half of that reduction, final boss attacks use three quarters.",
+    "A hit deals at least 1 damage after armor."
+   ],
+   "evidence": "PlayerStatsNew.CheckFinalValue; DamageUtility.GetPlayerDamage"
+  },
+  {
+   "stat": "Evasion",
+   "name": "Evasion",
+   "base": "1%",
+   "cap": "99.9% (never reached)",
+   "how": [
+    "Real dodge chance = evasion / (evasion + 1) x 0.999.",
+    "50% evasion = 33.3% dodge, 100% = 50%, 200% = 66.6%.",
+    "A dodged hit deals no damage but still triggers Thorns.",
+    "Some attacks and all bleed and poison ticks cannot be dodged."
+   ],
+   "evidence": "PlayerStatsNew.CheckFinalValue; DamageUtility.CheckEvade; PlayerHealth.CheckStopDamage"
+  },
+  {
+   "stat": "DamageReductionMultiplier",
+   "name": "Damage reduction",
+   "base": "0%",
+   "cap": null,
+   "how": [
+    "Taken off after armor. The Shield powerup and the moment after a level-up add 100%, so you take no damage."
+   ],
+   "evidence": "DamageUtility.GetPlayerDamage; PlayerStatusEffects"
+  },
+  {
+   "stat": "DamageCooldownMultiplier",
+   "name": "Invulnerability time",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "After a direct enemy hit a 0.15 second timer starts (times this stat). You cannot be hit while more than 0.1 seconds are left, so the default is about 0.05 seconds of safety."
+   ],
+   "evidence": "PlayerHealth.CheckDamageCooldown, CanTakeDamage"
+  },
+  {
+   "stat": "SizeMultiplier",
+   "name": "Size",
+   "base": "1x",
+   "cap": "Some weapons have their own maximum",
+   "how": [
+    "Attack size = weapon size x Size."
+   ],
+   "evidence": "WeaponUtility.GetAttackSizeMultiplier"
+  },
+  {
+   "stat": "DurationMultiplier",
+   "name": "Duration",
+   "base": "1x",
+   "cap": "Some weapons have their own maximum",
+   "how": [
+    "Attack duration = weapon duration x Duration."
+   ],
+   "evidence": "WeaponUtility.GetDuration"
+  },
+  {
+   "stat": "ProjectileSpeedMultiplier",
+   "name": "Projectile Speed",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Projectile speed = weapon projectile speed x Projectile Speed."
+   ],
+   "evidence": "WeaponUtility.GetProjectileSpeed"
+  },
+  {
+   "stat": "DamageMultiplier",
+   "name": "Damage",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Hit damage = weapon damage x Damage."
+   ],
+   "evidence": "WeaponUtility.GetNewDamage"
+  },
+  {
+   "stat": "AttackSpeed",
+   "name": "Attack Speed",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Time between attacks = weapon cooldown / (weapon attack speed x Attack Speed) + projectile count x time between shots in a burst.",
+    "Burst shots also come faster with Attack Speed, down to the weapon's minimum and one physics tick."
+   ],
+   "evidence": "WeaponUtility.GetWeaponCooldown, GetBurstInterval"
+  },
+  {
+   "stat": "Projectiles",
+   "name": "Projectile Count",
+   "base": "0 extra",
+   "cap": null,
+   "how": [
+    "Added to the weapon's own count. Fractions are dropped. Never below 1 in total.",
+    "The shotgun does not use this rule."
+   ],
+   "evidence": "WeaponUtility.GetAttackQuantity; PlayerStatsNew.GetStat"
+  },
+  {
+   "stat": "Lifesteal",
+   "name": "Lifesteal",
+   "base": "0%",
+   "cap": null,
+   "how": [
+    "Chance per hit to heal 1 HP. Over 100% gives sure heals plus a chance for one more: 250% = 2 HP, and 50% chance for a third.",
+    "Can fill overheal. Bloodmark damage does not trigger it."
+   ],
+   "evidence": "PlayerHealth.OnEnemyDamaged, ApplyLifesteal"
+  },
+  {
+   "stat": "CritChance",
+   "name": "Crit Chance",
+   "base": "1%",
+   "cap": null,
+   "how": [
+    "Added to the weapon's own crit chance.",
+    "Every full 100% is one sure crit level, the rest is the chance for one more.",
+    "Crit level 1 = 2x. From level 2: (level / 2 + 1) squared. Level 2 = 4x, 3 = 6.25x, 4 = 9x, 5 = 12.25x."
+   ],
+   "evidence": "DamageUtility.GetCritDamageMultiplier; WeaponUtility.GetDamageContainer"
+  },
+  {
+   "stat": "CritDamage",
+   "name": "Crit Damage",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies the crit level multiplier: crit hit = damage x crit level multiplier x (Crit Damage + weapon crit damage).",
+    "1.5x Crit Damage makes a normal crit deal 3x."
+   ],
+   "evidence": "WeaponUtility.GetDamageContainer"
+  },
+  {
+   "stat": "EliteDamageMultiplier",
+   "name": "Damage to Elites",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies all damage to elite enemies. Bosses that are not elite do not count."
+   ],
+   "evidence": "Enemy.Damage"
+  },
+  {
+   "stat": "KnockbackMultiplier",
+   "name": "Knockback",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Knockback = weapon knockback x Knockback."
+   ],
+   "evidence": "WeaponUtility.GetKnockback"
+  },
+  {
+   "stat": "MoveSpeedMultiplier",
+   "name": "Movement Speed",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies your movement speed. Slows and Haste multiply it."
+   ],
+   "evidence": "PlayerMovementValues.GetMaxSpeed (use only); PlayerStatusEffects"
+  },
+  {
+   "stat": "JumpHeight",
+   "name": "Jump Height",
+   "base": "7",
+   "cap": null,
+   "how": [
+    "Also raises the landing speed you survive without damage by the same number."
+   ],
+   "evidence": "PlayerStatsNew.GetBaseValue; PlayerHealth.OnPlayerLanded"
+  },
+  {
+   "stat": "FallDamageReduction",
+   "name": "Fall Damage Reduction",
+   "base": "0%",
+   "cap": null,
+   "how": [
+    "Cuts fall damage by this percent. At 100% you take none.",
+    "The in-game text says over 100% heals you, but the game code gives no healing here."
+   ],
+   "evidence": "PlayerHealth.OnPlayerLanded"
+  },
+  {
+   "stat": "PickupRange",
+   "name": "Pickup Range",
+   "base": "5",
+   "cap": null,
+   "how": [
+    "Range for XP and gold. Powerups ignore it and always need you within 4 units."
+   ],
+   "evidence": "PlayerStatsNew.GetBaseValue; Pickup.OnTriggerStay, Set"
+  },
+  {
+   "stat": "GoldIncreaseMultiplier",
+   "name": "Gold Gain",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies all gold you gain, not gold you spend."
+   ],
+   "evidence": "PlayerInventory.ChangeGold"
+  },
+  {
+   "stat": "XpIncreaseMultiplier",
+   "name": "XP Gain",
+   "base": "1x",
+   "cap": "10x",
+   "how": [
+    "Multiplies all XP. Leftover fractions are saved for later.",
+    "Level 1 needs 7 XP. Level n needs about 5 + 5.325 x n^1.065 more XP: level 2 about 16, level 10 about 67."
+   ],
+   "evidence": "PlayerXp.AddXp; XpUtility.Init"
+  },
+  {
+   "stat": "SilverIncreaseMultiplier",
+   "name": "Silver Gain",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "A killed enemy drops silver once every 60 seconds / Silver Gain. 2x = every 30 seconds."
+   ],
+   "evidence": "MoneyUtility.SpawnSilver"
+  },
+  {
+   "stat": "ChestPriceMultiplier",
+   "name": "Chest price",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Price = (30 x 1.22^chests + 35 x chests + extra) x Chest price, where chests = chests bought in this run.",
+    "Extra starts after 10 chests: 300 per chest over 10, plus 550 per chest over 20 and 1200 per chest over 30. More is added after 40 and 50.",
+    "First chest 30, second about 72."
+   ],
+   "evidence": "MoneyUtility.GetChestPrice"
+  },
+  {
+   "stat": "Difficulty",
+   "name": "Difficulty",
+   "base": "0%",
+   "cap": null,
+   "how": [
+    "100% Difficulty adds +1.1 to the enemy HP multiplier, +1 to damage, +0.5 to speed and +1 to knockback resistance.",
+    "It also raises the stage bonus to enemy HP by 45% (stages 2 and 3), enemy spawn budget and target count by +0.7, and makes spawns more frequent."
+   ],
+   "evidence": "EnemyStats; CombatScaling.GetStageHpMultiplier; BaseSummoner.GetMultiplier; StageSummoner.GetSummonInterval"
+  },
+  {
+   "stat": "EliteSpawnIncrease",
+   "name": "Elite Spawn Increase",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies both elite chances: 0.6% on each normal spawn, and the 4% weight of elite picks in the spawn pool."
+   ],
+   "evidence": "EnemyStats.GetEliteChance; EnemyCard.RefreshWeightAndCost"
+  },
+  {
+   "stat": "PowerupBoostMultiplier",
+   "name": "Powerup Multiplier",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies both duration and strength of powerups. At 2x, Rage lasts 30 seconds with 3x damage and 4x attack speed."
+   ],
+   "evidence": "PowerupConstants; PlayerStatusEffects.OnPickupTriggered"
+  },
+  {
+   "stat": "PowerupChance",
+   "name": "Powerup Drop Chance",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies the chance for powerups and for free chests from kills."
+   ],
+   "evidence": "PickupManager.GetPowerupDropChance; EffectManager.GetChestDropChance"
+  },
+  {
+   "stat": "ProjectileBounces",
+   "name": "Projectile Bounces",
+   "base": "0",
+   "cap": null,
+   "how": [
+    "Added to the weapon's own bounces. Fractions are dropped."
+   ],
+   "evidence": "WeaponUtility.GetProjectileBounces"
+  },
+  {
+   "stat": "ExtraJumps",
+   "name": "Extra Jumps",
+   "base": "0",
+   "cap": null,
+   "how": [
+    "Extra jumps in the air."
+   ],
+   "evidence": "PlayerStatsNew.GetBaseValue; PlayerMovement.ResetAerialJumps (use only)"
+  },
+  {
+   "stat": "Overheal",
+   "name": "Overheal",
+   "base": "0%",
+   "cap": null,
+   "how": [
+    "Max overheal = Max HP x Overheal. 50% with 200 HP = 100 overheal.",
+    "Only fills when you are at full HP. Drains 3% of the maximum per second.",
+    "Takes damage before HP, after the shield."
+   ],
+   "evidence": "PlayerHealth.UpdateMaxValues, Heal, Tick, Damage"
+  },
+  {
+   "stat": "HealingMultiplier",
+   "name": "Healing",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies all healing. Fractions are saved. No healing works while you bleed."
+   ],
+   "evidence": "PlayerHealth.Heal"
+  },
+  {
+   "stat": "EnemyAmountMultiplier",
+   "name": "Enemy amount",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies spawn budget per second and target enemy count of normal spawns."
+   ],
+   "evidence": "StageSummoner"
+  },
+  {
+   "stat": "EnemySizeMultiplier",
+   "name": "Enemy size",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies enemy size."
+   ],
+   "evidence": "Enemy.InitEnemy"
+  },
+  {
+   "stat": "EnemySpeedMultiplier",
+   "name": "Enemy speed",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies final enemy speed."
+   ],
+   "evidence": "EnemyStats.GetSpeed"
+  },
+  {
+   "stat": "EnemyHpMultiplier",
+   "name": "Enemy hp",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies final enemy HP."
+   ],
+   "evidence": "EnemyStats.GetHp"
+  },
+  {
+   "stat": "EnemyDamageMultiplier",
+   "name": "Enemy damage",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies final enemy damage."
+   ],
+   "evidence": "EnemyStats.GetDamage"
+  },
+  {
+   "stat": "EnemyScalingMultiplier",
+   "name": "Enemy scaling",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies only the growth over time of enemy HP, damage, speed and knockback resistance."
+   ],
+   "evidence": "CombatScaling"
+  },
+  {
+   "stat": "PoisonDamageMultiplier",
+   "name": "Poison Damage",
+   "base": "1x",
+   "cap": null,
+   "how": [
+    "Multiplies poison damage."
+   ],
+   "evidence": "PlayerStatsNew.GetBaseValue; DebuffPoison (use only)"
+  }
+ ],
+ "unused": [
+  "Evolve",
+  "Unused0",
+  "EffectDurationMultiplier",
+  "FireDamage",
+  "IceDamage",
+  "LightningDamage",
+  "Slam",
+  "ShopPriceReduction",
+  "Holiness",
+  "Wickedness",
+  "BurnChance",
+  "FreezeChance",
+  "WeaponBurstCooldown"
+ ],
+ "stat_formula": [
+  "Final stat = (base + flat bonuses) x (1 + sum of percent bonuses) x all multipliers multiplied together."
+ ],
+ "enemies": {
+  "scaling": [
+   "HP = base HP x tier x (1 + time + stage + swarm + 1.1 x Difficulty) x elite x boss x Enemy hp.",
+   "Tier 1 / 2 / 3: HP x0.8 / 0.95 / 1.05, speed x0.85 / 0.98 / 1.065, damage x0.75 / 0.95 / 1.1. The Graveyard always counts as tier 3.",
+   "Time bonus per minute: HP +0.1, damage +0.028, speed +0.025, knockback resistance +0.028, each times Enemy scaling. After 10 minutes HP is 2x. The clock keeps running across stages of a run and stops in the final boss stage.",
+   "Stage HP bonus: stage 1 +0, stage 2 +27 x (1 + 0.45 x Difficulty), stage 3 +145 x (1 + 0.45 x Difficulty). Example: stage 2 at 10 minutes with 0% Difficulty = 1 + 1 + 27 = 29x HP before tier.",
+   "Damage = base damage x tier x (1 + time + stage + swarm + Difficulty), elites x1.5. Stage bonus: +2 in stage 2, +4 in stage 3.",
+   "Speed = base speed x tier x (1 + time + stage + swarm + 0.5 x Difficulty). Stage bonus: +0.18 in stage 2, +0.46 in stage 3. Maximum speed 90. After 12 minutes of final swarm the maximum rises by 6 per minute, up to 250.",
+   "In a crypt, enemies get +0.2 speed multiplier for every second you are over the time limit.",
+   "Final swarm HP bonus: 4^minutes - 1 (1 min +3, 3 min +63, 5 min +1023). Damage bonus: 2^minutes - 1 (5 min +31). Speed bonus: half of the HP bonus, at most +20.",
+   "All swarm enemies also have 1.3x HP and 1.2x speed.",
+   "Bosses and minibosses have 2.5x HP in stage 2 and 5x in stage 3.",
+   "Minibosses of a stage in order: 3x, 9x, 20x, 40x HP. From the fifth on there is no extra multiplier.",
+   "Every Boss Curse adds one more boss to each miniboss and stage boss spawn, and gives each boss +16% HP."
+  ],
+  "elites": [
+   "Every normal spawn has a 0.6% chance to be elite, times Elite Spawn Increase.",
+   "The spawn pool also has elite versions with 4% of the normal weight (times Elite Spawn Increase) that cost twice as many credits.",
+   "Elite: 10x HP, 1.5x damage, 1.5x size, 1.5x knockback resistance, 10x XP, 2x free chest chance.",
+   "Challenge Shrine enemies: 7x HP and 1.1x speed. Elite challenge enemies: 15x HP.",
+   "The first elite killed in stage 1 always drops a chest (challenge enemies do not count)."
+  ],
+  "spawning": [
+   "The game earns spawn credits per second: Enemy amount x (1 + 0.5 x stage minutes) x (1 + 0.7 x Difficulty + 0.4 per stage after the first). Each enemy costs credits.",
+   "Example: minute 6 of stage 1 with 0% Difficulty = 4 credits per second.",
+   "Target number of enemies: (5 + 200 x stage progress) x the same Difficulty and stage multiplier x Enemy amount. Above the target only 25% of the credits come in.",
+   "Spawns happen every 2 seconds, faster with Difficulty (100% = every 1 second, at least 0.2 seconds).",
+   "At most 550 enemies at once. In the final swarm 400, and 300 after 2 minutes of it.",
+   "Every 60 seconds one new enemy type can join. It must belong to the map and stage, be past its earliest time and be affordable. For the next 30 seconds only this new type spawns.",
+   "Swarm events stop normal spawns and aim for (240 + 65 per stage after the first) x (1 + Difficulty) enemies.",
+   "A miniboss slows normal spawns to 25% for 20 seconds, a stage boss to 50% for 30 seconds."
+  ],
+  "ghosts": [
+   "The final swarm starts when the stage timer runs out. When the stage boss dies, normal spawns stop and the timer jumps to 10 seconds left.",
+   "The ghost type changes after 1, 6 and 12 minutes of final swarm. Names see todo.",
+   "Target number: (50 + 2.5 per second) x (1 + 0.7 x Difficulty + 0.4 per stage after the first), limited by the enemy maximum.",
+   "No powerups drop from kills during the final swarm."
+  ],
+  "special": [
+   {
+    "enemy": "GoldenSkeleton",
+    "facts": [
+     "Drops gold worth half the current chest price (before Gold Gain).",
+     "Base HP is 30 + your level, then normal scaling."
+    ]
+   },
+   {
+    "enemy": "XpSkeleton",
+    "facts": [
+     "Drops the XP of one full level, in up to 10 orbs that fly to you.",
+     "Base HP is 30 + your level, then normal scaling."
+    ]
+   },
+   {
+    "enemy": "FrogGreen, FrogBlue, FrogRed",
+    "facts": [
+     "Base HP is 20 x (25 + your level), then normal scaling."
+    ]
+   }
+  ],
+  "evidence": "EnemyStats; CombatScaling; RunConfig.GetEnemyHp/Speed/Damage; Enemy.InitEnemy; EnemyManager.SpawnBoss, GetNumMaxEnemies; BaseSummoner; StageSummoner; SwarmSummoner; SummonerController; EffectManager.OnEnemyDied, CheckChestSpawn"
+ },
+ "status_effects": [
+  {
+   "name": "Execute",
+   "effect": "Kills the enemy at once",
+   "details": [
+    "Bosses and enemies that cannot be executed take 2% of their max HP instead."
+   ],
+   "evidence": "DamageUtility.ApplyExecute"
+  },
+  {
+   "name": "Echo",
+   "effect": "Stores damage",
+   "details": [
+    "Damage dealt while Echo is active is stored and then dealt in one hit."
+   ],
+   "evidence": "Enemy.Damage, ReleaseEcho"
+  },
+  {
+   "name": "Freeze and stun limit",
+   "effect": "Enemies become immune",
+   "details": [
+    "One enemy can be frozen 15 times and stunned 15 times. After 20 minutes of final swarm this limit drops, reaching 0 after 50 minutes."
+   ],
+   "evidence": "Enemy.AddDebuffImplementation; EnemyStats.GetCapCC"
+  },
+  {
+   "name": "Poison (on you)",
+   "effect": "Lose 1% of max HP per second",
+   "details": [
+    "At least 1 damage. Ignores shield, armor and evasion. Cannot kill you.",
+    "A hit from a poisonous enemy poisons you for 6 seconds.",
+    "Boss poison is 3% per second."
+   ],
+   "evidence": "PlayerStatusEffects.TickEffects; DamageUtility.GetPlayerDamage"
+  },
+  {
+   "name": "Bleed (on you)",
+   "effect": "5 damage every 0.5 seconds",
+   "details": [
+    "You cannot heal while bleeding. Goes through the shield. Cannot kill you."
+   ],
+   "evidence": "PlayerStatusEffects.TickEffects; PlayerHealth.Heal"
+  },
+  {
+   "name": "Slow (on you)",
+   "effect": "50% movement speed",
+   "details": [],
+   "evidence": "PlayerStatusEffects.SlowPlayer"
+  },
+  {
+   "name": "Freeze (on you)",
+   "effect": "7.5% movement speed",
+   "details": [],
+   "evidence": "PlayerStatusEffects.FreezePlayer"
+  },
+  {
+   "name": "Level-up protection",
+   "effect": "No damage for 0.25 seconds after the level-up screen",
+   "details": [],
+   "evidence": "PlayerStatusEffects.OnLevelupScreenDone"
+  }
+ ],
+ "powerups": [
+  {
+   "name": "Speed",
+   "effect": "1.75x movement speed",
+   "duration": "20 seconds",
+   "details": [
+    "Both numbers are multiplied by Powerup Multiplier."
+   ],
+   "evidence": "PowerupConstants; PlayerStatusEffects.OnPickupTriggered"
+  },
+  {
+   "name": "Rage",
+   "effect": "1.5x damage and 2x attack speed",
+   "duration": "15 seconds",
+   "details": [
+    "All numbers are multiplied by Powerup Multiplier."
+   ],
+   "evidence": "PowerupConstants; PlayerStatusEffects.OnPickupTriggered"
+  },
+  {
+   "name": "Shield",
+   "effect": "You take no damage",
+   "duration": "15 seconds",
+   "details": [
+    "Duration is multiplied by Powerup Multiplier."
+   ],
+   "evidence": "PowerupConstants; PlayerStatusEffects.OnPickupTriggered"
+  },
+  {
+   "name": "Stonks",
+   "effect": "Enemies drop 2x gold",
+   "duration": "15 seconds",
+   "details": [
+    "Both numbers are multiplied by Powerup Multiplier."
+   ],
+   "evidence": "PlayerStatusEffects.OnPickupTriggered; MoneyUtility.OnEnemyDied"
+  },
+  {
+   "name": "Clock",
+   "effect": "Freezes time: enemies cannot move",
+   "duration": "12 seconds",
+   "details": [
+    "Duration is multiplied by Powerup Multiplier. Your own hits still work, but you take no damage."
+   ],
+   "evidence": "PlayerStatusEffects.OnPickupTriggered; Enemy.CanMove; PlayerHealth.CheckStopDamage"
+  },
+  {
+   "name": "Magnet",
+   "effect": "Pulls in all XP on the map",
+   "duration": "Instant",
+   "details": [
+    "Does not pull gold."
+   ],
+   "evidence": "Pickup.ApplyPickup; PickupManager.PickupAllXp"
+  },
+  {
+   "name": "Nuke",
+   "effect": "Explosion around you",
+   "duration": "Instant",
+   "details": [
+    "Radius 150, multiplied by Powerup Multiplier. Damage not read yet, see todo."
+   ],
+   "evidence": "PowerupConstants.GetExplosionRadius"
+  }
+ ],
+ "powerup_drops": [
+  "Chance per kill = 1% x Powerup Drop Chance x time factor. The factor grows from 0 to 2 over the 120 seconds after the last powerup drop, so at most 2% at 1x.",
+  "All 8 types are equally likely: Speed, Health, Magnet, Nuke, Rage, Shield, Stonks, Clock.",
+  "At most 50 powerups on the map. None drop in the final swarm.",
+  "Picking up the same powerup again restarts its timer, it does not stack.",
+  "Free chest per kill = 0.05% x Powerup Drop Chance x time factor (0 to 2 over 7 minutes since the last one), doubled for elites. Bosses always drop a chest, except in the final boss stage."
+ ],
+ "pickups": [
+  {
+   "name": "XP",
+   "effect": "Gives XP",
+   "details": [
+    "Each enemy drops its own XP value. Close drops merge.",
+    "Pickup speed is higher after 10 seconds of final swarm."
+   ]
+  },
+  {
+   "name": "Gold",
+   "effect": "Gives gold",
+   "details": [
+    "Every enemy is worth 1 gold before bonuses."
+   ]
+  },
+  {
+   "name": "Silver",
+   "effect": "Gives 1 silver",
+   "details": [
+    "One per 60 seconds / Silver Gain, from a kill."
+   ]
+  },
+  {
+   "name": "Health",
+   "effect": "Heals 33% of max HP x Powerup Multiplier",
+   "details": [
+    "Cannot be picked up at full HP and gives no overheal."
+   ]
+  }
+ ],
+ "damage": [
+  "Your hit: 1. weapon damage with its upgrades. 2. x Damage, together with item bonuses that apply to this hit. 3. if it crits, x crit level multiplier x Crit Damage. 4. x Damage to Elites if the target is elite. 5. reduced by enemy armor, if it has any.",
+  "A hit on you: 1. ignored while you have no HP, during invulnerability time or while teleporting. 2. Aegis block. 3. evasion. 4. ignored during time freeze. 5. Thorns. 6. shield, then overheal, then HP. Armor and damage reduction are already taken off before these steps.",
+  "An active Aegis cuts a hit to 5% (at least 1), and to 0 for Athena. Boss attacks are cut to 33%, final boss attacks to 75%.",
+  "Fall damage: safe up to a landing speed of 30 + Jump Height (37 by default). Above that 10 + 80 x (speed - 37) / 147. It never takes your last HP. Armor and shield help.",
+  "Item effects on hit only trigger if the hit has a proc coefficient above 0."
+ ],
+ "unsure": [
+  "Freeze/stun limit: seems not to apply to Charm, not confirmed.",
+  "Late final swarm armor and evasion penetration (0.0002 per minute after 60 minutes) exists as a function, but I did not check if anything uses it.",
+  "A 0.3 second attack cooldown per enemy exists in the player class, use not read.",
+  "Which landing surface counts as a ramp for no fall damage (crouching, Spaceman, Calcium, Tony McZoom) not read.",
+  "Rounding direction of some values (chest price, XP table, poison tick) not checked.",
+  "Stats marked 'use only' in evidence: base value read, exact formula at the place of use not read."
+ ],
+ "todo": [
+  "StageData and MapData: stage lengths, swarm and miniboss times, boss names.",
+  "EnemyData table: creditCost, canSpawnAfterTime, minStage, maps, special attacks.",
+  "EEnemy names for ids 16, 17, 40, 39 (final swarm ghosts in order) and 1, 2 (special skeletons, one forced spawn every 100 seconds).",
+  "Red ghost one-shot rule (KillEnemyTrigger: 33%), final swarm silver multiplier (up to 8 over 240 seconds, not read in code).",
+  "Enemy debuffs: poison, burn, freeze, stun, bloodmark, charm, bleed values and stacks.",
+  "Nuke damage, StatusEffectPickup.",
+  "Missing stats: Luck (rarity formula), ChestIncreaseMultiplier.",
+  "Movement speed, jump and pickup radius formulas.",
+  "Megacrit threshold (EffectManager.NewDamageNumbers), proc coefficient per weapon, enemy knockback.",
+  "Second pass over constants and a check of all worked examples."
+ ]
+}

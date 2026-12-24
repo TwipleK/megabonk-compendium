@@ -1,0 +1,726 @@
+{
+ "items": {
+  "Pumpkin": {
+   "effect": "Future stages get 8 extra small pots and 2 extra big pots; gold and XP from pots +18%",
+   "details": [
+    "Only stages generated after you pick it up get the extra pots.",
+    "A normal stage has 40 small and 15 big pots before other bonuses.",
+    "Pots give XP 45%, gold 45% or health 10% of the time.",
+    "Silver pots are not affected."
+   ],
+   "stacking": "Each copy: +8 small pots, +2 big pots, +18% pot gold and XP. 1/3/10 copies: +18%/+54%/+180%",
+   "text": "Spawn +8 extra pots for future stages, and increase their reward by 18%.",
+   "stats": [],
+   "tags": [
+    "economy",
+    "interactables"
+   ],
+   "evidence": "RandomObjectPlacer.RandomObjectSpawner, ItemPumpkin.GetExtraPotsBig, MoneyUtility.GetPotMoney, InteractablePot.Interact"
+  },
+  "Beefy Ring": {
+   "effect": "+10 Max HP, and +20% Damage per 100 Max HP",
+   "details": [
+    "Each point of Max HP gives +0.2% Damage.",
+    "Current Overheal counts as Max HP for this bonus.",
+    "The bonus is updated every second."
+   ],
+   "stacking": "Each copy: +10 Max HP and another +20% Damage per 100 Max HP (linear)",
+   "text": "Increase Damage by +20% per 100 Max HP",
+   "stats": [
+    "MaxHealth",
+    "DamageMultiplier"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemBeefyRing.OnInitOrAmountChanged, Tick"
+  },
+  "Bob (Dead)": {
+   "effect": "Summons a homing Bob for every 14 units you move",
+   "details": [
+    "Damage is 1.5x base damage, multiplied by your Damage. It can crit.",
+    "Base damage is 8 + your character level.",
+    "Bob lives 10 s, multiplied by Duration.",
+    "Falling and jumping count too, because the full 3D distance is measured.",
+    "Bob's hits can trigger on-hit items at full chance."
+   ],
+   "stacking": "Each copy: +1 Bob per 14 units moved. Damage per Bob does not change",
+   "text": "For every 14 units moved, summon Bob (he's dead)",
+   "stats": [],
+   "tags": [
+    "summon",
+    "while moving"
+   ],
+   "evidence": "ItemBobDead.Tick, GetDamage; EffectManager.SpawnGhostProjectile; ItemProjectile.Set"
+  },
+  "Bob's Light": {
+   "effect": "Every 42 s, a blast of light kills all normal enemies within 30 m",
+   "details": [
+    "Elites die too. Bosses lose 4% of their max HP instead.",
+    "Red Ghosts have a 33% chance to die, otherwise they lose 4% of max HP.",
+    "The first blast comes 2 s after you pick up a copy.",
+    "The text's radius numbers are double the real reach."
+   ],
+   "stacking": "Cooldown 45 - 3n s, min 5 s (at 14 copies). Real radius 25 + 5n m, max 125 m. 1/3/10 copies: 42/36/15 s and 30/40/75 m",
+   "text": "A sphere of light explodes every 45s, killing all nearby enemies. Stacks reduce cooldown by 3s and increases radius by 10m.",
+   "stats": [],
+   "tags": [
+    "aura"
+   ],
+   "evidence": "ItemBobLantern; KillEnemyTrigger; LanternExplosion collider"
+  },
+  "Credit Card (Green)": {
+   "effect": "+2% Luck for every chest you open, but chests cost 10% more",
+   "details": [
+    "The Luck is permanent for the run and has no cap.",
+    "Free chests and chests dropped by enemies count as well.",
+    "A chest gives Luck based on the copies you hold when you open it. Chests opened earlier do not count again."
+   ],
+   "stacking": "Each copy: +2% Luck per chest opened and +10% chest price (linear)",
+   "text": "Increase Luck by +2% when opening a chest. Also increase Chest price by +10%.",
+   "stats": [
+    "Luck",
+    "ChestPriceMultiplier"
+   ],
+   "tags": [
+    "chests",
+    "economy"
+   ],
+   "evidence": "ItemCreditCardGreen.Init, OnInitOrAmountChanged; InteractableChest.Interact; OpenChest.A_Open"
+  },
+  "Demonic Soul": {
+   "effect": "+0.1% Damage per kill, up to +100%",
+   "details": [
+    "The cap is reached after 1,000 kills.",
+    "The bonus is updated every second."
+   ],
+   "stacking": "Each copy: +0.1% Damage per kill and +100% to the cap. 1/3/10 copies: max +100%/+300%/+1000%, always at 1,000 kills",
+   "text": "Increase Damage by 0.1% per kill (max 100%)",
+   "stats": [
+    "DamageMultiplier"
+   ],
+   "tags": [
+    "on kill",
+    "passive stats"
+   ],
+   "evidence": "ItemDemonicSoul.Tick"
+  },
+  "Eagle Claw": {
+   "effect": "+66% Damage to airborne enemies, and a 13.8% chance on hit to knock an enemy into the air",
+   "details": [
+    "The bonus adds to your other Damage bonuses.",
+    "Only enemies on the ground can be knocked up.",
+    "Knockback makes the knock-up stronger.",
+    "The text says 8%, the real chance with one copy is 13.8%."
+   ],
+   "stacking": "+66% per copy (linear). Knock-up chance 0.08n / (0.08n + 0.5): 13.8%/32.4%/61.5% with 1/3/10 copies",
+   "text": "Deal 66% more Damage to airborne enemies. 8% chance to knock enemy into the air.",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemEagleClaw.PreAttack, ProcOnHitEffects; ItemUtility.HyperbolicScaling"
+  },
+  "Gamer Goggles": {
+   "effect": "Below 50% HP you gain Damage, up to +100% near 0 HP",
+   "details": [
+    "Bonus = 100% x (1 - 2 x HP share). Examples: +20% at 40% HP, +60% at 20% HP.",
+    "No bonus at 50% HP or more.",
+    "Overheal counts for both current and max HP.",
+    "Checked every second. Changes under 2% are ignored."
+   ],
+   "stacking": "Each copy: another +100% max bonus (linear)",
+   "text": "Increase Damage the lower your HP is. chat im locking in",
+   "stats": [
+    "DamageMultiplier"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemGamerGoggles.Tick"
+  },
+  "Gas Mask": {
+   "effect": "+0.5% Armor and +0.5% Overheal per poisoned enemy, up to +40% Armor and +25% Overheal",
+   "details": [
+    "One copy reaches the Armor cap at 80 poisoned enemies and the Overheal cap at 50.",
+    "Updated every second."
+   ],
+   "stacking": "Copies only raise the caps: +40% Armor and +25% Overheal per copy. The bonus per poisoned enemy stays 0.5%",
+   "text": "Gain Armor and Overheal for every enemy infected with poison",
+   "stats": [
+    "Armor",
+    "Overheal"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemGasmask.Tick"
+  },
+  "Slurp Gloves": {
+   "effect": "Every 9 s, a hit casts a 10 m blood blast that heals 7.5% of Max HP per enemy hit",
+   "details": [
+    "Damage is 3.15x base damage, multiplied by your Damage. It can crit.",
+    "Base damage is 8 + your character level.",
+    "Every enemy hit also gets Bloodmark for 5 s.",
+    "The heal counts for each enemy hit and can go into Overheal.",
+    "The cooldown and radius never change. Size has no effect.",
+    "The blast cannot trigger other on-hit items."
+   ],
+   "stacking": "Each copy: +3.15x base damage and +1 Bloodmark stack per enemy. Heal, radius and cooldown stay the same",
+   "text": "Cast blood magic upon hitting an enemy, damaging nearby enemies and healing you for 7.5%. 9s cooldown.",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemGlovesBlood.ProcOnHitEffects"
+  },
+  "Cursed Grabbies": {
+   "effect": "+10% Difficulty and 0.8x Max HP; hits have a 2.9% chance to cast a 4 m curse blast",
+   "details": [
+    "Damage is 0.85x base damage, multiplied by your Damage. It can crit, with one crit roll for the whole blast.",
+    "Base damage is 8 + your character level.",
+    "The blast cannot trigger other on-hit items.",
+    "The text says 5%, the real chance with one copy is 2.9%."
+   ],
+   "stacking": "+10% Difficulty and +0.85x base damage per copy. Max HP x0.8^n: 0.8/0.51/0.11. Chance 0.5 x 0.05n / (0.05n + 0.8): 2.9%/7.9%/19.2%, never above 50%",
+   "text": "+10% Difficulty, 0.8x Max HP. 5% to cast cursed magic upon hitting an enemy, damaging nearby enemies.",
+   "stats": [
+    "Difficulty",
+    "MaxHealth"
+   ],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemGlovesCursed.OnInitOrAmountChanged, ProcOnHitEffects"
+  },
+  "Grandma's Secret Tonic": {
+   "effect": "+2% Crit Chance, and crits have a 50% chance to explode for 50% of the crit's damage",
+   "details": [
+    "The explosion hits all enemies within 4 m, including the target.",
+    "Size makes the radius bigger, but it is only read when you pick up a copy.",
+    "The explosion cannot trigger other on-hit items."
+   ],
+   "stacking": "Copies only add radius: 3 + n m, max 8 m at 5 copies. 1/3/10 copies: 4/6/8 m. Crit Chance stays +2%",
+   "text": "Crits have a 50% chance to explode and damage nearby enemies for 50% damage",
+   "stats": [
+    "CritChance"
+   ],
+   "tags": [
+    "on crit"
+   ],
+   "evidence": "ItemGrandmasSecretTonic.ProcOnHitEffects, OnInitOrAmountChanged"
+  },
+  "Mirror": {
+   "effect": "Blocks a hit every 7 s and reflects 125% of its damage at enemies in front of you",
+   "details": [
+    "Reflected damage is also multiplied by your Damage.",
+    "It hits enemies in a 60 degree cone toward the attacker, 10 m long, multiplied by Size.",
+    "Strong knockback, and it can trigger on-hit items.",
+    "You are invulnerable for 0.5 s afterwards.",
+    "Hits from bosses are not fully blocked: you still take 25%.",
+    "Only works on hits that come from an enemy."
+   ],
+   "stacking": "Reflected damage 100% + 25% per copy: 125%/175%/350% with 1/3/10 copies. Cooldown 8 - n s, min 4 s at 4 copies: 7/5/4 s",
+   "text": "Reflect any incoming damage back to the attacker, and gain a short invulnerability.",
+   "stats": [],
+   "tags": [
+    "when hit"
+   ],
+   "evidence": "ItemMirror; PlayerHealth.CheckStopDamage; RaycastUtility.ConeCastAll"
+  },
+  "Quin's Mask": {
+   "effect": "+20 Thorns, and Thorns damage has a 50% chance to explode in a 6 m radius",
+   "details": [
+    "The explosion deals 50% of that hit's damage.",
+    "Damage from Cactus, Aegis and Electric Plug can explode too.",
+    "Size makes the radius bigger, but it is only read when you pick up a copy.",
+    "The explosion cannot trigger other on-hit items."
+   ],
+   "stacking": "+20 Thorns per copy. Radius 5 + n m, max 10 m at 5 copies: 6/8/10 m with 1/3/10 copies. Chance and explosion damage stay the same",
+   "text": "Thorns damage has a 50% chance to explode and damage nearby enemies",
+   "stats": [
+    "Thorns"
+   ],
+   "tags": [
+    "when hit"
+   ],
+   "evidence": "ItemQuinsMask.ProcOnHitEffects; PlayerHealth.Retaliate"
+  },
+  "Scarf": {
+   "effect": "+50% Damage while you are in the air",
+   "details": [
+    "Adds to your other Damage bonuses.",
+    "Active whenever you are not touching the ground."
+   ],
+   "stacking": "+50% per copy (linear)",
+   "text": "Deal 50% more Damage while airborne",
+   "stats": [],
+   "tags": [
+    "airborne"
+   ],
+   "evidence": "ItemScarf.PreAttack"
+  },
+  "Shattered Knowledge": {
+   "effect": "XP shards damage every enemy they fly through",
+   "details": [
+    "Damage is base damage x the XP value of the shard, multiplied by your Damage. It can crit.",
+    "Base damage is 8 + your character level. It is only updated when you pick up a copy.",
+    "A shard can hit the same enemy again after 0.2 s.",
+    "Shard hits trigger on-hit items at half chance."
+   ],
+   "stacking": "+1x base damage per copy (linear)",
+   "text": "XP shards now slice through enemies, dealing damage as they pass. Knowledge really hurts.",
+   "stats": [],
+   "tags": [],
+   "evidence": "ItemShatteredWisdom.OnInitOrAmountChanged, cctor; XpDamager.OnValueUpdated, HitEnemy"
+  },
+  "Slutty Cannon": {
+   "effect": "Hits have a 28.6% chance to fire a homing missile for 140% of the hit's damage",
+   "details": [
+    "Triggers on any hit. The text says on kill, but no kill is needed.",
+    "The missile hits one target, looks for enemies within 30 m and lives 3 s.",
+    "Missiles cannot trigger other on-hit items."
+   ],
+   "stacking": "Chance 0.2n / (0.2n + 0.5), max 60% at 4 copies: 28.6%/54.5%/60%. Damage 100% + 40% per copy: 140%/220%/500%",
+   "text": "20% chance to spawn missiles upon killing an enemy",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemSluttyCannon.ProcOnHitEffects"
+  },
+  "Spiky Shield": {
+   "effect": "+10% Armor, and +2 Thorns for every 1% Armor",
+   "details": [
+    "Uses your Armor before diminishing returns.",
+    "Updated every second."
+   ],
+   "stacking": "Each copy: +10% Armor and +2 Thorns per 1% Armor. The two multiply: its own Armor alone gives 20/180/2,000 Thorns with 1/3/10 copies",
+   "text": "",
+   "stats": [
+    "Armor",
+    "Thorns"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemSpikyShield.Tick, OnInitOrAmountChanged"
+  },
+  "Toxic Barrel": {
+   "effect": "Taking damage gives all enemies within 8 m 5 Poison stacks for 5 s",
+   "details": [
+    "Damage to your Shield counts too.",
+    "Can trigger every 0.25 s.",
+    "Radius is multiplied by Size.",
+    "Poison ticks twice per second."
+   ],
+   "stacking": "+5 Poison stacks and +1 m radius per copy: 8/10/17 m with 1/3/10 copies",
+   "text": "Release toxic waste upon taking damage, poisoning all nearby enemies",
+   "stats": [],
+   "tags": [
+    "when hit"
+   ],
+   "evidence": "ItemToxicBarrel.OnTakeDamage"
+  },
+  "Turbo Skates": {
+   "effect": "The faster you move, the more Attack Speed you gain, up to +40%",
+   "details": [
+    "Bonus = your current horizontal speed / base movement speed - 1. Moving 40% faster than base speed gives the full bonus of one copy.",
+    "Updated every 0.25 s."
+   ],
+   "stacking": "n x min(extra speed, 40% x n), so the cap grows with the square of your copies: +40%/+360%/+4,000% with 1/3/10 copies",
+   "text": "The faster you move, the more Attack Speed you gain. Max 40% per stack.",
+   "stats": [
+    "AttackSpeed"
+   ],
+   "tags": [
+    "while moving"
+   ],
+   "evidence": "ItemRollerblades.Tick"
+  },
+  "Anvil": {
+   "effect": "Weapon upgrades improve 1 more stat",
+   "details": [
+    "Without it, an upgrade improves 2 stats, or 1 to 2 stats at one of the low rarities.",
+    "Never more stats than the weapon has upgradable stats.",
+    "Only affects weapon upgrades, not tomes.",
+    "You can only hold 1."
+   ],
+   "stacking": "Max 1 copy",
+   "text": "Weapon Upgrades can now have +1 stats",
+   "stats": [],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "UpgradeData.GetUpgradeOffer; ItemData maxAmount 1"
+  },
+  "Bloody Cleaver": {
+   "effect": "Lifesteal adds Bloodmark, and hits have a 25% chance to add 1 Bloodmark stack",
+   "details": [
+    "Every time Lifesteal triggers, the enemy gets that many Bloodmark stacks for 4 s.",
+    "On-hit Bloodmark lasts 5 s.",
+    "The text says 50%, but the game rolls twice with one copy, so it is 25%.",
+    "Bloodmark stores 75% of base damage per stack, multiplied by your Damage, and bursts when it ends or when it is enough to kill."
+   ],
+   "stacking": "0.5 stacks per hit per copy: 2 copies always add 1, 3 copies add 1 plus 50% for another, 10 copies add 5. Lifesteal adds n times as many stacks",
+   "text": "Lifesteal now triggers Bloodmark stacks. Also gain 50% chance to apply Bloodmark",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemBloodyCleaver.ProcOnHitEffects; PlayerHealth.OnEnemyDamaged"
+  },
+  "Big Bonk": {
+   "effect": "Hits have a 2% chance to deal 20x damage",
+   "details": [
+    "All enemies within 7 m, including the target, also take 100% of the hit with strong knockback."
+   ],
+   "stacking": "+1.5% chance, +10x damage and +1 m radius (max 10 m) per extra copy: 2%/5%/15.5%, 20x/40x/110x, 7/9/10 m with 1/3/10 copies",
+   "text": "2% chance to BONK an enemy, dealing 20x Damage",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemBonker.ProcOnHitEffects"
+  },
+  "Chonkplate": {
+   "effect": "+75% Overheal and +20% Lifesteal",
+   "details": [
+    "Overheal lets healing go above Max HP: +75% means 75% of your Max HP on top."
+   ],
+   "stacking": "+75% Overheal and +20% Lifesteal per copy (linear)",
+   "text": "Healing above Max HP allows you to Overheal by 75%. Also gives 20% Lifesteal.",
+   "stats": [
+    "Overheal",
+    "Lifesteal"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemChonkplate.OnInitOrAmountChanged; PlayerHealth.UpdateMaxValues"
+  },
+  "Dragonfire": {
+   "effect": "Hits have a 23.1% chance to leave a fire field that deals 100% of the hit every 0.4 s",
+   "details": [
+    "The field lasts 2 s, multiplied by Duration (1 to 3 s).",
+    "It starts about 6.5 m wide in radius, multiplied by Size, and shrinks to 0.5 m.",
+    "Fire damage from your weapons gets the same chance to burn for 3 s.",
+    "Burn deals 85% of base damage per second, multiplied by your Damage.",
+    "The field itself does not cause burn or trigger on-hit items."
+   ],
+   "stacking": "Chance 0.15n / (0.15n + 0.5): 23.1%/47.4%/75% with 1/3/10 copies. Damage does not change",
+   "text": "15% chance to summon dragonfire when hitting enemies. Fire damage can now apply burn.",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemDragonfire.ProcOnHitEffects; Firefield"
+  },
+  "Energy Core": {
+   "effect": "Fires 7 energy orbs at enemies every 4 s",
+   "details": [
+    "Damage is 2x base damage + 8, multiplied by your Damage. It can crit.",
+    "Base damage is 8 + your character level.",
+    "The orbs are fired over 1.5 s and reach 70 m. Each hits one enemy.",
+    "Orbs live 5 s, multiplied by Duration.",
+    "Orb hits can trigger on-hit items at full chance."
+   ],
+   "stacking": "+2 orbs per copy: 7/11/25 with 1/3/10 copies",
+   "text": "Shoot energy orbs at enemies.",
+   "stats": [],
+   "tags": [
+    "summon"
+   ],
+   "evidence": "ItemEnergyCore.Tick, GetDamage"
+  },
+  "Giant Fork": {
+   "effect": "+15% Crit Chance, and crits have a 14% chance to become Megacrits for 4x damage",
+   "details": [
+    "A Megacrit multiplies the damage after the normal crit."
+   ],
+   "stacking": "+15% Crit Chance and +14% Megacrit chance per copy: 14%/42%/100%. Megacrit damage 4x + 0.15x per extra copy: 4x/4.3x/5.35x",
+   "text": "You can eat so much spaghetti with this bad boi. Also crits have a 14% chance to become Megacrits. Gain +15% Crit Chance and increase Megacrit damage by 15% per stack.",
+   "stats": [
+    "CritChance"
+   ],
+   "tags": [
+    "on crit"
+   ],
+   "evidence": "ItemGiantFork.PreAttack"
+  },
+  "Power Gloves": {
+   "effect": "Hits have a 13.8% chance to create a 15 m blast with huge knockback",
+   "details": [
+    "Damage is 1.25x base damage, multiplied by your Damage. It can crit.",
+    "Base damage is 8 + your character level.",
+    "Cooldown 1.5 s.",
+    "The blast cannot trigger other on-hit items.",
+    "The text says 8%, the real chance with one copy is 13.8%."
+   ],
+   "stacking": "+1.25x base damage and +5 m radius per copy: 15/25/60 m. Chance 0.08n / (0.08n + 0.5): 13.8%/32.4%/61.5%. Cooldown 3.2 - 0.2n s, between 1.5 s (up to 8 copies) and 0.2 s (15 copies)",
+   "text": "8% chance upon hitting an enemy to create a giant blast, damaging and knocking away enemies.",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemGlovesPower.ProcOnHitEffects"
+  },
+  "Golden Ring": {
+   "effect": "Does nothing",
+   "details": [
+    "It has no effect in the game code.",
+    "It is not in the normal item pool. Whenever you would get a random Legendary item, there is a 0.25% chance to get this instead.",
+    "That chance only exists once your saved run count is 6 or more."
+   ],
+   "stacking": "Nothing",
+   "text": "It doesn't seem to do anything...",
+   "stats": [],
+   "tags": [],
+   "evidence": "ItemFactory.CreateItem (ItemNoImplementation); ItemUtility.GetRandomItemFromRarity; ItemData inItemPool false"
+  },
+  "Holy Book": {
+   "effect": "+100 Max HP, +50 HP Regen, +25% Overheal; healing damages enemies within 6 m",
+   "details": [
+    "Every 1.5 s, if you healed since the last pulse, enemies nearby are hit.",
+    "Damage is 50% of base damage x HP healed, multiplied by your Damage. It can crit.",
+    "Base damage is 8 + your character level.",
+    "Radius is multiplied by Size.",
+    "The pulse triggers on-hit items at half chance."
+   ],
+   "stacking": "+100 Max HP, +50 HP Regen, +25% Overheal and +1 m radius per copy: 6/8/15 m. Pulse damage does not scale with copies directly",
+   "text": "100 Max HP, 50 HP Regen. Healing will now radiate damage to nearby enemies.",
+   "stats": [
+    "MaxHealth",
+    "HealthRegen",
+    "Overheal"
+   ],
+   "tags": [
+    "aura",
+    "passive stats"
+   ],
+   "evidence": "ItemHolyBook.Tick, OnInitOrAmountChanged"
+  },
+  "Ice Cube": {
+   "effect": "Hits have a 28.6% chance to deal 40% of the hit again as Ice; Ice has a 40% chance to freeze",
+   "details": [
+    "Freeze lasts 3 s, multiplied by Duration.",
+    "Ice damage from other sources can freeze too.",
+    "Freeze, stun and charm share a limit of 15 affected enemies at once. After 20 min of the final swarm the limit slowly drops, to 0 at 50 min.",
+    "The extra Ice damage cannot trigger other on-hit items."
+   ],
+   "stacking": "Extra damage 40% per copy: 40%/120%/400%. Chance 0.2n / (0.2n + 0.5): 28.6%/54.5%/80%. Freeze chance 0.4n / (0.4n + 0.6): 40%/66.7%/87%",
+   "text": "20% chance to inflict ice damage when hitting enemies. Ice can now freeze enemies.",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemIceCube.ProcOnHitEffects, TryProcFreeze; EnemyStats.GetCapCC"
+  },
+  "Joe's Dagger": {
+   "effect": "Weapon and Thorns hits have a 1% chance to execute; each execute gives +1% Damage",
+   "details": [
+    "An execute kills a normal enemy outright.",
+    "Bosses lose 2% of max HP instead and give no Damage bonus.",
+    "Can execute at most once every 0.3 s.",
+    "The Damage bonus is permanent for the run."
+   ],
+   "stacking": "Each copy: +1% more Damage per execute. The 1% chance never changes. Max 10 copies",
+   "text": "1% chance to Execute an enemy. Performing Execute increases Damage by 1%.",
+   "stats": [
+    "DamageMultiplier"
+   ],
+   "tags": [
+    "on hit",
+    "on kill"
+   ],
+   "evidence": "ItemJoesDagger.PreAttack; DamageUtility.ApplyExecute"
+  },
+  "Lightning Orb": {
+   "effect": "Hits have a 26.5% chance to strike a random enemy within 40 m for 40% of the hit",
+   "details": [
+    "Lightning also gets a 26.5% chance to stun for 3 s, multiplied by Duration. This includes Lightning damage from other sources.",
+    "Freeze, stun and charm share a limit of 15 affected enemies at once. After 20 min of the final swarm the limit slowly drops, to 0 at 50 min.",
+    "The strike does not bounce and cannot trigger other on-hit items."
+   ],
+   "stacking": "Damage 40% per copy: 40%/120%/400%. Strike and stun chance 0.9 x 0.25n / (0.25n + 0.6): 26.5%/50%/72.6%",
+   "text": "25% chance to summon lightning when hitting enemies. Lightning can now stun enemies.",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemLightningOrb.ProcOnHitEffects, TryProcStun"
+  },
+  "Overpowered Lamp": {
+   "effect": "All on-hit item effects are rolled one extra time per hit",
+   "details": [
+    "Items that work before the hit lands, like Giant Fork and Joe's Dagger, are not affected."
+   ],
+   "stacking": "+1 extra roll per copy, max 2 copies (3 rolls in total)",
+   "text": "+1 chance to proc on hit effects",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemInventory.PostDamage; ItemData maxAmount 2"
+  },
+  "Pot (stainless steel)": {
+   "effect": "+10 max levels for all weapons",
+   "details": [
+    "Weapons normally stop at level 40."
+   ],
+   "stacking": "Copy k gives 11 - k levels, never less than 2 (from the 9th copy on). Total with 1/3/10 copies: +10/+27/+56",
+   "text": "More room to cook. +10 max levels for all weapons. Gives one less max level per stack, for a minimum of 2 at 9 stacks.",
+   "stats": [],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemPotSteel.OnInitOrAmountChanged; InventoryUtility.GetWeaponMaxLevel"
+  },
+  "Snek": {
+   "effect": "Every hit adds 4 Poison stacks, with a 5% chance to burst all Poison at once",
+   "details": [
+    "Poison lasts 5 s.",
+    "A burst deals all the Poison damage still to come at once, plus 90% of the hit's damage."
+   ],
+   "stacking": "+4 stacks, +5% burst chance and +40% burst hit damage per copy: 4/12/40 stacks, 5%/15%/50%, 90%/170%/450%",
+   "text": "Apply +4 stacks of poison and get a 5% chance to instantly burst all the poison damage when hitting an enemy.",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemSnek.ProcOnHitEffects"
+  },
+  "Soul Harvester": {
+   "effect": "Every kill releases 2 homing souls",
+   "details": [
+    "Damage per soul is 1.75x base damage - 9, multiplied by your Damage. It can crit.",
+    "Base damage is 8 + your character level.",
+    "Souls reach 50 m and live 3.5 s, multiplied by Duration.",
+    "Soul hits trigger on-hit items at 85% chance.",
+    "Souls appear when the enemy's body is removed, so enemies that despawn also release them."
+   ],
+   "stacking": "Damage per soul 1.75 x n x base damage - 9. Always 2 souls",
+   "text": "Killing an enemy summons 2 homing souls",
+   "stats": [],
+   "tags": [
+    "on kill",
+    "summon"
+   ],
+   "evidence": "ItemSoulHarvester.Init, OnEnemyDied, GetDamage; Enemy.ReleaseToPool"
+  },
+  "Speed Boi": {
+   "effect": "Taking damage below 50% HP slows time to 30% for 10 s and doubles your Damage",
+   "details": [
+    "The 2x multiplies your total Damage.",
+    "Overheal counts for both current and max HP.",
+    "Enemies move at 30% speed. Weapon cooldowns are slowed too.",
+    "The 10 s cooldown also runs slower during the slowdown, so it is ready again about 17 s after it ends with one copy."
+   ],
+   "stacking": "Copies only add duration: 8 + 2n s, max 15 s at 4 copies. 1/3/10 copies: 10/14/15 s",
+   "text": "Upon taking damage below 50% Max HP, slow down time and deal 2x damage.",
+   "stats": [
+    "DamageMultiplier"
+   ],
+   "tags": [
+    "when hit"
+   ],
+   "evidence": "ItemSpeedBoi.OnTakeDamage; MyTime.SetTimeScale, Update; EnemyMovementRb.SetVelocity; WeaponBase.IsCooldown"
+  },
+  "Spicy Meatball": {
+   "effect": "Hits have a 25% chance to explode for 65% of the hit's damage in a 4 m radius",
+   "details": [
+    "Hits all enemies in range, including the target.",
+    "Size makes the radius bigger, but it is only read when you pick up a copy.",
+    "The explosion cannot trigger other on-hit items."
+   ],
+   "stacking": "Copies only add radius: 3 + n m, max 8 m at 5 copies. 1/3/10 copies: 4/6/8 m",
+   "text": "Attacks have a 25% chance to explode, dealing 65% Damage to surrounding enemies",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemSpicyMeatball.ProcOnHitEffects"
+  },
+  "Sucky Magnet": {
+   "effect": "Every 15 s, pulls in all XP within 150 m",
+   "details": [],
+   "stacking": "Every 15 / n s: 15/5/1.5 s. Radius 100 + 50n m: 150/250/600 m with 1/3/10 copies",
+   "text": "Periodically drag in all XP around you",
+   "stats": [],
+   "tags": [],
+   "evidence": "ItemSuckyMagnet.Tick"
+  },
+  "Wizard's Hat": {
+   "effect": "+10 max levels for all tomes",
+   "details": [
+    "Tomes normally stop at level 99."
+   ],
+   "stacking": "Copy k gives 11 - k levels, never less than 2 (from the 9th copy on). Total with 1/3/10 copies: +10/+27/+56",
+   "text": "Expand magical knowledge. +10 max levels for all tomes. Gives one less max level per stack, for a minimum of 2 at 9 stacks.",
+   "stats": [],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemWizardsHat.OnInitOrAmountChanged; InventoryUtility.GetTomeMaxLevel"
+  },
+  "Za Warudo": {
+   "effect": "A hit that would kill you refills your HP and freezes time for 15 s instead",
+   "details": [
+    "You go back to 100% of Max HP.",
+    "You take no damage while time is frozen.",
+    "Uses up one copy.",
+    "You can get at most 25 per run."
+   ],
+   "stacking": "Each copy is one more use",
+   "text": "Upon taking damage that would kill you, freeze time. Breaks after one use.",
+   "stats": [],
+   "tags": [
+    "when hit"
+   ],
+   "evidence": "PlayerHealth.Damage; ItemZaWarudo.cctor; PlayerStatusEffects.AddNewEffect; ItemData maxAmountPerRun 25"
+  },
+  "Golden key": {
+   "effect": "Opens Monke's cage in the Forest",
+   "details": [
+    "Freeing Monke unlocks the character.",
+    "The key and the cage only appear in the Forest, and only until you have freed Monke.",
+    "It has no other effect."
+   ],
+   "stacking": "Nothing",
+   "text": "I wonder what it opens...",
+   "stats": [],
+   "tags": [
+    "interactables"
+   ],
+   "evidence": "EffectManager.OnMapGenerationComplete; InteractableCage.HasKey, Interact"
+  },
+  "Crypt key": {
+   "effect": "Collect 4 to open the crypt in the Graveyard",
+   "details": [
+    "The crypt door only opens with 4 keys.",
+    "It has no other effect."
+   ],
+   "stacking": "You need 4",
+   "text": "I wonder what it opens...",
+   "stats": [],
+   "tags": [
+    "interactables"
+   ],
+   "evidence": "InteractableCrypt.Interact, IsOpen"
+  }
+ },
+ "unsure": [
+  "Weeb Headset: leftover code only, not obtainable. It has a class and a factory case but no item data, name or description.",
+  "Speed Boi: enemy movement and weapon cooldowns are slowed; I found no slowdown of the player's own velocity, but did not trace every timer in player movement.",
+  "Turbo Skates: the quadratic cap (0.4 x n squared) contradicts the text 'Max 40% per stack'. It is what the code does, not tested in game.",
+  "Soul Harvester: souls on despawn follows from the event it listens to, not tested in game.",
+  "Golden Ring: Shady Guy has its own 0.25% check for it, which looks unused because the ring is never put in the run's item pool.",
+  "Slutty Cannon: no kill check found although the text says on kill."
+ ],
+ "todo": [
+  "Spiky Shield: exact number formatting of the in-game text (text left empty)",
+  "Anvil: name of the rarity (value 1 in ERarity) at which upgrades improve only 1 or 2 stats before Anvil",
+  "Recheck sign and percent formatting of filled in placeholders against GetLocalizationKeys (Pumpkin +8, Snek +4, Credit Card, Pot, Wizard's Hat, Beefy Ring)",
+  "Check stats names against EStat enum file (validated here only by regex search)"
+ ]
+}

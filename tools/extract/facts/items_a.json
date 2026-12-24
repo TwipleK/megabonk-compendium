@@ -1,0 +1,734 @@
+{
+ "items": {
+  "Battery": {
+   "effect": "+8% Attack Speed",
+   "details": [
+    "The bonus is always on.",
+    "It adds to your other flat Attack Speed bonuses."
+   ],
+   "stacking": "+8% per copy, linear: 8% / 24% / 80% with 1 / 3 / 10 copies.",
+   "text": "Increase Attack Speed by +8%",
+   "stats": [
+    "AttackSpeed"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemBattery stat modifier: AttackSpeed Flat 0.08 x amount"
+  },
+  "Borgar": {
+   "effect": "2% chance on kill to drop a Borgar that heals 10 HP or 8% of your HP pool",
+   "details": [
+    "Each kill has a 2% chance to drop a Borgar, if the enemy dies within 35 m of you.",
+    "Touch the Borgar to eat it. It disappears after 30 seconds.",
+    "It heals 8 + 2n HP or 8% of your max HP plus current overheal, whichever is higher.",
+    "Healing bonuses apply and the heal can go into overheal."
+   ],
+   "stacking": "Drop chance is 1% + 1% per copy: 2% / 4% / 11% with 1 / 3 / 10 copies. Minimum heal is 8 + 2n HP: 10 / 14 / 28. The 8% part does not grow.",
+   "text": "+2% chance to spawn Borgar upon killing an enemy",
+   "stats": [],
+   "tags": [
+    "on kill"
+   ],
+   "evidence": "ItemBorgor.OnEnemyDied, Borgor pickup heal, PlayerHealth.GetCombinedMaxHp"
+  },
+  "Boss Buster": {
+   "effect": "+15% damage to elites and bosses",
+   "details": [
+    "Works on elites and on every kind of boss.",
+    "The bonus is added to your other percentage damage bonuses, not multiplied on top.",
+    "It also applies to most damage dealt by items."
+   ],
+   "stacking": "+15% per copy, linear: 15% / 45% / 150% with 1 / 3 / 10 copies.",
+   "text": "+15% more damage to Elites and Bosses",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemBossBuster pre-attack: IsElite or IsBoss, additive 0.15 x amount"
+  },
+  "Cactus": {
+   "effect": "Fires 3 spikes in a circle when you take damage, each dealing 5 + your Thorns",
+   "details": [
+    "Triggers every time damage gets through, including hits on your shield and Kevin's punches. Evaded and fully blocked hits do not count.",
+    "Fires 1 + 2n spikes, up to 50, spread evenly in a full circle.",
+    "Each spike deals 5n + Thorns damage, multiplied by your Damage stat. It can crit.",
+    "Each spike hits one enemy.",
+    "Spikes can trigger your on-hit items at half the normal chance."
+   ],
+   "stacking": "+2 spikes and +5 damage per spike per copy. Spikes: 3 / 7 / 21. Damage before Thorns: 5 / 15 / 50 with 1 / 3 / 10 copies.",
+   "text": "Shoots out spikes upon taking damage. Damage scales with Thorns",
+   "stats": [],
+   "tags": [
+    "when hit"
+   ],
+   "evidence": "ItemCactus.OnTakeDamage and spike SphereCast; proc coefficient 0.5"
+  },
+  "Clover": {
+   "effect": "+10% Luck",
+   "details": [
+    "Luck improves your chance of higher rarities."
+   ],
+   "stacking": "+10% per copy, linear: 10% / 30% / 100% with 1 / 3 / 10 copies.",
+   "text": "Increase Luck by +10%",
+   "stats": [
+    "Luck"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemClover stat modifier: Luck Flat 0.1 x amount"
+  },
+  "Cursed Doll": {
+   "effect": "Curses 2 enemies at a time, each losing 30% of max HP per second until dead",
+   "details": [
+    "Picks living enemies anywhere on the map and curses up to 2n at once, with at most 5 new curses per second.",
+    "A curse stays until the enemy dies, then a new enemy can be cursed.",
+    "Every second a cursed enemy takes 30% of its max HP. Your Damage stat does not change this and it cannot crit.",
+    "Elites take the same 30%, multiplied by your Damage to Elites stat.",
+    "Bosses do not take 30%. They take 0.7 x base damage per second instead. Base damage here is 8 + your character level.",
+    "Curse damage triggers your on-hit items at the normal chance."
+   ],
+   "stacking": "+2 cursed enemies per copy: 2 / 6 / 20 with 1 / 3 / 10 copies. Damage per enemy stays the same.",
+   "text": "Curse an enemy, dealing 30% of their Max HP every second.",
+   "stats": [],
+   "tags": [
+    "aura"
+   ],
+   "evidence": "ItemCursedDoll tick: 2 x amount curses, 0.3 max HP, boss branch 0.7 x base damage"
+  },
+  "Forbidden Juice": {
+   "effect": "+10% Crit Chance",
+   "details": [
+    "You start with 1% Crit Chance before character bonuses.",
+    "Crit Chance above 100% gives a chance to overcrit."
+   ],
+   "stacking": "+10% per copy, linear: 10% / 30% / 100% with 1 / 3 / 10 copies.",
+   "text": "Increase Crit Chance by +10%",
+   "stats": [
+    "CritChance"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemForbiddenJuice stat modifier: CritChance Flat 0.1 x amount"
+  },
+  "Ghost": {
+   "effect": "Using an interactable summons 6 homing ghosts that hit for 2 x base damage",
+   "details": [
+    "Triggers when you successfully use something with the interact key, such as a chest, pot, shrine or portal.",
+    "Charge Shrines do not count, because you only stand in them. Talking to Shady Guy does not count either.",
+    "Each ghost flies to an enemy, hits it once and is gone.",
+    "Damage is 2 x base damage, multiplied by your Damage stat. Base damage here is 8 + your character level. It can crit.",
+    "Ghosts last 30 seconds before Duration bonuses. Projectile Speed makes them faster.",
+    "Ghosts trigger your on-hit items at the normal chance.",
+    "Up to 180 ghosts can exist. After that, new damage is added to a ghost that is already flying."
+   ],
+   "stacking": "+6 ghosts per copy: 6 / 18 / 60 with 1 / 3 / 10 copies. Damage per ghost stays the same.",
+   "text": "Using an interactable summons ghosts",
+   "stats": [],
+   "tags": [
+    "interactables",
+    "chests",
+    "shrines",
+    "summon"
+   ],
+   "evidence": "ItemGhost.OnInteract, EffectManager.SpawnGhostProjectile, PoolManager ghost pool 180, InteractableShadyGuy.Interact returns false"
+  },
+  "Golden Glove": {
+   "effect": "15% chance for 1 extra gold per kill",
+   "details": [
+    "The description says 15% more gold, but it is a chance for +1 gold on each kill.",
+    "The size of the enemy's own gold drop does not matter.",
+    "Gold Gain applies to the extra gold."
+   ],
+   "stacking": "+15% chance per copy. Above 100% you get 1 sure gold plus a chance for another: 15% / 45% / 1 sure + 50% with 1 / 3 / 10 copies.",
+   "text": "Earn +15% more gold from killing enemies",
+   "stats": [],
+   "tags": [
+    "on kill",
+    "economy"
+   ],
+   "evidence": "ItemGoldenGlove extra gold roll, MoneyUtility kill gold, PlayerInventory.ChangeGold"
+  },
+  "Gym Sauce": {
+   "effect": "+10% Damage",
+   "details": [
+    "Flat damage bonuses like this are added first, then your percentage bonuses multiply the total."
+   ],
+   "stacking": "+10% per copy, linear: 10% / 30% / 100% with 1 / 3 / 10 copies.",
+   "text": "Increase Damage by +10%",
+   "stats": [
+    "DamageMultiplier"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemGymSauce stat modifier: DamageMultiplier Flat 0.1 x amount"
+  },
+  "Ice Crystal": {
+   "effect": "9.1% chance on hit to freeze an enemy for about 2.5 seconds",
+   "details": [
+    "The description shows 7.5%, but the real chance with one copy is 9.1%.",
+    "Some attacks have a lower chance, because each attack has its own strength for triggering on-hit effects.",
+    "Freeze lasts 2.5 + 0.1n seconds, up to 6, times your Duration stat, rounded to the nearest half second.",
+    "Each enemy can be frozen at most 15 times. This limit shrinks late in the final swarm and reaches 0 after 50 minutes."
+   ],
+   "stacking": "Chance is n / (n + 10), so each copy adds less and it never reaches 100%: 9.1% / 23.1% / 50% with 1 / 3 / 10 copies. Freeze time after rounding: 2.5 / 3 / 3.5 seconds.",
+   "text": "7.5% chance to freeze enemies upon hitting them.",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemIceCrystal.OnHit, ItemUtility.HyperbolicScaling, EnemyDebuff.GetTicks, EnemyStats.GetCapCC"
+  },
+  "Key": {
+   "effect": "9.1% chance to open a chest for free",
+   "details": [
+    "The description shows 10%, but the real chance with one copy is 9.1%.",
+    "You still need enough gold to open the chest.",
+    "A free chest does not raise the price of the next one."
+   ],
+   "stacking": "Chance is n / (n + 10), so each copy adds less and it never reaches 100%: 9.1% / 23.1% / 50% with 1 / 3 / 10 copies.",
+   "text": "+10% chance to open chests for free",
+   "stats": [],
+   "tags": [
+    "chests",
+    "economy"
+   ],
+   "evidence": "ItemKey chance (HyperbolicScaling), InteractableChest open and close"
+  },
+  "Medkit": {
+   "effect": "+45 HP Regen (HP per minute)",
+   "details": [
+    "HP Regen is counted per minute, so +45 is 0.75 HP per second."
+   ],
+   "stacking": "+45 per copy, linear: 45 / 135 / 450 HP per minute with 1 / 3 / 10 copies.",
+   "text": "Increase HP Regen by +45",
+   "stats": [
+    "HealthRegen"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemMedkit stat modifier: HealthRegen Flat 45 x amount"
+  },
+  "Moldy Cheese": {
+   "effect": "40% chance on hit to poison an enemy for 5 seconds",
+   "details": [
+    "Each success adds 1 poison stack. Stacks add up and a new one refreshes the 5 seconds.",
+    "One stack deals about 10 damage over 5 seconds at base stats, in 2 ticks per second.",
+    "Damage and Poison Damage make the ticks stronger. Duration makes poison last longer.",
+    "Poison ticks do not trigger on-hit items."
+   ],
+   "stacking": "+40% per copy. Above 100% you get sure stacks plus a chance for one more: 40% / 1 stack + 20% / 4 stacks with 1 / 3 / 10 copies.",
+   "text": "+40% chance to poison enemies on hit. Moldy Cheese my beloved <3",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemMoldyCheese.OnHit, DebuffPoison tick, EnemyDebuff.GetTicks"
+  },
+  "Oats": {
+   "effect": "+25 Max HP",
+   "details": [
+    "Percentage Max HP bonuses also multiply this HP."
+   ],
+   "stacking": "+25 per copy, linear: 25 / 75 / 250 with 1 / 3 / 10 copies.",
+   "text": "Increase Max HP by +25",
+   "stats": [
+    "MaxHealth"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemOats stat modifier: MaxHealth Flat 25 x amount"
+  },
+  "Old Mask": {
+   "effect": "+15% Elite Spawn Increase",
+   "details": [
+    "Enemies that can be elite have a base chance of 0.6%. One copy makes it 0.69%, ten copies 1.5%."
+   ],
+   "stacking": "+15% per copy, linear: 15% / 45% / 150% with 1 / 3 / 10 copies.",
+   "text": "Increase Elite Spawn Increase by +15%",
+   "stats": [
+    "EliteSpawnIncrease"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemOldMask stat modifier: EliteSpawnIncrease Flat 0.15 x amount; EnemyStats.GetEliteChance"
+  },
+  "Skuleg": {
+   "effect": "+7% Difficulty",
+   "details": [
+    "Difficulty makes enemies tougher and stronger. One copy adds 7.7% of their base HP and 7% of their base damage.",
+    "These bonuses are added to the scaling that enemies get over time."
+   ],
+   "stacking": "+7% per copy, linear: 7% / 21% / 70% with 1 / 3 / 10 copies.",
+   "text": "Increase Difficulty by +7%",
+   "stats": [
+    "Difficulty"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemSkuleg stat modifier: Difficulty Flat 0.07 x amount; EnemyStats.GetHp and GetDamage"
+  },
+  "Slippery Ring": {
+   "effect": "+15% Evasion before diminishing returns",
+   "details": [
+    "Real evade chance is x / (1 + x), where x is all your Evasion added up, so it never reaches 100%.",
+    "You start with 1% Evasion before character bonuses."
+   ],
+   "stacking": "+15% per copy before diminishing returns. With no other Evasion the real evade chance is 13.8% / 31.5% / 60.1% with 1 / 3 / 10 copies.",
+   "text": "Increase Evasion by +15%",
+   "stats": [
+    "Evasion"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemSlipperyRing stat modifier: Evasion Flat 0.15 x amount; PlayerStatsNew evasion formula"
+  },
+  "Tactical Glasses": {
+   "effect": "+20% damage to enemies at 90% HP or more",
+   "details": [
+    "The enemy must have at least 90% of its max HP when you hit it.",
+    "The bonus is added to your other percentage damage bonuses, not multiplied on top.",
+    "It also applies to most damage dealt by items."
+   ],
+   "stacking": "+20% per copy, linear: 20% / 60% / 200% with 1 / 3 / 10 copies.",
+   "text": "+20% more damage to enemies above 90% HP",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemTacticalGlasses pre-attack: HP ratio >= 0.9, additive 0.2 x amount"
+  },
+  "Time Bracelet": {
+   "effect": "+8% XP Gain",
+   "details": [
+    "The bonus is always on and applies to all XP you gain."
+   ],
+   "stacking": "+8% per copy, linear: 8% / 24% / 80% with 1 / 3 / 10 copies.",
+   "text": "+8% XP Gain. Definitely not just a normal watch.",
+   "stats": [
+    "XpIncreaseMultiplier"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemTimeBracelet stat modifier: XpIncreaseMultiplier Flat 0.08 x amount"
+  },
+  "Turbo Socks": {
+   "effect": "+15% Movement Speed",
+   "details": [
+    "It adds to your other percentage Movement Speed bonuses."
+   ],
+   "stacking": "+15% per copy, linear: 15% / 45% / 150% with 1 / 3 / 10 copies.",
+   "text": "Increase Movement Speed by +15%",
+   "stats": [
+    "MoveSpeedMultiplier"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemTurboSocks stat modifier: MoveSpeedMultiplier Addition 0.15 x amount"
+  },
+  "Unstable Transfusion": {
+   "effect": "12.25% chance on hit to add a Bloodmark stack (the description says 35%)",
+   "details": [
+    "The game rolls the chance twice, so one copy really works 12.25% of the time instead of 35%.",
+    "Each Bloodmark stack stores 0.75 x base damage, multiplied by your Damage stat. Base damage here is 8 + your character level.",
+    "The stored damage bursts when it is enough to kill the enemy, or when 5 seconds pass without a new stack.",
+    "Some attacks have a lower chance. The burst does not trigger on-hit items."
+   ],
+   "stacking": "First roll 35% per copy, then 1 sure stack for every full 100% and a second roll for the rest. Result: 12.25% with 1 copy, 49% with 2, 1 stack + 5% with 3, 3 stacks + 50% with 10.",
+   "text": "+35% chance to apply a stack of Bloodmark when hitting an enemy.",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemUnstableTransfusion.OnHit (TryProc, then a second TryProc for the remainder; checked in the disassembly), DebuffBloodmark"
+  },
+  "Wrench": {
+   "effect": "Charge Shrines charge 4% faster and give 7.5% bigger rewards",
+   "details": [
+    "A Charge Shrine needs 5 seconds. One copy cuts this to 4.8 seconds, and it can never go below 0.2 seconds.",
+    "The stat bonuses offered by Charge Shrines are 7.5% bigger per copy.",
+    "Boss pylons also charge 1% faster per copy, up to 10%."
+   ],
+   "stacking": "Linear. Charge time: 4.8 / 4.4 / 3 seconds with 1 / 3 / 10 copies, and the 0.2 second minimum from 24 copies. Rewards: +7.5% / +22.5% / +75%.",
+   "text": "Charge Shrine: Charge 4% faster and get 7.5% increased rewards.",
+   "stats": [],
+   "tags": [
+    "shrines"
+   ],
+   "evidence": "ItemWrench ctor and getters, ChargeShrine charge time and rewards, boss pylon charge time"
+  },
+  "Backpack": {
+   "effect": "+1 Projectile Count for all weapons",
+   "details": [
+    "Projectile Count raises the number of attacks or projectiles."
+   ],
+   "stacking": "+1 per copy, linear: 1 / 3 / 10 with 1 / 3 / 10 copies.",
+   "text": "+1 Projectile Count for all Weapons",
+   "stats": [
+    "Projectiles"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemBackpack stat modifier: Projectiles Flat 1 x amount"
+  },
+  "Beacon": {
+   "effect": "Charged shrines become healing zones, and later stages get 2 extra Charge Shrines",
+   "details": [
+    "A Charge Shrine you have charged leaves a healing zone that stays.",
+    "The zone reaches 8 + 2n m and heals 2.5% of your max HP per copy every half second.",
+    "Healing bonuses apply and the heal can go into overheal.",
+    "Existing zones get stronger when you pick up more copies.",
+    "The extra shrines appear when a new stage is created, not on the current one."
+   ],
+   "stacking": "Linear. Healing per second: 5% / 15% / 50% of max HP. Radius: 10 / 14 / 28 m. Extra shrines: 2 / 6 / 20 with 1 / 3 / 10 copies.",
+   "text": "Charging a Charge Shrine will turn it into a healing zone. Also spawn +2 extra Charge Shrine for future stages.",
+   "stats": [],
+   "tags": [
+    "shrines",
+    "aura"
+   ],
+   "evidence": "ItemBeacon.GetRadius/GetHealingPerInterval, HealingZone, RandomObjectPlacer.GenerateInteractables"
+  },
+  "Beer": {
+   "effect": "+20% Damage, but -5% Max HP",
+   "details": [
+    "Both parts are added to your other percentage bonuses.",
+    "Max HP can never drop below 1."
+   ],
+   "stacking": "Linear: +20% / +60% / +200% Damage and -5% / -15% / -50% Max HP with 1 / 3 / 10 copies.",
+   "text": "+20% Damage at the cost of -5% Max HP.",
+   "stats": [
+    "DamageMultiplier",
+    "MaxHealth"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemBeer stat modifiers: DamageMultiplier Addition 0.2, MaxHealth Addition -0.05"
+  },
+  "Brass Knuckles": {
+   "effect": "+25% damage to enemies within 10 m",
+   "details": [
+    "The bonus is added to your other percentage damage bonuses, not multiplied on top.",
+    "It also applies to most damage dealt by items."
+   ],
+   "stacking": "+25% damage and +2 m range per copy: 25% / 75% / 250% within 10 / 14 / 28 m with 1 / 3 / 10 copies.",
+   "text": "Deal +25% more damage to nearby enemies.",
+   "stats": [],
+   "tags": [
+    "on hit",
+    "aura"
+   ],
+   "evidence": "ItemBrassKnuckles pre-attack: additive 0.25 x amount, range 8 + 2 x amount"
+  },
+  "Campfire": {
+   "effect": "Standing still gives +1,100 HP Regen, about 18 HP per second",
+   "details": [
+    "Starts after you stay within 1.75 m of one spot for 0.6 seconds. It ends when you move farther than that.",
+    "Gives +1,100 HP Regen per minute, which is 18.3 HP per second. HP Regen and healing bonuses increase it.",
+    "The campfire appears 4 m in front of you and needs ground there. If there is none, the game tries again after 0.6 seconds.",
+    "You do not have to stand next to the fire."
+   ],
+   "stacking": "+1,100 HP Regen per copy, linear: 18.3 / 55 / 183 HP per second with 1 / 3 / 10 copies.",
+   "text": "Standing still heals you",
+   "stats": [
+    "HealthRegen"
+   ],
+   "tags": [
+    "standing still"
+   ],
+   "evidence": "ItemCampfire tick and stat modifier: HealthRegen Flat 1100 x amount"
+  },
+  "Coward's cloak": {
+   "effect": "+5% Movement Speed, and +30% more for 2.5 seconds after taking damage",
+   "details": [
+    "The 5% is always on.",
+    "Each time damage gets through you gain a stack of +30% Movement Speed, up to 2 stacks. The stacks multiply your speed by 1.3 or 1.6.",
+    "A new hit refreshes the timer, and all stacks end together.",
+    "Evaded and fully blocked hits do not count. Shield damage and Kevin's punches do."
+   ],
+   "stacking": "+5% Movement Speed and +0.5 seconds per copy: 5% / 15% / 50% and 2.5 / 3.5 / 7 seconds with 1 / 3 / 10 copies. The boost size and the 2 stack limit do not change.",
+   "text": "Boost Movement Speed upon taking damage. Also gain +5% Movement Speed.",
+   "stats": [
+    "MoveSpeedMultiplier"
+   ],
+   "tags": [
+    "when hit",
+    "passive stats"
+   ],
+   "evidence": "ItemCowardsCloak.OnTakeDamage and stat modifiers, 2 stacks, 2 + 0.5 x amount seconds"
+  },
+  "Credit Card (Red)": {
+   "effect": "+2.5% Damage for every chest you open, with no limit",
+   "details": [
+    "Counts every chest, also free ones and dropped ones.",
+    "Only chests opened after you have the item count.",
+    "The bonus is permanent and is added to your other percentage damage bonuses.",
+    "A new copy does not raise what you already gained from earlier chests."
+   ],
+   "stacking": "+2.5% per chest per copy, linear: 2.5% / 7.5% / 25% per chest with 1 / 3 / 10 copies.",
+   "text": "Increase Damage by +2.5% when opening a chest.",
+   "stats": [
+    "DamageMultiplier"
+   ],
+   "tags": [
+    "chests"
+   ],
+   "evidence": "ItemCreditCardRed.OnChestOpened: DamageMultiplier Addition 0.025 x amount, permanent"
+  },
+  "Demonic Blade": {
+   "effect": "25% chance to heal 1 HP on every crit, plus 1% Crit Chance",
+   "details": [
+    "Healing bonuses apply to the 1 HP.",
+    "Some attacks have a lower chance.",
+    "Does nothing while your HP and overheal are full.",
+    "Also gives +1% Crit Chance, which the description does not mention."
+   ],
+   "stacking": "+25% chance per copy. Above 100% you get sure HP plus a chance for 1 more: 25% / 75% / 2 HP + 50% with 1 / 3 / 10 copies. The 1% Crit Chance does not stack.",
+   "text": "Crits have a +25% chance to heal you",
+   "stats": [
+    "CritChance"
+   ],
+   "tags": [
+    "on crit",
+    "on hit",
+    "passive stats"
+   ],
+   "evidence": "ItemDemonBlade.OnHit and stat modifier: CritChance Flat 0.01"
+  },
+  "Demonic Blood": {
+   "effect": "+0.5 Max HP per kill, up to 100 Max HP",
+   "details": [
+    "Counts up to 200 kills per copy.",
+    "The gain per kill is always 0.5 HP. More copies only raise the limit.",
+    "Max HP is updated once per second."
+   ],
+   "stacking": "+200 kills to the limit per copy, linear: up to 100 / 300 / 1,000 Max HP with 1 / 3 / 10 copies.",
+   "text": "Increase Max HP by +0.5 per kill (Max 200 stacks)",
+   "stats": [
+    "MaxHealth"
+   ],
+   "tags": [
+    "on kill"
+   ],
+   "evidence": "ItemDemonicBlood.OnEnemyDied and tick: MaxHealth Flat 0.5 x min(kills, 200 x amount)"
+  },
+  "Echo Shard": {
+   "effect": "12% chance for an extra XP shard per kill",
+   "details": [
+    "The extra shard is worth 1 XP before XP Gain, no matter which enemy you killed.",
+    "A kill never gives more than 1 extra shard."
+   ],
+   "stacking": "+12% per copy: 12% / 36% / 100% with 1 / 3 / 10 copies. It is guaranteed from 9 copies, and more copies do nothing.",
+   "text": "+12% chance to spawn an extra XP shard when killing an enemy",
+   "stats": [],
+   "tags": [
+    "on kill",
+    "economy"
+   ],
+   "evidence": "ItemEchoShard.GetExtraShards: chance 0.12 x amount, returns 0 or 1"
+  },
+  "Electric Plug": {
+   "effect": "Shocks up to 6 enemies within 16 m when an attack reaches you",
+   "details": [
+    "Triggers even if you evade or block the hit, and also on Kevin's punches.",
+    "Each shock deals 0.8 x base damage, multiplied by your Damage stat. Base damage here is 8 + your character level. It can crit and knocks enemies back.",
+    "The radius is 12 m + 4 m x your Size stat. Size is only read when you pick up a copy.",
+    "Shocks can trigger your on-hit items at half the normal chance."
+   ],
+   "stacking": "+4 enemies per copy: 6 / 14 / 42 with 1 / 3 / 10 copies. Damage and radius stay the same.",
+   "text": "Upon taking damage, send out an electric shock to nearby enemies.",
+   "stats": [],
+   "tags": [
+    "when hit",
+    "on evade"
+   ],
+   "evidence": "ItemElectricPlug on A_DamagePlayerCalled (before evade and block), 6 + 4 x (amount - 1) targets"
+  },
+  "Feathers": {
+   "effect": "+1 Extra Jump, +15% Jump Height and a forward push on every jump",
+   "details": [
+    "Each jump pushes you 2.2 m/s per copy in the direction you are moving. There is no push if you are not moving."
+   ],
+   "stacking": "Linear: +1 / +3 / +10 jumps, +15% / +45% / +150% Jump Height and +2.2 / +6.6 / +22 m/s push with 1 / 3 / 10 copies.",
+   "text": "Jump higher and further. Also gain +1 Extra Jumps",
+   "stats": [
+    "ExtraJumps",
+    "JumpHeight"
+   ],
+   "tags": [
+    "airborne",
+    "passive stats"
+   ],
+   "evidence": "ItemFlappyFeathers.OnJump and stat modifiers: ExtraJumps Flat 1, JumpHeight Addition 0.15"
+  },
+  "Thunder Mitts": {
+   "effect": "Every 10 seconds, a hit calls lightning for 3 x base damage and a 3 second stun",
+   "details": [
+    "No chance roll: the first hit after the cooldown triggers it, but the enemy must survive that hit.",
+    "Strikes all enemies within 8 m of the enemy you hit.",
+    "Deals 3 x base damage per copy, multiplied by your Damage stat. Base damage here is 8 + your character level. It can crit.",
+    "The 3 second stun gets longer with Duration. Each enemy can be stunned at most 15 times, and this limit shrinks late in the final swarm.",
+    "The lightning does not trigger on-hit items."
+   ],
+   "stacking": "+3 x base damage per copy, linear: 3x / 9x / 30x with 1 / 3 / 10 copies. Cooldown, radius and stun stay the same.",
+   "text": "Upon hitting an enemy, clap their cheeks so hard it generates a lightning strike. 10s cooldown.",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemGlovesLightning.OnHit, DebuffStun, EnemyStats.GetCapCC"
+  },
+  "Moldy Gloves": {
+   "effect": "Every 8.5 seconds, a hit makes a poison cloud with 10 poison stacks within 15 m",
+   "details": [
+    "No chance roll: the first hit after the cooldown triggers it.",
+    "Hits all enemies within 15 m of the enemy you hit.",
+    "Deals 1.5 x base damage per copy, multiplied by your Damage stat. Base damage here is 8 + your character level. It can crit.",
+    "Each enemy also gets 10 poison stacks for 5 seconds, about 100 damage at base stats.",
+    "The cloud does not trigger on-hit items."
+   ],
+   "stacking": "+1.5 x base damage per copy, linear: 1.5x / 4.5x / 15x with 1 / 3 / 10 copies. The 10 poison stacks, cooldown and radius stay the same.",
+   "text": "Create a moldy poison cloud upon hittin an enemy. The gloves are covered in a moist, moldy and slimy texture.",
+   "stats": [],
+   "tags": [
+    "on hit"
+   ],
+   "evidence": "ItemGlovesPoison.OnHit (stack count checked in the disassembly), DebuffPoison"
+  },
+  "Golden Shield": {
+   "effect": "Gives at least 6 gold each time you take damage",
+   "details": [
+    "Gold per hit is 6, plus 1 for every 5 character levels, up to +20 at level 100.",
+    "Your level is only read when you pick up a copy.",
+    "Damage to your shield counts. Evaded and fully blocked hits do not.",
+    "Works at most once every 0.1 seconds.",
+    "Damage from Kevin or negative HP Regen gives only 10% of the gold, at least 1, at most once every 0.2 seconds.",
+    "Gold Gain applies."
+   ],
+   "stacking": "Linear: 6 / 18 / 60 gold per hit below level 5, 26 / 78 / 260 at level 100 with 1 / 3 / 10 copies.",
+   "text": "Get extra gold when taking damage",
+   "stats": [],
+   "tags": [
+    "when hit",
+    "economy"
+   ],
+   "evidence": "ItemGoldenShield.OnInitOrAmountChanged and OnTakeDamage, PlayerInventory.ChangeGold"
+  },
+  "Golden Sneakers": {
+   "effect": "Earn 1 gold for every 10 m you move",
+   "details": [
+    "The game measures the straight distance you moved every 0.5 seconds. Going up and down counts too.",
+    "Gold Gain applies."
+   ],
+   "stacking": "0.1 gold per meter, +0.05 for each extra copy: 0.1 / 0.2 / 0.55 gold per meter with 1 / 3 / 10 copies.",
+   "text": "Earn money by moving around",
+   "stats": [],
+   "tags": [
+    "while moving",
+    "economy"
+   ],
+   "evidence": "ItemGoldenSneakers.Tick, MoneyUtility.SpawnMoney, PlayerInventory.ChangeGold"
+  },
+  "Idle Juice": {
+   "effect": "+4% Damage per second while standing still, up to +100%",
+   "details": [
+    "Starts after you stay within 1.75 m of one spot for 0.6 seconds.",
+    "Moving farther than that removes the whole bonus.",
+    "It takes 25 seconds to reach +100%."
+   ],
+   "stacking": "+100% to the limit per copy: 100% / 300% / 1,000% with 1 / 3 / 10 copies. It always grows by 4% per second, so the limit takes 25 / 75 / 250 seconds.",
+   "text": "The longer you stand still, the more damage you do. Max +100% damage.",
+   "stats": [
+    "DamageMultiplier"
+   ],
+   "tags": [
+    "standing still"
+   ],
+   "evidence": "ItemIdleJuice tick and stat modifier: DamageMultiplier Flat"
+  },
+  "Kevin": {
+   "effect": "25% chance to take 1 damage whenever you damage an enemy",
+   "details": [
+    "Rolls for every bit of damage an enemy takes, no matter where it comes from.",
+    "Punches at the same moment are added into one hit.",
+    "Punches ignore your shield, Evasion and Aegis. Armor works, but you always take at least 1.",
+    "Overheal is used up first. Kevin can never bring you below 1 HP.",
+    "Punches set off items that react to taking damage, such as Cactus, Coward's cloak and Electric Plug. Golden Shield only gives 10% of its gold.",
+    "Kevin cannot punch you during the short protection after a hit."
+   ],
+   "stacking": "+25% per copy. Above 100% you take sure punches plus a chance for one more: 25% / 75% / 2 punches + 50% with 1 / 3 / 10 copies.",
+   "text": "Kevin hates you. +25% chance that Kevin will punch you whenever you hit an enemy. Kevin cannot kill you, but he really wants to.",
+   "stats": [],
+   "tags": [
+    "on hit",
+    "when hit"
+   ],
+   "evidence": "ItemKevin on enemy damaged event and tick, PlayerHealth self damage branch"
+  },
+  "Leeching Crystal": {
+   "effect": "+50 Max HP, but -50% HP Regen",
+   "details": [
+    "Two copies cancel your HP Regen. With three or more it turns negative and drains your HP, but it cannot kill you.",
+    "Other percentage HP Regen bonuses work against the penalty."
+   ],
+   "stacking": "Linear: +50 / +150 / +500 Max HP and -50% / -150% / -500% HP Regen with 1 / 3 / 10 copies.",
+   "text": "+50 Max HP at the cost of -50% HP Regen.",
+   "stats": [
+    "MaxHealth",
+    "HealthRegen"
+   ],
+   "tags": [
+    "passive stats"
+   ],
+   "evidence": "ItemLeechingCrystal stat modifiers: MaxHealth Flat 50, HealthRegen Addition -0.5; PlayerHealth negative regen"
+  },
+  "Phantom Shroud": {
+   "effect": "+5% Evasion. After an evade: next hit deals 2x damage, plus a 3 second speed boost",
+   "details": [
+    "The 5% Evasion is always on, before diminishing returns.",
+    "The next damage you deal after an evade is multiplied by 2.",
+    "You also move 50% faster.",
+    "Each evade adds a stack of +50% Damage and +25% Attack Speed, up to 4 stacks. The description does not mention the Damage.",
+    "Another evade refreshes the timer. When it runs out, all stacks are lost."
+   ],
+   "stacking": "Per extra copy: +0.5x next hit, +15% Movement Speed, +0.5 seconds (max 6) and +4 max stacks. With 1 / 3 / 10 copies: 2x / 3x / 6.5x, +50% / +80% / +185%, 3 / 4 / 6 seconds, 4 / 12 / 40 stacks. Evasion: +5% / +15% / +50%.",
+   "text": "After evading, deal 2x damage next attack, and temporarily increase Attack Speed and Movement Speed.",
+   "stats": [
+    "Evasion",
+    "DamageMultiplier",
+    "AttackSpeed",
+    "MoveSpeedMultiplier"
+   ],
+   "tags": [
+    "on evade",
+    "passive stats"
+   ],
+   "evidence": "ItemPhantomShroud.OnEvaded, pre-attack and stat modifiers"
+  }
+ },
+ "unsure": [
+  "Cactus: the spike range looks like 15 m (constant near the sphere cast), but it was not confirmed that this constant is the range, so it is left out.",
+  "Beacon: the Graveyard map multiplies placed shrines by 1.5, extra ones probably included. Not checked whether every Graveyard stage uses this placement code, so it is left out.",
+  "Ghost: the Duration stat is applied twice in the code (item and projectile). Only 'before Duration bonuses' is stated.",
+  "Borgar: the code holds a max amount of 20, but no call to it was found. It may be unused, so it is left out.",
+  "Old Mask: 0.6% is the value returned by the game's elite chance function. Its caller was not read.",
+  "Text fields: filled in from the format strings in GetDescription and the English text tables, not taken from the running game."
+ ],
+ "todo": [
+  "Old Mask: read the caller of EnemyStats.GetEliteChance to confirm the 0.6% base chance is used as is.",
+  "Cactus: confirm the 15 m spike range in the raw disassembly, then add it to details.",
+  "Beacon: check the second shrine placement path (MapGenerationController.GenerateMap) and the Graveyard x1.5 multiplier."
+ ]
+}
