@@ -47,6 +47,10 @@
 [
 "Item trigger rate",
 "80%"
+],
+[
+"Duration",
+"1.5 s"
 ]
 ],
 "upgrades": [
@@ -71,7 +75,7 @@
 "facts": [
 "Each fire has a radius of 4 meters x Size.",
 "It never aims, so keep moving to cover more ground.",
-"These stats do nothing for it: Bounces, Projectile Speed.",
+"These stats do nothing for it: Projectile Bounces, Projectile Speed.",
 "Duration cannot go above 8 s."
 ]
 },
@@ -131,8 +135,7 @@
 "facts": [
 "Goes where you face, it does not aim.",
 "The blade reaches further with more Size.",
-"These stats do nothing for it: Bounces, Projectile Speed, Duration.",
-"Duration cannot go above 0.5 s."
+"These stats do nothing for it: Projectile Bounces, Projectile Speed, Duration."
 ]
 },
 {
@@ -191,7 +194,7 @@
 "facts": [
 "It cannot miss.",
 "A jump reaches 7 meters x Size.",
-"Duration cannot go above 1 s."
+"These stats do nothing for it: Projectile Speed, Duration."
 ]
 },
 {
@@ -226,6 +229,10 @@
 [
 "Item trigger rate",
 "100%"
+],
+[
+"Projectile Speed",
+"0.5"
 ]
 ],
 "upgrades": [
@@ -250,7 +257,7 @@
 "facts": [
 "Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
 "Explosion radius is 5 meters x Size.",
-"These stats do nothing for it: Bounces.",
+"These stats do nothing for it: Projectile Bounces.",
 "Duration cannot go above 5 s."
 ]
 },
@@ -287,6 +294,10 @@
 [
 "Item trigger rate",
 "80%"
+],
+[
+"Projectile Speed",
+"1.5"
 ]
 ],
 "upgrades": [
@@ -316,7 +327,7 @@
 "Spin speed stops growing at 450 degrees per second (6x its base speed).",
 "The break between two rounds can shrink to 10% of its base time.",
 "Bigger Size also makes the circle wider.",
-"These stats do nothing for it: Bounces."
+"These stats do nothing for it: Projectile Bounces."
 ]
 },
 {
@@ -361,6 +372,10 @@
 [
 "Item trigger rate",
 "100%"
+],
+[
+"Projectile Speed",
+"0.35"
 ]
 ],
 "upgrades": [
@@ -424,16 +439,16 @@
 "0.92 s"
 ],
 [
-"Bounces",
-"99"
-],
-[
 "Knockback",
 "0.5"
 ],
 [
 "Item trigger rate",
 "100%"
+],
+[
+"Projectile Speed",
+"1.5"
 ]
 ],
 "upgrades": [
@@ -507,6 +522,10 @@
 [
 "Item trigger rate",
 "90%"
+],
+[
+"Projectile Speed",
+"2"
 ]
 ],
 "upgrades": [
@@ -569,10 +588,6 @@
 "1.5 s"
 ],
 [
-"Bounces",
-"1"
-],
-[
 "Knockback",
 "3"
 ],
@@ -601,8 +616,8 @@
 ],
 "effect": "Blocks hits. Each blocked hit uses one shield and sends out a shockwave.",
 "facts": [
-"Max shields = projectile count. Damage = weapon damage + Thorns.",
-"Shockwave: 60 degree cone, range 10 x size.",
+"Max shields = Projectile Count. Damage = weapon damage + Thorns.",
+"Shockwave: 60 degree cone, range 10 meters x Size.",
 "Regains one shield every 1.5 x cooldown. When all are gone, it returns with 1 shield after one cooldown (at least 0.2 s)."
 ]
 },
@@ -647,7 +662,7 @@
 "effect": "Damages everything around you all the time. It hits each time its cooldown is over.",
 "facts": [
 "Fastest possible rate is one hit every 0.04 s.",
-"These stats do nothing for it: Projectiles, Bounces, Projectile Speed, Duration."
+"These stats do nothing for it: Projectile Count, Projectile Bounces, Projectile Speed, Duration."
 ]
 },
 {
@@ -682,6 +697,10 @@
 [
 "Item trigger rate",
 "70%"
+],
+[
+"Duration",
+"0.82 s"
 ]
 ],
 "upgrades": [
@@ -706,7 +725,7 @@
 "facts": [
 "Goes where you face, it does not aim. Several axes fan out 4 degrees per axe.",
 "Longer Duration means more hits.",
-"These stats do nothing for it: Bounces, Projectile Speed.",
+"These stats do nothing for it: Projectile Bounces, Projectile Speed.",
 "Duration cannot go above 8 s."
 ]
 },
@@ -736,16 +755,16 @@
 "0.8 s"
 ],
 [
-"Bounces",
-"999"
-],
-[
 "Knockback",
 "1"
 ],
 [
 "Item trigger rate",
 "100%"
+],
+[
+"Projectile Speed",
+"1"
 ]
 ],
 "upgrades": [
@@ -771,7 +790,7 @@
 "Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
 "It turns back over about 1.4 s, so more Projectile Speed also means more range.",
 "Disappears when it reaches you or when its duration ends.",
-"These stats do nothing for it: Bounces.",
+"These stats do nothing for it: Projectile Bounces.",
 "Duration cannot go above 10 s."
 ]
 },
@@ -829,8 +848,8 @@
 "effect": "Hits every enemy in a straight line at once, at any distance. Walls stop the shot.",
 "facts": [
 "Shots go toward an enemy picked by your targeting setting.",
-"These stats do nothing for it: Bounces, Projectile Speed, Duration.",
-"Duration cannot go above 1 s."
+"These stats do nothing for it: Projectile Bounces, Projectile Speed, Duration.",
+"You can also aim it by hand."
 ]
 },
 {
@@ -869,6 +888,10 @@
 [
 "Item trigger rate",
 "100%"
+],
+[
+"Projectile Speed",
+"1"
 ]
 ],
 "upgrades": [
@@ -894,8 +917,7 @@
 "A rocket hits a single enemy, there is no area damage.",
 "New targets are picked at random within 30 meters.",
 "A rocket always lives for 3 s.",
-"These stats do nothing for it: Bounces, Duration.",
-"Duration cannot go above 5 s."
+"These stats do nothing for it: Projectile Bounces, Duration."
 ]
 },
 {
@@ -925,6 +947,10 @@
 [
 "Item trigger rate",
 "90%"
+],
+[
+"Duration",
+"1.6 s"
 ]
 ],
 "upgrades": [
@@ -943,9 +969,9 @@
 ],
 "effect": "Sends out an ice ring around you that damages and freezes enemies.",
 "facts": [
-"Freeze time is this weapon's own duration (1.6 s at level 1). Your Duration stat does not make it longer.",
+"Freeze time = the Duration of this weapon (1.6 s at level 1) x your Duration stat, rounded to the nearest half second.",
 "Cooldown cannot go below 0.06 s.",
-"These stats do nothing for it: Projectiles, Bounces, Projectile Speed, Duration."
+"These stats do nothing for it: Projectile Count, Projectile Bounces, Projectile Speed."
 ]
 },
 {
@@ -980,6 +1006,10 @@
 [
 "Item trigger rate",
 "70%"
+],
+[
+"Duration",
+"2 s"
 ]
 ],
 "upgrades": [
@@ -1004,7 +1034,7 @@
 "facts": [
 "Is thrown toward an enemy and stops after a short way.",
 "Its radius cannot go above 17.5 meters.",
-"These stats do nothing for it: Bounces, Projectile Speed, Knockback.",
+"These stats do nothing for it: Projectile Bounces, Projectile Speed, Knockback.",
 "Duration cannot go above 7 s."
 ]
 },
@@ -1069,8 +1099,7 @@
 "facts": [
 "Reaches 8 meters x Size.",
 "Each slash hits everything within its area once.",
-"These stats do nothing for it: Bounces, Projectile Speed, Duration.",
-"Duration cannot go above 0.5 s."
+"These stats do nothing for it: Projectile Bounces, Projectile Speed, Duration."
 ]
 },
 {
@@ -1100,6 +1129,10 @@
 [
 "Item trigger rate",
 "70%"
+],
+[
+"Duration",
+"1.5 s"
 ]
 ],
 "upgrades": [
@@ -1118,10 +1151,11 @@
 ],
 "effect": "Breathes fire in a cone at the closest enemy. Hits each enemy every 0.25 s.",
 "facts": [
-"The cone turns toward its target by itself.",
+"The cone is about 60 degrees wide.",
+"The cone turns toward its target by itself. Your Projectile Speed makes it turn faster.",
 "Reaches 8 meters x Size.",
 "The break between two breaths can only shrink to half of its base time.",
-"These stats do nothing for it: Projectiles, Bounces."
+"These stats do nothing for it: Projectile Count, Projectile Bounces."
 ]
 },
 {
@@ -1189,9 +1223,9 @@
 "facts": [
 "This counts projectiles from upgrades and from your stats.",
 "Full damage up to 20% of its range, then it falls to almost nothing at the end of the range.",
-"Range is 20 meters x Size. It hits everything in a cone.",
-"These stats do nothing for it: Bounces, Projectile Speed, Duration.",
-"Duration cannot go above 0.8 s."
+"Range is 20 meters x Size. It hits everything in a cone about 70 degrees wide.",
+"These stats do nothing for it: Projectile Bounces, Projectile Speed, Duration.",
+"You can aim it by hand."
 ]
 },
 {
@@ -1221,6 +1255,10 @@
 [
 "Item trigger rate",
 "75%"
+],
+[
+"Duration",
+"4 s"
 ]
 ],
 "upgrades": [
@@ -1243,7 +1281,7 @@
 "The end of the beam also hits the locked enemy for weapon damage x 3 x duration in seconds (12x at level 1).",
 "The beam itself does not damage the locked enemy while it runs.",
 "The break between two beams is cooldown + 1 s.",
-"These stats do nothing for it: Projectiles, Bounces, Projectile Speed."
+"These stats do nothing for it: Projectile Count, Projectile Bounces, Projectile Speed."
 ]
 },
 {
@@ -1278,6 +1316,10 @@
 [
 "Item trigger rate",
 "80%"
+],
+[
+"Duration",
+"4 s"
 ]
 ],
 "upgrades": [
@@ -1304,7 +1346,7 @@
 "It triggers within 2 meters. Size raises this slowly, up to 6 meters.",
 "Explosion radius is 5 meters x Size.",
 "Duration is how long a mine lies there. It vanishes without exploding when time runs out.",
-"These stats do nothing for it: Bounces, Projectile Speed."
+"These stats do nothing for it: Projectile Bounces, Projectile Speed."
 ]
 },
 {
@@ -1343,6 +1385,10 @@
 [
 "Item trigger rate",
 "90%"
+],
+[
+"Projectile Speed",
+"0.75"
 ]
 ],
 "upgrades": [
@@ -1399,16 +1445,16 @@
 "0.8 s"
 ],
 [
-"Bounces",
-"999"
-],
-[
 "Knockback",
 "3"
 ],
 [
 "Item trigger rate",
 "100%"
+],
+[
+"Projectile Speed",
+"20"
 ]
 ],
 "upgrades": [
@@ -1437,7 +1483,7 @@
 "facts": [
 "Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
 "It is not stopped by enemies, so Duration and Projectile Speed set how far it goes.",
-"These stats do nothing for it: Bounces.",
+"These stats do nothing for it: Projectile Bounces.",
 "Duration cannot go above 5 s."
 ]
 },
@@ -1496,7 +1542,7 @@
 "effect": "2% chance on each hit to execute the enemy.",
 "facts": [
 "Bosses and enemies that cannot be executed take 2% of their max HP instead.",
-"Duration cannot go above 0.5 s."
+"These stats do nothing for it: Projectile Bounces, Projectile Speed, Duration."
 ]
 },
 {
@@ -1522,10 +1568,6 @@
 [
 "Cooldown",
 "1.5 s"
-],
-[
-"Bounces",
-"999"
 ],
 [
 "Knockback",
@@ -1554,7 +1596,7 @@
 "facts": [
 "1.67 s cooldown between gains, no cap.",
 "Strikes an area directly on the target enemy.",
-"Duration cannot go above 0.75 s."
+"These stats do nothing for it: Projectile Bounces, Projectile Speed, Duration."
 ]
 },
 {
@@ -1590,6 +1632,14 @@
 [
 "Item trigger rate",
 "90%"
+],
+[
+"Projectile Speed",
+"16"
+],
+[
+"Duration",
+"3 s"
 ]
 ],
 "upgrades": [
@@ -1618,11 +1668,10 @@
 "facts": [
 "Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
 "Adds 1 poison stack per full point of weapon damage, so 1 at the start and 1 more for every 2 Common damage upgrades.",
-"Duration is how long the poison lasts.",
+"The poison lasts for the Duration of the weapon (3 s at level 1) x your Duration, at most 5 s. Then your Duration counts a second time: at 1.5x it lasts 4.5 s x 1.5, so about 7 s.",
 "Burst radius is 5 meters x Size.",
-"Projectile Speed stops at 40.",
-"These stats do nothing for it: Bounces.",
-"Duration cannot go above 5 s."
+"Projectile Speed stops helping at 40 (it starts at 16).",
+"These stats do nothing for it: Projectile Bounces."
 ]
 },
 {
@@ -1663,6 +1712,10 @@
 [
 "Item trigger rate",
 "100%"
+],
+[
+"Projectile Speed",
+"0.6"
 ]
 ],
 "upgrades": [
@@ -1696,6 +1749,7 @@
 "All six results are equally likely.",
 "The bonus has a 1.67 s cooldown and no cap.",
 "Explodes on hit, radius 5 meters x Size.",
+"These stats do nothing for it: Projectile Bounces.",
 "Duration cannot go above 5 s."
 ]
 },
@@ -1731,6 +1785,10 @@
 [
 "Item trigger rate",
 "80%"
+],
+[
+"Projectile Speed",
+"30"
 ]
 ],
 "upgrades": [
@@ -1751,12 +1809,11 @@
 "+4"
 ]
 ],
-"effect": "Every swing also sends out a flying sword wave that deals half damage.",
+"effect": "Every swing also sends a flying sword wave forward that deals half damage.",
 "facts": [
 "The wave flies for 0.3 s and each swing hits an enemy only once.",
 "Projectile Speed and half of your bonus Size make the wave go further.",
-"These stats do nothing for it: Bounces, Duration.",
-"Duration cannot go above 5 s."
+"These stats do nothing for it: Projectile Bounces, Duration."
 ]
 },
 {
@@ -1791,6 +1848,10 @@
 [
 "Item trigger rate",
 "80%"
+],
+[
+"Projectile Speed",
+"30"
 ]
 ],
 "upgrades": [
@@ -1815,10 +1876,9 @@
 "facts": [
 "Damage multiplier = 0.4 + 1.85 x (missing share of HP plus Shield) squared.",
 "Examples: 0.4x at full, 0.52x at 75%, 0.86x at 50%, 1.44x at 25%, 1.9x at 10%, 3x at exactly 1 HP.",
-"Every swing also sends out a flying wave for 0.3 s that deals half of that damage.",
-"Each swing hits an enemy only once.",
-"These stats do nothing for it: Bounces, Duration.",
-"Duration cannot go above 5 s."
+"Every swing also sends a flying wave out behind you for 0.3 s. It deals half of that damage.",
+"Each swing hits an enemy only once. Projectile Speed and half of your bonus Size make the wave go further.",
+"These stats do nothing for it: Projectile Bounces, Duration."
 ]
 },
 {
@@ -1876,7 +1936,7 @@
 "effect": "Killing an elite with it charges the next swing: 2x damage and 1.5x size.",
 "facts": [
 "2 s cooldown before it can charge again.",
-"Duration cannot go above 0.5 s."
+"These stats do nothing for it: Projectile Bounces, Projectile Speed, Duration."
 ]
 }
 ],
@@ -3928,12 +3988,12 @@ null
 ],
 "passive": {
 "name": "Speed Demon",
-"effect": "Keep running to get faster, up to +150% speed. The faster you move, the more damage you deal.",
+"effect": "You get faster over time by yourself, up to +150% speed. The faster you move, the more damage you deal.",
 "facts": [
-"Speed grows by 0.85% per second, full after about 176 s.",
+"Speed grows by 0.85% per second, full after about 176 s. This also happens while you stand still.",
 "Getting hit takes away 150% divided by h, where h = 4 + 1 for every 10 levels (max 15). It is not cut in half as the game text says.",
-"Fall damage, poison and Kevin do not reduce the speed.",
-"Damage bonus = r x (half of your bonus Move Speed + 0.75% per level). r = 0.75 x current speed / max speed, between 0 and 1. Updated every 0.25 s.",
+"Fall damage, poison and Kevin do not reduce the speed. After any other hit the speed starts growing again 1 s later.",
+"Damage bonus = r x (half of your bonus Movement Speed + 0.75% per level). r = 0.75 x current speed / max speed, between 0 and 1, so normal running gives 75% of the bonus. Updated every 0.25 s.",
 "Hidden: skates. Friction is only 20% of normal.",
 "Paused inside the crypt."
 ],
@@ -3997,7 +4057,7 @@ null
 "facts": [
 "Cooldown is 12 s minus 0.2 s per level, at least 4 s (level 40). The first flex is ready 4 s after the start.",
 "Each flex gives +2.5% Damage until the run ends.",
-"Enemies within 10 meters take (8 + your level) x Damage, get double knockback and a 3 s stun.",
+"Enemies within 10 meters take (8 + your level) x Damage, get double knockback and are stunned for 3 s x Duration.",
 "Attacks the game counts as boss damage are not fully blocked. They still deal 25%.",
 "Hits that ignore all defenses are not blocked, except punches from Kevin and lost HP from negative regen."
 ],
@@ -4219,7 +4279,7 @@ null
 "name": "Lock in",
 "effect": "+2 Thorns per level. The more HP and Shield you are missing, the more damage you deal.",
 "facts": [
-"Damage bonus = missing share of HP plus Shield x (100% + 1% per level). Updated every second in steps of 2%.",
+"Damage bonus = missing share of HP plus Shield x (100% + 1% per level). Checked every second. Changes smaller than 2 percentage points are skipped.",
 "Hidden: +150% Attack Speed while the [[weapon/aegis|Aegis]] has no shields left."
 ],
 "stats": [
@@ -4507,7 +4567,7 @@ null
 "Mark cooldown is 5 s minus 0.04 s per level, at least 0.75 s (level 107).",
 "The next enemy that spawns when the cooldown is ready is marked for 30 s.",
 "The explosion deals 100% of the hit's damage. Radius = 10 x (1 + half of your bonus Size), max 40 meters.",
-"Explosions do not set off other marks. The passive resets on every stage."
+"Explosions do not set off other marks. All marks are cleared and the cooldown starts over on every new stage."
 ],
 "stats": [
 "Crit Damage"
@@ -4723,7 +4783,7 @@ null
 "name": "Plague",
 "effect": "+1% Poison Damage per level. Enemies that die poisoned spread poison to enemies nearby.",
 "facts": [
-"Spread radius is 4 meters x Size and the poison lasts 4 s.",
+"Spread radius is 4 meters x Size. The poison lasts 4 s x Duration.",
 "Spreads 1 poison stack, plus 1 more for every 5 levels."
 ],
 "stats": []
@@ -5136,7 +5196,7 @@ null
 "effect": "Every level-up raises one random stat. The boosts get smaller at higher levels.",
 "facts": [
 "Picks 1 of the 27 Chaos stats with equal chance, then rolls a rarity that depends on Luck.",
-"The value is multiplied by 0.75 / (1 + (level / 50)^1.5), at least 0.06."
+"The value is multiplied by 0.75 / (1 + (level / 50)^1.5), at least 0.06 (from about level 255)."
 ],
 "stats": []
 },
@@ -5204,7 +5264,7 @@ null
 "effect": "A free chest appears every 60 s. The wait gets longer with each chest.",
 "facts": [
 "Each chest adds 2.5 s to the wait, up to 120 s (after 24 chests).",
-"No chests in the no items challenge.",
+"No chests in the challenges without items (Sticks and stones, Minimalist).",
 "Hidden: holding jump gives extra lift and limits fall speed to 12.",
 "Paused inside the crypt."
 ],
@@ -6899,7 +6959,7 @@ null
 ]
 ],
 "facts": [
-"Works on tier 2 and tier 3. As [[character/calcium|Calcium]], open the 4 graves in the Desert one after another and kill the ghost of each. The next one appears after each kill. Then touch the statue and kill the Skeleton King."
+"Works on tier 2 and tier 3, on every stage. As [[character/calcium|Calcium]], open the 4 graves in the Desert one after another and kill the ghost of each. The next one appears after each kill. Then touch the statue and kill the Skeleton King."
 ]
 },
 {
@@ -12972,27 +13032,28 @@ null
 {
 "name": "Weapons",
 "facts": [
-"Time between attacks = cooldown / (weapon attack speed x your Attack Speed) + projectiles x gap between shots.",
-"Gap between shots = burst time / projectiles / Attack Speed, but never below the weapon's minimum gap / Attack Speed. Weapons without a burst time fire everything at once.",
-"Projectiles = weapon projectiles + your Projectiles stat rounded down, at least 1.",
-"Bounces and Crit Chance are added together. Damage, Speed, Knockback, Size and Duration are multiplied with your stats.",
+"Time between attacks = cooldown / (weapon Attack Speed x your Attack Speed) + Projectile Count x gap between shots.",
+"Gap between shots = burst time / Projectile Count / Attack Speed, but never below the minimum gap of the weapon / Attack Speed. Weapons without a burst time fire everything at once.",
+"Projectile Count = the count of the weapon + your Projectile Count stat rounded down, at least 1.",
+"Projectile Bounces and Crit Chance are added together. Damage, Projectile Speed, Knockback, Size and Duration are multiplied with your stats.",
 "A crit deals 2x damage before Crit Damage. Above 100% Crit Chance crits get stronger: tier 2 deals 4x, tier 3 deals 6.25x, tier 4 deals 9x.",
 "Weapon range is 33% longer in the final boss fight.",
-"Max weapon level is 40. Pot items raise it.",
-"Max tome level is 99. [[item/wizards-hat|Wizard's Hat]] items raise it.",
+"Max weapon level is 40. The item Pot (Stainless Steel) raises it.",
+"Max tome level is 99. The item [[item/wizards-hat|Wizard's Hat]] raises it.",
 "Weapon stats follow the same order as player stats: flat values first, then percent bonuses, then multipliers.",
-"Targeting: the first shot follows your setting (smart or closest). The random targeting slider sets how many of the extra shots pick a random enemy."
+"Targeting: the first shot follows your setting (smart or closest). The random targeting slider sets how many of the extra shots pick a random enemy.",
+"Your Duration stat also makes every effect you put on enemies last longer, such as freeze, poison and stun. The result is rounded to the nearest half second."
 ]
 },
 {
 "name": "Level-ups",
 "facts": [
-"The first level-up costs 7 XP. Level n costs 5.325 x n^1.065 + 5 XP.",
-"Total XP needed: level 10: 377, 20: 1,415, 50: 8,732, 100: 35,642, 200: 147,303, 300: 338,899. Max level 9,999.",
+"You start at level 0. The first level-up costs 7 XP. Reaching level n costs 5.325 x n^1.065 + 5 XP.",
+"Total XP to reach a level: 10: 377, 20: 1,415, 50: 8,732, 100: 35,642, 200: 147,303, 300: 338,899. Max level 9,999.",
 "XP Gain is capped at 1,000%. Elites give 10x XP.",
 "You get up to 3 choices from weapons and tomes you unlocked, did not banish and have not maxed.",
-"If both new and owned options exist, each choice has a 1 in 3 chance to be an upgrade for something you own and a 2 in 3 chance to be new (if a slot is free).",
-"New weapons and tomes have no rarity.",
+"If there are more than 3 options and both new and owned ones, each choice has a 1 in 3 chance to be an upgrade for something you own and a 2 in 3 chance to be new (if a slot is free).",
+"New weapons and tomes have no rarity. A new tome gives exactly its Common value.",
 "Upgrade strength: Common 1.0x, Uncommon 1.2x, Rare 1.4x, Epic 1.6x, Legendary 2.0x.",
 "Weapon upgrades: Common gives 1 or 2 stats (50% each), Uncommon or better always gives 2.",
 "Each [[item/anvil|Anvil]] adds one more stat line, up to all upgrade stats of the weapon.",
@@ -13000,19 +13061,20 @@ null
 "You start with 2 weapon and 2 tome slots. The shop adds up to 2 of each (4 and 4). The Minimalist challenge has 1 and 1.",
 "Refreshes, Skips and Banishes per run = shop level (max 6), plus 1 bonus Skip after 3 runs, 1 bonus Refresh after 6 runs and 1 bonus Banish after 9 runs.",
 "Each tool costs gold per use, counted separately: 0, 5, 25, 50, 85, 140, 235.",
-"You can only banish things you do not own yet.",
-"No weapon offers in the no weapons challenge."
+"On level-up you can only banish weapons and tomes you do not own yet.",
+"The Pacifist challenge never offers weapons.",
+"The value of an upgrade is its Common value x rarity, rounded to 2 decimals. Example: [[tome/cooldown-tome|Cooldown Tome]] upgrades give 8%, 9%, 11%, 12% or 15% Attack Speed."
 ]
 },
 {
 "name": "Gold and chests",
 "facts": [
-"Every enemy gives 1 gold x Gold. Fractions are kept.",
-"The Stonks powerup doubles gold for 15 s. Powerup Boost raises both.",
-"You can gain at most 10,000 gold in a single frame. There is no limit on how much you can hold.",
+"Every enemy gives 1 gold x Gold Gain. Fractions are kept.",
+"The Stonks powerup doubles gold for 15 s. Powerup Multiplier raises both.",
+"You can gain at most 10,000 gold in a single frame. You can hold up to 2,147,483,647 gold.",
 "Pots give 30% of the current chest price as gold, at most 1,000. Big pots give double.",
 "Every pot that is not a silver pot also gives Luck for the run: 0.25% on stage 1, 0.5% on stage 2, 0.75% on stage 3. Big pots give 1.5x.",
-"Price with n chests bought this run = 30 x 1.22^n + 35 x n, times your Chest Price stat. Extra steps are added after 10, 20, 30, 40 and 50 chests.",
+"Price with n chests bought this run = 30 x 1.22^n + 35 x n, times your Chest Price stat. Past 10 chests add 300 x (n - 10), past 20 add 550 x (n - 20), past 30 add 1,200 x (n - 30), past 40 add 2,400 x (n - 30), past 50 add 4,500 x (n - 30).",
 "The count carries over to the next stage and resets on a new run.",
 "[[object/shady-guy|Shady Guy]] price = 30 x 1.22^(0.65 x n) x stage number x Chest Price, then x1, 2, 4 or 8 for Common, Rare, Epic, Legendary."
 ]
@@ -13020,10 +13082,10 @@ null
 {
 "name": "Silver",
 "facts": [
-"One silver drops from the next kill each time 60 s / Silver multiplier have passed.",
-"Silver multiplier = (1 + 2.5% per shop level + other bonuses) x (tier multiplier + challenge multiplier - 1).",
+"One silver drops from the next kill each time 60 s / Silver Gain have passed.",
+"Silver Gain at the start = (1 + 2.5% per shop level + 1% per completed challenge) x (tier multiplier + challenge multiplier - 1).",
 "Tier multiplier: tier 1 1.0x, tier 2 1.1x, tier 3 1.2x.",
-"In the final swarm the Silver multiplier grows from 1x to 8x over 240 s.",
+"In the final swarm Silver Gain grows from 1x to 8x over 240 s.",
 "Quests give 1, 2, 4 or 8 silver depending on their difficulty.",
 "Challenge multipliers: oh no 1.5x, oh shit 1.75x, what the fuck 2x, Speedrunner 1.5x, Speedrunner+ 2x, Fragile 1.6x, Pacifist, Loot Goblin and Minimalist 2x, all others 1.5x."
 ]
@@ -13032,8 +13094,7 @@ null
 "name": "Shop and unlocks",
 "facts": [
 "Only Refresh, Skip, Banish, Weapon Slots and Tome Slots can be refunded, at the full price of the last level.",
-"Unlocked by quests: a_refresh, a_skip, a_banish, a_boombox, a_toggler, a_tomeSlots, a_weaponSlots. The second slot level needs a_weaponSlots2 / a_tomeSlots2. Silver needs no quest.",
-"Quests needed: Refresh 20, Weapon Slots 25, Skip 30, Tome Slots 35, Banish 40, second weapon slot 45, second tome slot 55 finished quests. Toggler: buy 40 unlocks. [[object/boombox|Boombox]]: find all 3 [[object/boombox|boomboxes]] in the Forest.",
+"Needed to unlock: Refresh 20, first Weapon Slot 25, Skip 30, first Tome Slot 35, Banish 40, second Weapon Slot 45 and second Tome Slot 55 finished quests. Toggler: buy 40 unlocks. [[object/boombox|Boombox]]: find all 3 [[object/boombox|boomboxes]] in the Forest. Silver needs no quest.",
 "Two steps: finish the quest first, then buy the unlock with silver. If it costs 0 silver, the quest alone is enough.",
 "You need the full price in silver. The silver is taken when you buy.",
 "Things without a quest only have to be bought, or are free from the start.",
@@ -13055,12 +13116,12 @@ null
 "The Graveyard has only one tier. Forest and Desert have three.",
 "Challenges of a tier open once you finished that tier.",
 "Stage time: stage 1 lasts 10 min, stage 2 lasts 9 min, stage 3 lasts 8 min, the Graveyard 16 min.",
-"Minibosses come earlier on later stages: minute 3 and 8 on stage 1, minute 2 and 7 on stage 2, minute 1.5 and 5 on stage 3.",
-"Swarms: minute 4 and 7 on stage 1, minute 3 and 6 on stage 2, minute 2.5 and 4 on stage 3.",
+"Minibosses come earlier on later stages: minute 3 and 8 on stage 1, minute 2 and 7 on stage 2, minute 1.5 and 5 on stage 3. In the Graveyard: minute 3, 7, 10 and 13.",
+"Swarms: minute 4 and 7 on stage 1, minute 3 and 6 on stage 2, minute 2.5 and 4 on stage 3. In the Graveyard: minute 4, 8, 11 and 14.",
 "Tier 1 / 2 / 3: enemy HP x0.8 / 0.95 / 1.05, speed x0.85 / 0.98 / 1.065, damage x0.75 / 0.95 / 1.1.",
 "The Graveyard always uses the tier 3 numbers.",
 "Elites have 10x HP and 1.5x damage. Bosses have 2.5x HP on stage 2 and 5x on stage 3.",
-"Base elite chance is 0.6% x Elite Spawn stat."
+"Base elite chance is 0.6% x Elite Spawn Increase."
 ]
 },
 {
@@ -13722,7 +13783,7 @@ null
 368,
 442
 ],
-"gives": "+2.5% Silver for each level",
+"gives": "+2.5% Silver Gain for each level",
 "facts": [],
 "quest": null,
 "icon": "shop/SilverMultiplier"

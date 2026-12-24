@@ -90,8 +90,10 @@ for w in sorted(raw["WeaponData"], key=lambda w: list(wbase).index(name(w))):
     if cd: b.append(["Cooldown", num(cd) + " s"])
     for k, l in (("critChance", "Crit Chance"),):
         if w.get(k): b.append([l, pct(w[k])])
-    for k, l in (("projectileBounces", "Bounces"), ("knockback", "Knockback"), ("procCoefficient", "Item trigger rate")):
+    for k, l in ((("projectileBounces", "Bounces"),) if "Projectile Bounces" in wbase[n]["stats"] else ()) + (("knockback", "Knockback"), ("procCoefficient", "Item trigger rate")):
         if w.get(k): b.append([l, pct(w[k]) if k == "procCoefficient" else num(w[k])])
+    if w.get("projectileSpeed") and "Projectile Speed" in wbase[n]["stats"]: b.append(["Projectile Speed", num(w["projectileSpeed"])])
+    if w.get("attackDuration") and "Duration" in wbase[n]["stats"]: b.append(["Duration", num(w["attackDuration"]) + " s"])
     weapons.append(dict(name=n, stats=wbase[n]["stats"], desc=en(w["localizedDescription"]), price=w.get("price") or 0, quest=qid(w), base=b,
         upgrades=[upgrade(m) for m in UP[ref(w["upgradeData"])]], effect=f.get("note") or "", facts=f.get("details") or []))
 stat10 = {s: s for s in old["statOrder"]}
