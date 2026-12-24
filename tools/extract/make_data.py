@@ -15,6 +15,7 @@ pct = lambda v: num(v * 100) + "%"
 sign = lambda s: s if s.startswith("-") else "+" + s
 
 # ---------- stats
+for s in F["mechanics"]["stats"]: s["name"] = s["name"].replace("Enemy hp", "Enemy HP")
 STAT = {s["stat"]: s["name"] for s in F["mechanics"]["stats"]}
 STAT.update({"ChestIncreaseMultiplier": "Chests on the map", "Luck": STAT.get("Luck", "Luck")})
 FLAT = {"MaxHealth", "Shield", "Thorns", "HealthRegen", "JumpHeight", "PickupRange", "Projectiles", "ProjectileBounces", "ExtraJumps"}
@@ -70,12 +71,8 @@ for a in sorted((a for a in raw["MyAchievement"] if a["isEnabled"]), key=lambda 
     quests.append(dict(id=a["name"][2:], slug=slug(a["name"][2:]), name=t, type=a["achievementType"], difficulty=a["difficulty"], silver=SILVER[a["difficulty"]],
                        unlocks=unlocks.get(a["name"], []), **({"facts": []})))
 qid = lambda x: next((ref(x[k])[2:] for k in ("achievementRequirement", "AchievementRequirement", "unlockRequirement") if x.get(k)), None)
-dup = {}
-for q in quests: dup.setdefault(q["name"], []).append(q["id"])
-for f in F["progression"].get("quests", []):
-    ids = [f["quest"]] if isinstance(f.get("quest"), str) else f.get("quest", [])
-    for q in quests:
-        if q["id"] in [i.removeprefix("a_") for i in ids] or q["name"] == f.get("text"): q["facts"] += f["facts"]
+QF = F["progression"]["quests"]; sname = {a["name"][2:]: a.get("statName") for a in raw["MyAchievement"]}
+for q in quests: q["facts"] = [QF[k]["text"] for k in ("a_" + q["id"], sname[q["id"]]) if k in QF]
 
 # ---------- weapons, tomes, items
 UP = {u["name"]: u["upgradeModifiers"] for u in raw["UpgradeData"]}
@@ -101,7 +98,7 @@ stat10 = {s: s for s in old["statOrder"]}
 tomes = []
 TR = {name(t): t for t in raw["TomeData"] if t["isEnabled"]}
 for t in old["allTomes"]:
-    r = TR[t["name"]]; tomes.append(dict(t, price=r.get("price") or 0, quest=qid(r), facts=(F.get("tomes", {}).get(t["name"]) or [])))
+    r = TR[t["name"]]; tomes.append(dict(t, price=r.get("price") or 0, quest=qid(r), facts=[x for x in [F["progression"]["tomes"][t["name"]].get("note")] if x]))
 IT = {**F["items_a"]["items"], **F["items_b"]["items"]}; items = []
 RI = {name(i): i for i in raw["ItemData"]}
 for i in old["items"]:
@@ -204,20 +201,19 @@ for e in raw["EnemyData"]:
 I = F["interactables"]; M = F["mechanics"]; P = F["progression"]
 OBJICON = json.loads((here / "object_icons.json").read_text())
 objects = [dict(name=o["name"], kind=o["kind"], maps=o["maps"], count=o.get("count") or "", effect=o["effect"], facts=o["details"], quests=[]) for o in I["interactables"]]
-objects += [dict(name=o["name"], kind="event", maps=o["maps"], count=o.get("count") or "", effect=o["effect"], facts=o.get("details") or [], quests=[]) for o in I["map_events"]]
-for o in objects: i = OBJICON.get(o["name"], o["name"]); o["icon"] = i[1:] if i[0] == "@" else "object/" + i
+objects += [dict(name=o["name"], kind="event", maps=o["maps"], count=o.get("count") or "", effect=o.get("effect") or o["details"][0], facts=o["details"][0 if o.get("effect") else 1:], quests=[]) for o in I["map_events"]]
+for o in objects: i = OBJICON.get(o["name"], o["name"]); o["icon"] = i[1:] if i[:1] == "@" else i and "object/" + i
 stats = [dict(name=s["name"], base=s["base"], cap=s["cap"], facts=s["how"], scale=s["name"] in old["statOrder"]) for s in M["stats"]]
-shopF = P["economy"]["shop"]
+T = lambda l: [x["text"] if isinstance(x, dict) else x for x in l]
+E = P["economy"]
+shopF = E["shop"]
 shop = []
 for s in raw["ShopItemData"]:
     n = shopname(s); f = shopF.get(n) or shopF[{"Silver Multiplier": "Silver"}.get(n, n)]
-    shop.append(dict(name=n, desc=modfill(s, en(s["localizedDescription"])), prices=f["prices"], gives=f["gives"], quest=qid(s), icon="shop/" + s["name"]))
-RAR = lambda t: re.sub(r'"', "", t)
+    shop.append(dict(name=n, desc=modfill(s, en(s["localizedDescription"])), prices=f["prices"], gives=f["gives"], facts=T(E["toggler"]) if n == "Toggler" else [], quest=qid(s), icon="shop/" + s["name"]))
 skins = [dict(name=f"{char[s['character']]} {name(s)}", label=name(s), character=char[s["character"]], price=s.get("price") or 0, quest=qid(s)) for s in raw["SkinData"]]
 hats = [dict(name=name(h), desc=en(h["localizedDescription"]), price=h.get("price") or 0, quest=qid(h)) for h in sorted(raw["HatData"], key=lambda h: h.get("sortingPriority") or 0)]
 music = [dict(name=t["trackName"], group={"1": "Forest", "2": "Desert", "3": "Other", "4": "Graveyard"}.get(t["name"][0], "Other"), boss="Boss" in t["name"]) for t in raw["MusicTrack"] if t["isInJukebox"]]
-T = lambda l: [x["text"] if isinstance(x, dict) else x for x in l]
-E = P["economy"]
 rules = [
     dict(name="How stats add up", facts=T(M["stat_formula"])), dict(name="Your damage", facts=T(M["damage"])), dict(name="Weapons", facts=T(P["weapon_rules"])),
     dict(name="Level-ups", facts=T(E["xp"]) + T(P["offers"])), dict(name="Gold and chests", facts=T(E["gold"]) + T(x for x in E["chests"] if "prices" not in x)),
@@ -226,8 +222,10 @@ rules = [
     dict(name="Powerup drops", facts=T(M["powerup_drops"]))]
 status = [dict(name=s["name"], effect=s["effect"], facts=s["details"]) for s in M["status_effects"]]
 powerups = [dict(name=s["name"], effect=s["effect"], duration=s.get("duration"), facts=s["details"]) for s in M["powerups"]]
+CHAOS = dict(EliteDamage="Damage to Elites", MoveSpeed="Movement Speed", Gold="Gold Gain", XP="XP Gain", PowerupBoost="Powerup Multiplier", Damage="Damage", Size="Size")
 tables = dict(luck=P["rarity_table"]["percentByLuck"], chest=next(x["prices"] for x in E["chests"] if "prices" in x),
     charge=[[STAT.get(r["stat"], r["stat"]), r["common"], r["uncommon"], r["rare"], r["epic"], r["legendary"]] for r in I["charge_shrine_rewards"]],
+    chaos=[[CHAOS.get(k) or STAT.get(k) or STAT[k + "Multiplier"], num(v) if k in FLAT else pct(v)] for k, v in P["chaos_base_values"].items()],
     balance=[[STAT.get(r["stat"], r["stat"]), r["up"], r["down"]] for r in I["balance_offers"]])
 
 # ---------- links inside texts: [[type/slug|shown text]]

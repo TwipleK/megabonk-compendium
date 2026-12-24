@@ -1227,7 +1227,6 @@
  "maps": {
   "Forest": {
    "facts": [
-    "3 stages, 600 seconds each.",
     "Built from tiles: 15 x 15 on stages 1 and 2, 16 x 16 on stage 3.",
     "All spawn multipliers are x1.",
     "14 random shrine and merchant spots per stage, picked evenly from Challenge, Shrine of Succ, Moai, Shady Guy and Boss Curse.",
@@ -1237,7 +1236,6 @@
   },
   "Desert": {
    "facts": [
-    "3 stages, 600 seconds each.",
     "Generated terrain. Stage 2 is 1.1 times and stage 3 is 1.2 times the size of stage 1.",
     "All spawn multipliers are x1.",
     "14 random shrine and merchant spots per stage, from the same 5 types as Forest.",
@@ -1251,7 +1249,6 @@
   },
   "Graveyard": {
    "facts": [
-    "1 stage, 600 seconds.",
     "Built from tiles: 19 x 19.",
     "Twice the shrine and merchant spots (28), 1.5 times the chests (69), 1.5 times the other objects.",
     "Shrine of Balance is added to the random shrine types.",

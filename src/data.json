@@ -67,8 +67,11 @@
 "+12%"
 ]
 ],
-"effect": "",
+"effect": "Leaves fire on the ground at your feet. Enemies inside are hit every 0.4 s.",
 "facts": [
+"Each fire has a radius of 4 meters x Size.",
+"It never aims, so keep moving to cover more ground.",
+"These stats do nothing for it: Bounces, Projectile Speed.",
 "Duration cannot go above 8 s."
 ]
 },
@@ -124,8 +127,11 @@
 "+25%"
 ]
 ],
-"effect": "",
+"effect": "Swings in front of you and hits everything in the area once.",
 "facts": [
+"Goes where you face, it does not aim.",
+"The blade reaches further with more Size.",
+"These stats do nothing for it: Bounces, Projectile Speed, Duration.",
 "Duration cannot go above 0.5 s."
 ]
 },
@@ -181,8 +187,10 @@
 "+1"
 ]
 ],
-"effect": "Lightning jumps to more enemies. Each jump deals 50% of the source damage.",
+"effect": "Strikes an enemy directly. With bounces it jumps on, each jump deals 50% of the damage.",
 "facts": [
+"It cannot miss.",
+"A jump reaches 7 meters x Size.",
 "Duration cannot go above 1 s."
 ]
 },
@@ -238,8 +246,11 @@
 "+16%"
 ]
 ],
-"effect": "",
+"effect": "Fireballs explode on the first enemy. Enemies near it take 75% of the damage.",
 "facts": [
+"Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
+"Explosion radius is 5 meters x Size.",
+"These stats do nothing for it: Bounces.",
 "Duration cannot go above 5 s."
 ]
 },
@@ -300,8 +311,13 @@
 "+0.35"
 ]
 ],
-"effect": "",
-"facts": []
+"effect": "Rocks circle around you and hit the same enemy every 0.4 s at most.",
+"facts": [
+"Spin speed stops growing at 450 degrees per second (6x its base speed).",
+"The break between two rounds can shrink to 10% of its base time.",
+"Bigger Size also makes the circle wider.",
+"These stats do nothing for it: Bounces."
+]
 },
 {
 "name": "Bone",
@@ -373,8 +389,10 @@
 "+25%"
 ]
 ],
-"effect": "",
+"effect": "Bounces from enemy to enemy.",
 "facts": [
+"Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
+"Hits 1 enemy plus 1 more for each bounce.",
 "Duration cannot go above 10 s."
 ]
 },
@@ -444,8 +462,10 @@
 "+18%"
 ]
 ],
-"effect": "",
+"effect": "Arrows fly through all enemies in a line (up to 100). They slow down as they fly.",
 "facts": [
+"All arrows of one shot go toward the same enemy and fan out 2.5 degrees per arrow.",
+"Bigger Size makes arrows slightly faster.",
 "Duration cannot go above 1 s."
 ]
 },
@@ -515,8 +535,10 @@
 "+20%"
 ]
 ],
-"effect": "",
+"effect": "Fires a fast burst of 6 bullets.",
 "facts": [
+"Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
+"With bounces, each bullet jumps on to another enemy.",
 "Duration cannot go above 5 s.",
 "Size cannot go above 4x."
 ]
@@ -622,8 +644,11 @@
 "+1.4"
 ]
 ],
-"effect": "",
-"facts": []
+"effect": "Damages everything around you all the time. It hits each time its cooldown is over.",
+"facts": [
+"Fastest possible rate is one hit every 0.04 s.",
+"These stats do nothing for it: Projectiles, Bounces, Projectile Speed, Duration."
+]
 },
 {
 "name": "Axe",
@@ -677,8 +702,11 @@
 "+10%"
 ]
 ],
-"effect": "",
+"effect": "Throws axes a short way in front of you. They stay there and hit everything inside about 4 times per second.",
 "facts": [
+"Goes where you face, it does not aim. Several axes fan out 4 degrees per axe.",
+"Longer Duration means more hits.",
+"These stats do nothing for it: Bounces, Projectile Speed.",
 "Duration cannot go above 8 s."
 ]
 },
@@ -738,8 +766,12 @@
 "+10%"
 ]
 ],
-"effect": "",
+"effect": "Flies through enemies and comes back to you. Can hit the same enemy every 0.24 s.",
 "facts": [
+"Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
+"It turns back over about 1.4 s, so more Projectile Speed also means more range.",
+"Disappears when it reaches you or when its duration ends.",
+"These stats do nothing for it: Bounces.",
 "Duration cannot go above 10 s."
 ]
 },
@@ -794,8 +826,10 @@
 "+13%"
 ]
 ],
-"effect": "",
+"effect": "Hits every enemy in a straight line at once, at any distance. Walls stop the shot.",
 "facts": [
+"Shots go toward an enemy picked by your targeting setting.",
+"These stats do nothing for it: Bounces, Projectile Speed, Duration.",
 "Duration cannot go above 1 s."
 ]
 },
@@ -855,8 +889,12 @@
 "+8%"
 ]
 ],
-"effect": "",
+"effect": "Rockets fly up first, then home in on one enemy. They look for a new target if theirs dies.",
 "facts": [
+"A rocket hits a single enemy, there is no area damage.",
+"New targets are picked at random within 30 meters.",
+"A rocket always lives for 3 s.",
+"These stats do nothing for it: Bounces, Duration.",
 "Duration cannot go above 5 s."
 ]
 },
@@ -903,8 +941,12 @@
 "+0.12 s"
 ]
 ],
-"effect": "",
-"facts": []
+"effect": "Sends out an ice ring around you that damages and freezes enemies.",
+"facts": [
+"Freeze time is this weapon's own duration (1.6 s at level 1). Your Duration stat does not make it longer.",
+"Cooldown cannot go below 0.06 s.",
+"These stats do nothing for it: Projectiles, Bounces, Projectile Speed, Duration."
+]
 },
 {
 "name": "Black Hole",
@@ -958,8 +1000,11 @@
 "+0.12 s"
 ]
 ],
-"effect": "",
+"effect": "Pulls enemies in and damages everything inside every 0.25 s. Stage bosses are not pulled.",
 "facts": [
+"Is thrown toward an enemy and stops after a short way.",
+"Its radius cannot go above 17.5 meters.",
+"These stats do nothing for it: Bounces, Projectile Speed, Knockback.",
 "Duration cannot go above 7 s."
 ]
 },
@@ -1020,8 +1065,11 @@
 "+20%"
 ]
 ],
-"effect": "",
+"effect": "Slashes appear directly on enemies near you and hit a small area there.",
 "facts": [
+"Reaches 8 meters x Size.",
+"Each slash hits everything within its area once.",
+"These stats do nothing for it: Bounces, Projectile Speed, Duration.",
 "Duration cannot go above 0.5 s."
 ]
 },
@@ -1068,8 +1116,13 @@
 "+0.2 s"
 ]
 ],
-"effect": "",
-"facts": []
+"effect": "Breathes fire in a cone at the closest enemy. Hits each enemy every 0.25 s.",
+"facts": [
+"The cone turns toward its target by itself.",
+"Reaches 8 meters x Size.",
+"The break between two breaths can only shrink to half of its base time.",
+"These stats do nothing for it: Projectiles, Bounces."
+]
 },
 {
 "name": "Shotgun",
@@ -1132,8 +1185,12 @@
 "+20%"
 ]
 ],
-"effect": "Always fires 2 shots; the Projectiles stat does not add shots.",
+"effect": "Always fires 2 blasts. Each extra projectile makes a blast 25% stronger instead.",
 "facts": [
+"This counts projectiles from upgrades and from your stats.",
+"Full damage up to 20% of its range, then it falls to almost nothing at the end of the range.",
+"Range is 20 meters x Size. It hits everything in a cone.",
+"These stats do nothing for it: Bounces, Projectile Speed, Duration.",
 "Duration cannot go above 0.8 s."
 ]
 },
@@ -1180,8 +1237,14 @@
 "+0.2 s"
 ]
 ],
-"effect": "",
-"facts": []
+"effect": "A beam locks onto one enemy and hits everything between you and it every 0.5 s.",
+"facts": [
+"All damage the locked enemy would take during the beam is stored and dealt at once when the beam ends.",
+"The end of the beam also hits the locked enemy for weapon damage x 3 x duration in seconds (12x at level 1).",
+"The beam itself does not damage the locked enemy while it runs.",
+"The break between two beams is cooldown + 1 s.",
+"These stats do nothing for it: Projectiles, Bounces, Projectile Speed."
+]
 },
 {
 "name": "Mines",
@@ -1235,8 +1298,14 @@
 "+0.4 s"
 ]
 ],
-"effect": "",
-"facts": []
+"effect": "Drops mines at your feet. A mine explodes when an enemy steps close to it.",
+"facts": [
+"A mine is armed after 0.5 s and looks for enemies every 0.5 s.",
+"It triggers within 2 meters. Size raises this slowly, up to 6 meters.",
+"Explosion radius is 5 meters x Size.",
+"Duration is how long a mine lies there. It vanishes without exploding when time runs out.",
+"These stats do nothing for it: Bounces, Projectile Speed."
+]
 },
 {
 "name": "Wireless Dagger",
@@ -1294,8 +1363,11 @@
 "+15%"
 ]
 ],
-"effect": "",
+"effect": "Homes in on one enemy at a time and then jumps to the next. It never misses.",
 "facts": [
+"Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
+"Only hits the enemy it is chasing, not the ones it flies past.",
+"Hits 2 enemies at level 1. Each bounce adds 1 more.",
 "Duration cannot go above 8 s.",
 "Size cannot go above 3.5x."
 ]
@@ -1361,8 +1433,11 @@
 "+14%"
 ]
 ],
-"effect": "",
+"effect": "Moves in a straight line through enemies and hits each one every 0.5 s.",
 "facts": [
+"Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
+"It is not stopped by enemies, so Duration and Projectile Speed set how far it goes.",
+"These stats do nothing for it: Bounces.",
 "Duration cannot go above 5 s."
 ]
 },
@@ -1539,8 +1614,14 @@
 "+2"
 ]
 ],
-"effect": "",
+"effect": "Throws a flask that bursts and poisons all enemies in the area.",
 "facts": [
+"Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
+"Adds 1 poison stack per full point of weapon damage, so 1 at the start and 1 more for every 2 Common damage upgrades.",
+"Duration is how long the poison lasts.",
+"Burst radius is 5 meters x Size.",
+"Projectile Speed stops at 40.",
+"These stats do nothing for it: Bounces.",
 "Duration cannot go above 5 s."
 ]
 },
@@ -1610,7 +1691,7 @@
 "+20%"
 ]
 ],
-"effect": "Each die rolls 1 to 6. Every 6 gives this weapon +0.5% Crit Chance for the run.",
+"effect": "Damage = weapon damage + a roll of 1 to 6. Each 6 gives this weapon +0.5% Crit Chance for the run.",
 "facts": [
 "All six results are equally likely.",
 "The bonus has a 1.67 s cooldown and no cap.",
@@ -1670,10 +1751,11 @@
 "+4"
 ]
 ],
-"effect": "Every swing also sends out a flying sword wave.",
+"effect": "Every swing also sends out a flying sword wave that deals half damage.",
 "facts": [
 "The wave flies for 0.3 s and each swing hits an enemy only once.",
-"Half of your bonus Size also makes the wave faster.",
+"Projectile Speed and half of your bonus Size make the wave go further.",
+"These stats do nothing for it: Bounces, Duration.",
 "Duration cannot go above 5 s."
 ]
 },
@@ -1729,9 +1811,13 @@
 "+4"
 ]
 ],
-"effect": "Deals more damage the less HP and Shield you have. 3x damage at 1 HP.",
+"effect": "Weak at full health, strong when hurt: 0.4x damage at full HP, up to 3x at 1 HP.",
 "facts": [
-"Every swing also sends out a flying sword wave for 0.3 s.",
+"Damage multiplier = 0.4 + 1.85 x (missing share of HP plus Shield) squared.",
+"Examples: 0.4x at full, 0.52x at 75%, 0.86x at 50%, 1.44x at 25%, 1.9x at 10%, 3x at exactly 1 HP.",
+"Every swing also sends out a flying wave for 0.3 s that deals half of that damage.",
+"Each swing hits an enemy only once.",
+"These stats do nothing for it: Bounces, Duration.",
 "Duration cannot go above 5 s."
 ]
 },
@@ -1801,7 +1887,9 @@
 "perLevel": "+8%",
 "price": 0,
 "quest": null,
-"facts": []
+"facts": [
+"The only tome that multiplies: its total bonus is multiplied with all other Damage bonuses."
+]
 },
 {
 "name": "Cooldown Tome",
@@ -1897,7 +1985,9 @@
 "perLevel": "",
 "price": 20,
 "quest": "chaosTome",
-"facts": []
+"facts": [
+"Raises a random stat from the Chaos list."
+]
 },
 {
 "name": "Cursed Tome",
@@ -3802,7 +3892,8 @@ null
 "Getting hit takes away 150% divided by h, where h = 4 + 1 for every 10 levels (max 15). It is not cut in half as the game text says.",
 "Fall damage, poison and Kevin do not reduce the speed.",
 "Damage bonus = r x (half of your bonus Move Speed + 0.75% per level). r = 0.75 x current speed / max speed, between 0 and 1. Updated every 0.25 s.",
-"Hidden: skates. Friction is only 20% of normal."
+"Hidden: skates. Friction is only 20% of normal.",
+"Paused inside the crypt."
 ],
 "stats": []
 },
@@ -3864,7 +3955,9 @@ null
 "facts": [
 "Cooldown is 12 s minus 0.2 s per level, at least 4 s (level 40). The first flex is ready 4 s after the start.",
 "Each flex gives +2.5% Damage until the run ends.",
-"Enemies within 10 meters take base damage x Damage, get double knockback and a 3 s stun."
+"Enemies within 10 meters take (8 + your level) x Damage, get double knockback and a 3 s stun.",
+"Attacks the game counts as boss damage are not fully blocked. They still deal 25%.",
+"Hits that ignore all defenses are not blocked, except punches from Kevin and lost HP from negative regen."
 ],
 "stats": []
 },
@@ -4155,7 +4248,8 @@ null
 "effect": "+2 Max HP per level. Can climb walls.",
 "facts": [
 "Climb speed is 1.5 x max run speed, at least 10.",
-"0.4 s cooldown between climbs."
+"0.4 s cooldown between climbs.",
+"Hidden: every jump while steering pushes you 5 to 10 meters per second in that direction, or turns you at once if you steer the other way."
 ],
 "stats": [
 "Max HP"
@@ -4307,7 +4401,7 @@ null
 "effect": "+2% Pickup Range per level. Moving charges a zap that hits all enemies nearby.",
 "facts": [
 "0.6% charge per meter moved, so full after about 167 meters.",
-"At full charge your next hit zaps all enemies within 6 meters for 3 x base damage x Damage (lightning).",
+"At full charge your next hit zaps all enemies within 6 meters for 3 x (8 + your level) x Damage (lightning).",
 "Hidden: skates. Friction is only 15% of normal."
 ],
 "stats": [
@@ -4650,7 +4744,9 @@ null
 "passive": {
 "name": "Quantum XP Theory",
 "effect": "+1% XP Gain per level.",
-"facts": [],
+"facts": [
+"Hidden: very floaty. Gets a push upward instead of the extra pull downward that other characters have."
+],
 "stats": []
 },
 "fit": {
@@ -4787,7 +4883,8 @@ null
 "effect": "+0.5% Evasion per level. Evading an enemy hit kills that enemy.",
 "facts": [
 "Evasion is added before the formula: dodge chance = 0.999 x e / (e + 1).",
-"Bosses and enemies that cannot be executed lose 2% of their max HP instead."
+"Bosses and enemies that cannot be executed lose 2% of their max HP instead.",
+"Hidden: jumping while steering the other way turns you at once and keeps your speed."
 ],
 "stats": [
 "Evasion"
@@ -4860,7 +4957,9 @@ null
 "passive": {
 "name": "Vampire",
 "effect": "+1% Lifesteal per level.",
-"facts": [],
+"facts": [
+"Hidden: falls slower. The extra pull downward that other characters have is missing."
+],
 "stats": [
 "Lifesteal"
 ]
@@ -5064,7 +5163,8 @@ null
 "facts": [
 "Each chest adds 2.5 s to the wait, up to 120 s (after 24 chests).",
 "No chests in the no items challenge.",
-"Hidden: holding jump gives extra lift and limits fall speed to 12."
+"Hidden: holding jump gives extra lift and limits fall speed to 12.",
+"Paused inside the crypt."
 ],
 "stats": []
 },
@@ -5112,7 +5212,9 @@ null
 "Calcium"
 ]
 ],
-"facts": []
+"facts": [
+"Counts 6 enemies: Skeleton, [[enemy/golden-skeleton|Golden Skeleton]], [[enemy/xp-skeleton|XP Skeleton]], [[enemy/armored-skeleton|Armored Skeleton]], [[enemy/dusty-skeleton|Dusty Skeleton]] and Dusty [[enemy/armored-skeleton|Armored Skeleton]]. The Skeleton King does not count."
+]
 },
 {
 "id": "megachad",
@@ -5172,7 +5274,9 @@ null
 "Bandit"
 ]
 ],
-"facts": []
+"facts": [
+"Touch the statue that appears once on every Desert stage, then kill Bandit. Any tier works. Bandit has 1.5x HP once you unlocked the character."
+]
 },
 {
 "id": "birdo",
@@ -5202,7 +5306,9 @@ null
 "Bush"
 ]
 ],
-"facts": []
+"facts": [
+"Shake the suspicious bush that appears once on every Forest stage, then kill Bush. Any tier works. Bush has 1.5x HP once you unlocked the character."
+]
 },
 {
 "id": "chadwell",
@@ -5307,7 +5413,9 @@ null
 "Ogre"
 ]
 ],
-"facts": []
+"facts": [
+"Counts 3 enemies: Goblin, [[enemy/strong-goblin|Strong Goblin]] and [[enemy/goblin-tank|Goblin Tank]]."
+]
 },
 {
 "id": "roberto",
@@ -5322,7 +5430,9 @@ null
 "Roberto"
 ]
 ],
-"facts": []
+"facts": [
+"Kill [[enemy/spooky-steve|Spooky Steve]] once. Any character and any damage works."
+]
 },
 {
 "id": "robinette",
@@ -5562,12 +5672,14 @@ null
 "Hero Sword"
 ]
 ],
-"facts": []
+"facts": [
+"When any stage boss dies you must hold no items and must not have used a powerup or finished a [[object/charge-shrine|Charge Shrine]] in that run. Other shrines are not checked."
+]
 },
 {
 "id": "katana",
 "slug": "katana",
-"name": "5% chance to find it when breaking a Tumbleweed on [[map/desert|Desert]] Stage 1",
+"name": "5% chance to find it when breaking a [[object/tumbleweed|Tumbleweed]] on [[map/desert|Desert]] Stage 1",
 "type": "Weapons",
 "difficulty": "Medium",
 "silver": 2,
@@ -5577,7 +5689,9 @@ null
 "Katana"
 ]
 ],
-"facts": []
+"facts": [
+"5% chance per tumbleweed, only on stage 1. Luck does not help. The tier does not matter."
+]
 },
 {
 "id": "mines",
@@ -5637,12 +5751,14 @@ null
 "Scythe"
 ]
 ],
-"facts": []
+"facts": [
+"Defeat [[enemy/big-bob|Big Bob]], the Graveyard boss, once. Any character works."
+]
 },
 {
 "id": "shotgun",
 "slug": "shotgun",
-"name": "5% chance to find it when breaking a Tumbleweed on [[map/desert|Desert]] Stage 2",
+"name": "5% chance to find it when breaking a [[object/tumbleweed|Tumbleweed]] on [[map/desert|Desert]] Stage 2",
 "type": "Weapons",
 "difficulty": "Medium",
 "silver": 2,
@@ -5652,7 +5768,9 @@ null
 "Shotgun"
 ]
 ],
-"facts": []
+"facts": [
+"5% chance per tumbleweed, only on stage 2, so you need a tier 2 or tier 3 run. Luck does not help."
+]
 },
 {
 "id": "sluttyRocket",
@@ -5702,7 +5820,7 @@ null
 {
 "id": "tornado",
 "slug": "tornado",
-"name": "Charge a [[object/charge-shrine|Charge Shrine]] during a Sandstorm on [[map/desert|Desert]]",
+"name": "Charge a [[object/charge-shrine|Charge Shrine]] during a [[object/sandstorm|Sandstorm]] on [[map/desert|Desert]]",
 "type": "Weapons",
 "difficulty": "Medium",
 "silver": 2,
@@ -5712,7 +5830,9 @@ null
 "Tornado"
 ]
 ],
-"facts": []
+"facts": [
+"The text hides the number: you need 5 [[object/charge-shrine|Charge Shrines]] finished during sandstorms. They add up over several runs. A shrine counts from 2 s after the storm starts."
+]
 },
 {
 "id": "wirelessDaggers",
@@ -5832,7 +5952,9 @@ null
 "Luck Tome"
 ]
 ],
-"facts": []
+"facts": [
+"The chance is 0.01%, so 1 in 10,000 per kill. Luck does not help. It can drop once per run and you have to pick it up."
+]
 },
 {
 "id": "quantityTome",
@@ -5877,7 +5999,9 @@ null
 "XP Tome"
 ]
 ],
-"facts": []
+"facts": [
+"Break 20 pots in one run."
+]
 },
 {
 "id": "battery",
@@ -5967,7 +6091,9 @@ null
 "Ghost"
 ]
 ],
-"facts": []
+"facts": [
+"Survive 60 s of the final swarm on one stage. The timer starts over on every stage."
+]
 },
 {
 "id": "iceCrystal",
@@ -6222,7 +6348,9 @@ null
 "Bob (Dead)"
 ]
 ],
-"facts": []
+"facts": [
+"Survive 2 minutes of the final swarm on one stage. The timer starts over on every stage."
+]
 },
 {
 "id": "bobsLantern",
@@ -6237,7 +6365,9 @@ null
 "Bob's Light"
 ]
 ],
-"facts": []
+"facts": [
+"The explosion of a lamp in the boss room must land the killing blow. It deals 4.5% of the boss's max HP, so wait until less than that is left. Once is enough."
+]
 },
 {
 "id": "cursedGloves",
@@ -6492,7 +6622,9 @@ null
 "Holy Book"
 ]
 ],
-"facts": []
+"facts": [
+"Any stage boss counts as long as you took no damage at all in that run. Hits on your Shield count as damage too."
+]
 },
 {
 "id": "joesDagger",
@@ -6567,7 +6699,9 @@ null
 "Soul Harvester"
 ]
 ],
-"facts": []
+"facts": [
+"Survive 6 minutes of the final swarm on one stage. The timer starts over on every stage."
+]
 },
 {
 "id": "speedBoi",
@@ -6722,7 +6856,9 @@ null
 "Graveyard"
 ]
 ],
-"facts": []
+"facts": [
+"Works on tier 2 and tier 3. As [[character/calcium|Calcium]], open the 4 graves in the Desert one after another and kill the ghost of each. The next one appears after each kill. Then touch the statue and kill the Skeleton King."
+]
 },
 {
 "id": "refresh",
@@ -7112,7 +7248,9 @@ null
 "Sunglasses"
 ]
 ],
-"facts": []
+"facts": [
+"The clock starts when the boss room starts, about 3 s before [[enemy/big-bob|Big Bob]] appears. Kill [[enemy/big-bob|Big Bob]] within 60 s as [[character/calcium|Calcium]]."
+]
 },
 {
 "id": "hatTophat",
@@ -9015,7 +9153,7 @@ null
 "silver": 2,
 "mult": 1.5,
 "rules": [
-"Enemy hp ×1.25",
+"Enemy HP ×1.25",
 "Enemy damage ×1.25",
 "Enemy speed ×1.25"
 ],
@@ -9034,7 +9172,7 @@ null
 "silver": 4,
 "mult": 1.75,
 "rules": [
-"Enemy hp ×1.5",
+"Enemy HP ×1.5",
 "Enemy damage ×1.5",
 "Enemy speed ×1.5"
 ],
@@ -9053,7 +9191,7 @@ null
 "silver": 8,
 "mult": 2.0,
 "rules": [
-"Enemy hp ×2",
+"Enemy HP ×2",
 "Enemy damage ×2",
 "Enemy speed ×2"
 ],
@@ -9121,7 +9259,7 @@ null
 "silver": 2,
 "mult": 1.5,
 "rules": [
-"Enemy hp ×1.25",
+"Enemy HP ×1.25",
 "Enemy damage ×1.25",
 "Enemy speed ×1.25"
 ],
@@ -9140,7 +9278,7 @@ null
 "silver": 4,
 "mult": 1.75,
 "rules": [
-"Enemy hp ×1.5",
+"Enemy HP ×1.5",
 "Enemy damage ×1.5",
 "Enemy speed ×1.5"
 ],
@@ -9159,7 +9297,7 @@ null
 "silver": 8,
 "mult": 2.0,
 "rules": [
-"Enemy hp ×2",
+"Enemy HP ×2",
 "Enemy damage ×2",
 "Enemy speed ×2"
 ],
@@ -9227,7 +9365,7 @@ null
 "silver": 8,
 "mult": 1.5,
 "rules": [
-"Enemy hp ×1.25",
+"Enemy HP ×1.25",
 "Enemy damage ×1.25",
 "Enemy speed ×1.25"
 ],
@@ -9246,7 +9384,7 @@ null
 "silver": 8,
 "mult": 1.75,
 "rules": [
-"Enemy hp ×1.5",
+"Enemy HP ×1.5",
 "Enemy damage ×1.5",
 "Enemy speed ×1.5"
 ],
@@ -9265,7 +9403,7 @@ null
 "silver": 8,
 "mult": 2.0,
 "rules": [
-"Enemy hp ×2",
+"Enemy HP ×2",
 "Enemy damage ×2",
 "Enemy speed ×2"
 ],
@@ -9338,7 +9476,7 @@ null
 "mult": 1.5,
 "rules": [
 "Enemy size ×2",
-"Enemy hp ×2",
+"Enemy HP ×2",
 "Enemy speed ×0.85",
 "Enemy damage ×1.5"
 ],
@@ -9391,7 +9529,7 @@ null
 "silver": 2,
 "mult": 1.5,
 "rules": [
-"Enemy hp ×1.25",
+"Enemy HP ×1.25",
 "Enemy damage ×1.25",
 "Enemy speed ×1.25"
 ],
@@ -9410,7 +9548,7 @@ null
 "silver": 4,
 "mult": 1.75,
 "rules": [
-"Enemy hp ×1.5",
+"Enemy HP ×1.5",
 "Enemy damage ×1.5",
 "Enemy speed ×1.5"
 ],
@@ -9429,7 +9567,7 @@ null
 "silver": 8,
 "mult": 2.0,
 "rules": [
-"Enemy hp ×2",
+"Enemy HP ×2",
 "Enemy damage ×2",
 "Enemy speed ×2"
 ],
@@ -9482,7 +9620,7 @@ null
 "silver": 4,
 "mult": 1.5,
 "rules": [
-"Enemy hp ×1.25",
+"Enemy HP ×1.25",
 "Enemy damage ×1.25",
 "Enemy speed ×1.25"
 ],
@@ -9501,7 +9639,7 @@ null
 "silver": 4,
 "mult": 1.75,
 "rules": [
-"Enemy hp ×1.5",
+"Enemy HP ×1.5",
 "Enemy damage ×1.5",
 "Enemy speed ×1.5"
 ],
@@ -9520,7 +9658,7 @@ null
 "silver": 8,
 "mult": 2.0,
 "rules": [
-"Enemy hp ×2",
+"Enemy HP ×2",
 "Enemy damage ×2",
 "Enemy speed ×2"
 ],
@@ -9573,7 +9711,7 @@ null
 "silver": 8,
 "mult": 1.5,
 "rules": [
-"Enemy hp ×1.25",
+"Enemy HP ×1.25",
 "Enemy damage ×1.25",
 "Enemy speed ×1.25"
 ],
@@ -9592,7 +9730,7 @@ null
 "silver": 8,
 "mult": 1.75,
 "rules": [
-"Enemy hp ×1.5",
+"Enemy HP ×1.5",
 "Enemy damage ×1.5",
 "Enemy speed ×1.5"
 ],
@@ -9611,7 +9749,7 @@ null
 "silver": 8,
 "mult": 2.0,
 "rules": [
-"Enemy hp ×2",
+"Enemy HP ×2",
 "Enemy damage ×2",
 "Enemy speed ×2"
 ],
@@ -9756,7 +9894,7 @@ null
 "silver": 2,
 "mult": 1.5,
 "rules": [
-"Enemy hp ×1.25",
+"Enemy HP ×1.25",
 "Enemy damage ×1.25",
 "Enemy speed ×1.25"
 ],
@@ -9775,7 +9913,7 @@ null
 "silver": 4,
 "mult": 1.75,
 "rules": [
-"Enemy hp ×1.5",
+"Enemy HP ×1.5",
 "Enemy damage ×1.5",
 "Enemy speed ×1.5"
 ],
@@ -9794,7 +9932,7 @@ null
 "silver": 8,
 "mult": 2.0,
 "rules": [
-"Enemy hp ×2",
+"Enemy HP ×2",
 "Enemy damage ×2",
 "Enemy speed ×2"
 ],
@@ -9946,10 +10084,11 @@ null
 }
 ],
 "facts": [
-"3 stages, 600 seconds each.",
 "Built from tiles: 15 x 15 on stages 1 and 2, 16 x 16 on stage 3.",
 "All spawn multipliers are x1.",
-"14 random shrine and merchant spots per stage, picked evenly from Challenge, [[object/shrine-of-succ|Shrine of Succ]], [[object/moai|Moai]], [[object/shady-guy|Shady Guy]] and [[object/boss-curse|Boss Curse]]."
+"14 random shrine and merchant spots per stage, picked evenly from Challenge, [[object/shrine-of-succ|Shrine of Succ]], [[object/moai|Moai]], [[object/shady-guy|Shady Guy]] and [[object/boss-curse|Boss Curse]].",
+"1 [[object/sus-bush|Sus bush]] per stage, plus 1 frog egg.",
+"Tier 3 ends with the final boss."
 ],
 "tiers": [
 1,
@@ -10106,12 +10245,15 @@ null
 }
 ],
 "facts": [
-"3 stages, 600 seconds each.",
 "Generated terrain. Stage 2 is 1.1 times and stage 3 is 1.2 times the size of stage 1.",
 "All spawn multipliers are x1.",
 "14 random shrine and merchant spots per stage, from the same 5 types as Forest.",
 "120 cacti, 300 bushes and 15 houses per stage. Landmarks: 8, or 14 on stage 3.",
-"Two of the cactus types hurt you when you touch them."
+"Two of the cactus types hurt you when you touch them.",
+"A tumbleweed spawns every 2.2 seconds.",
+"1 to 3 sandstorms and 25 tornadoes per stage.",
+"1 [[object/bandit-statue|Bandit statue]] per stage.",
+"Tier 3 ends with the final boss."
 ],
 "tiers": [
 1,
@@ -10212,11 +10354,14 @@ null
 }
 ],
 "facts": [
-"1 stage, 600 seconds.",
 "Built from tiles: 19 x 19.",
 "Twice the shrine and merchant spots (28), 1.5 times the chests (69), 1.5 times the other objects.",
 "[[object/shrine-of-balance|Shrine of Balance]] is added to the random shrine types.",
-"The crypt has 3 random rooms out of 9, plus a start, an end and a boss room."
+"The crypt has 3 random rooms out of 9, plus a start, an end and a boss room.",
+"75 small and 30 big pumpkins replace the normal pots.",
+"22 gravestones and 4 coffins.",
+"4, 6 or 8 [[object/microwave|Microwaves]].",
+"You start in the first crypt. The second one leads to the boss, [[enemy/big-bob|Big Bob]]."
 ],
 "tiers": [
 1
@@ -10272,7 +10417,7 @@ null
 "maps": [
 "Graveyard"
 ],
-"count": "2 in every crypt room, plus sometimes 1 more in the first room type",
+"count": "2 in every crypt room. One room type has 1 more, or [[item/snek|Snek]] in its place",
 "effect": "Free chest inside the crypt.",
 "facts": [
 "Costs nothing and does not raise the chest price.",
@@ -10314,7 +10459,8 @@ null
 "XP = 7.5% of the XP your current level needs, rounded, plus 3.",
 "Gold = 30% of the current chest price, at most 1000.",
 "Permanent Luck: 0.25% on stage 1, 0.5% on stage 2, 0.75% on stage 3.",
-"Pumpkin item: +18% XP and gold per copy."
+"Pumpkin item: +18% XP and gold per copy.",
+"A health orb heals 33% of your max health. The powerup boost stat raises this."
 ],
 "quests": [],
 "icon": "object/Small pot"
@@ -10381,7 +10527,8 @@ null
 "facts": [
 "Replaces the normal pots outside the crypt.",
 "A small pumpkin gives the same as a small pot, a big pumpkin the same as a big pot.",
-"The Pumpkin item does not add more of them. It only adds normal pots, which this map does not place outside the crypt."
+"The Pumpkin item does not add more of them. It only adds normal pots, which this map does not place outside the crypt.",
+"The quest asks you to break every pumpkin on the map as [[character/roberto|Roberto]]."
 ],
 "quests": [],
 "icon": "object/Big pumpkin"
@@ -10404,7 +10551,9 @@ null
 "Rarity multiplies the value: Uncommon x1.2, Rare x1.4, Epic x1.6, Legendary x2.",
 "0.8% of Charge Shrines are golden. All 3 offers are then Legendary.",
 "[[item/wrench|Wrench]]: +7.5% reward value and 4% less charge time per copy. The charge time never drops below 0.2 seconds.",
-"Beacon: charged shrines get a healing zone with a radius of 8 + 2n that heals every 0.5 seconds."
+"Beacon: charged shrines get a healing zone with a radius of 8 + 2n that heals every 0.5 seconds.",
+"You can decline the offer.",
+"The [[tome/chaos-tome|Chaos Tome]] quest needs every Charge Shrine on all 3 stages, each charged without leaving the circle."
 ],
 "quests": [],
 "icon": "object/Charge Shrine"
@@ -10438,7 +10587,8 @@ null
 "facts": [
 "Works once. Each used shrine adds 1 boss.",
 "The portal only opens when all bosses are dead.",
-"Does not spawn until you have more than 2 runs on your save."
+"Does not spawn until you have more than 2 runs on your save.",
+"On Graveyard each used curse also adds 1 more ghost to every coffin."
 ],
 "quests": [],
 "icon": "object/Boss Curse"
@@ -10452,10 +10602,13 @@ null
 "Graveyard"
 ],
 "count": "About 2.8 per stage on Forest and Desert, about 4.7 on Graveyard",
-"effect": "Summons a group of special enemies. Kill them all and a chest drops.",
+"effect": "Summons a group of one enemy type. Kill them all and a free chest drops.",
 "facts": [
-"Works once.",
-"The chest appears where the last enemy of the group died."
+"The game picks one enemy type that can appear on this map and stage.",
+"The size of the group follows the current strength of the enemy waves, times a random 3 to 5.",
+"50% chance that the group is made only of elites.",
+"When the last enemy of the group dies, a free chest appears at that spot.",
+"Works once."
 ],
 "quests": [],
 "icon": "object/Challenge shrine"
@@ -10509,7 +10662,8 @@ null
 "facts": [
 "The 4 stats in the two deals are all different, picked evenly from 25 stats.",
 "It never touches Projectile Count, Extra Jumps, Difficulty or Elite Spawn Increase.",
-"Works once."
+"Works once.",
+"You can decline both deals."
 ],
 "quests": [],
 "icon": "object/Shrine of Balance"
@@ -10523,12 +10677,15 @@ null
 "Graveyard"
 ],
 "count": "About 2.8 per stage on Forest and Desert, about 4.7 on Graveyard",
-"effect": "Sells items of one rarity for gold. He leaves after you buy one.",
+"effect": "Sells 1 of 3 items for gold. He leaves after you buy one.",
 "facts": [
-"His rarity is rolled when the map loads. At 0% Luck: Common 53.3%, Rare 26.7%, Epic 13.3%, Legendary 6.7%.",
+"He shows up in one of 4 rarities. At 0% Luck: Common 53.3%, Rare 26.7%, Epic 13.3%, Legendary 6.7%.",
+"He has up to 3 items. None of them is below his own rarity. Each rolls its rarity with half of your Luck and can be better.",
 "Base price = chest price stat x 30 x 1.22^(0.65n) x stage number x rarity. n = paid chests this run.",
 "Rarity multiplier: Common 1, Rare 2, Epic 4, Legendary 8.",
-"Every item also gets its own random price multiplier."
+"Every item gets its own random price multiplier between 0.5 and 1.5.",
+"If you leave without buying, he stays and you can come back.",
+"The [[item/golden-ring|Golden Ring]] has only a 0.25% chance to be in his pool."
 ],
 "quests": [],
 "icon": "object/Shady Guy"
@@ -10560,31 +10717,32 @@ null
 "kind": "portal",
 "maps": [
 "Forest",
-"Desert",
-"Graveyard"
+"Desert"
 ],
 "count": "1 per stage",
-"effect": "Summons the stage boss. When all bosses are dead, the portal to the next stage opens.",
+"effect": "Summons the stage boss. Beat it to open the portal to the next stage.",
 "facts": [
-"Bosses = 1 + used [[object/boss-curse|Boss Curses]].",
+"Bosses = 1 + used [[object/boss-curse|Boss Curses]]. The portal opens when all of them are dead.",
 "Killing the last boss also pulls in all XP on the map.",
-"The next stage opens only if your tier is high enough: tier 1 has 1 stage, tier 2 has 2, tier 3 has 3.",
-"The last stage of a map has a different version that leads to the final boss."
+"Your tier sets how far you can go. Tier 1 ends on stage 1, tier 2 on stage 2, tier 3 goes on to stage 3 and the final boss.",
+"On the last stage of your tier no portal opens after the boss."
 ],
 "quests": [],
 "icon": "object/Boss portal"
 },
 {
 "name": "Banana",
-"kind": "quest",
+"kind": "secret",
 "maps": [
 "Forest",
 "Desert",
 "Graveyard"
 ],
 "count": "1 per stage until its unlock is done",
-"effect": "Quest pickup.",
-"facts": [],
+"effect": "Touch it to unlock the [[weapon/bananarang|Bananarang]]. You also get the weapon for this run.",
+"facts": [
+"The quest calls it the hidden Banana."
+],
 "quests": [],
 "icon": "object/Banana"
 },
@@ -10595,8 +10753,11 @@ null
 "Forest"
 ],
 "count": "1 cage and 1 key per stage until the unlock is done",
-"effect": "Find the key and open the cage.",
-"facts": [],
+"effect": "Pick up the golden key, then open the cage to unlock [[character/monke|Monke]].",
+"facts": [
+"You can't open the cage without the key.",
+"The freed [[character/monke|Monke]] runs off and vanishes after at most 120 seconds. You don't have to chase it."
+],
 "quests": [],
 "icon": "object/Cage"
 },
@@ -10607,8 +10768,10 @@ null
 "Forest"
 ],
 "count": "3 per stage until the unlock is done",
-"effect": "Quest object.",
-"facts": [],
+"effect": "Turn on all 3 to unlock the Boombox.",
+"facts": [
+"Each one can be used once."
+],
 "quests": [],
 "icon": "object/Boombox"
 },
@@ -10619,8 +10782,10 @@ null
 "Forest"
 ],
 "count": "1 per stage until the unlock is done",
-"effect": "Quest pickup.",
-"facts": [],
+"effect": "Open it and pick up the hat inside to unlock the Santa Hat.",
+"facts": [
+"You wear the hat right away."
+],
 "quests": [],
 "icon": "object/Gift"
 },
@@ -10631,9 +10796,11 @@ null
 "Forest"
 ],
 "count": "1 per stage",
-"effect": "A colored egg. Each stage has its own frog hat.",
+"effect": "Break it and kill the 3 frogs to unlock a frog hat.",
 "facts": [
-"Stage 1 green, stage 2 blue, stage 3 red."
+"Stage 1 has green frogs, stage 2 blue, stage 3 red. Each color has its own hat.",
+"The frogs run away from you when you come close.",
+"If you already have the hat, killing all 3 frogs drops a free chest."
 ],
 "quests": [],
 "icon": "object/Egg"
@@ -10645,8 +10812,10 @@ null
 "Forest"
 ],
 "count": "1 per stage",
-"effect": "Starts a character fight.",
-"facts": [],
+"effect": "Shake it to fight Bush. Beat Bush to unlock the character.",
+"facts": [
+"Bush has 10,000 base health, and 1.5 times that if you already unlocked the character."
+],
 "quests": [],
 "icon": "object/Sus bush"
 },
@@ -10657,8 +10826,10 @@ null
 "Desert"
 ],
 "count": "1 per stage",
-"effect": "Starts a character fight.",
-"facts": [],
+"effect": "Touch it to fight Bandit. Beat Bandit to unlock the character.",
+"facts": [
+"Bandit has 11,000 base health, and 1.5 times that if you already unlocked the character."
+],
 "quests": [],
 "icon": "object/Bandit statue"
 },
@@ -10669,22 +10840,29 @@ null
 "Desert"
 ],
 "count": "4 graves and 1 statue, only as [[character/calcium|Calcium]] on tier 2 or higher",
-"effect": "A chain of 4 graves that ends at the Skeleton King statue.",
+"effect": "Beat 4 grave ghosts and then the Skeleton King to unlock Graveyard.",
 "facts": [
-"Only the first grave is there at the start. Each one makes the next appear, and the statue comes last."
+"Only the first grave is there at the start. Each ghost you beat makes the next one appear, and the statue comes last. An arrow shows the way.",
+"The ghosts are a Ghost, a [[enemy/black-ghost|Black Ghost]], a [[enemy/purple-ghost|Purple Ghost]] and a [[enemy/red-ghost|Red Ghost]], each 2.5 times as big and with 100 times the health.",
+"The Skeleton King has 65 times his normal health."
 ],
 "quests": [],
 "icon": "object/Desert grave"
 },
 {
 "name": "Coffin",
-"kind": "secret",
+"kind": "event",
 "maps": [
 "Graveyard"
 ],
 "count": "4",
-"effect": "A coffin tile surrounded by fog. A crypt key is hidden at each.",
-"facts": [],
+"effect": "Open it to fight a ghost miniboss. Beat it to get a Crypt Key.",
+"facts": [
+"The order is the same every run: Jeff, Mike, Ted, Gary.",
+"Each used [[object/boss-curse|Boss Curse]] adds 1 more copy of the ghost.",
+"Fog closes in around the coffin until you pick up the key. You can't open another coffin before that.",
+"The key appears when all ghosts of that coffin are dead. An arrow points to it."
+],
 "quests": [],
 "icon": "object/Coffin"
 },
@@ -10695,10 +10873,196 @@ null
 "Graveyard"
 ],
 "count": "Not fixed. It is part of one of the random map tiles",
-"effect": "Pickup that is tied to an unlock.",
-"facts": [],
+"effect": "Pick it up to unlock the item [[item/old-mask|Old Mask]]. You also get it for this run.",
+"facts": [
+"It lies on one of the 12 special tile types, so it can be missing or show up more than once."
+],
 "quests": [],
 "icon": "Old Mask"
+},
+{
+"name": "Final boss portal",
+"kind": "portal",
+"maps": [
+"Forest",
+"Desert"
+],
+"count": "1, on stage 3 only",
+"effect": "Takes you straight to the final boss arena. There is no stage boss before it.",
+"facts": [
+"The boss takes your weapons away one by one, 3 seconds apart.",
+"At 75%, 50% and 25% boss health, 3 pylons rise from the ground. The boss can't be hurt while any of them stands.",
+"Stand next to a pylon for 5 seconds to turn it off. [[item/wrench|Wrench]] makes this faster. Active pylons heal the boss every 0.5 seconds.",
+"When all pylons are off, you get a weapon back.",
+"The final portal in the arena is called Leave. It ends the run as a win and saves your score."
+],
+"quests": [],
+"icon": "object/Final boss portal"
+},
+{
+"name": "Tumbleweed",
+"kind": "container",
+"maps": [
+"Desert"
+],
+"count": "1 new one every 2.2 seconds. Each lasts 45 to 60 seconds",
+"effect": "Rolls across the desert. Break it for XP or silver.",
+"facts": [
+"75% chance for XP: 10% of the XP your current level needs, rounded up, at least 5.",
+"25% chance for silver.",
+"On stage 1 each one has a 5% chance to drop the [[weapon/katana|Katana]] until you have unlocked it.",
+"On stage 2 each one has a 5% chance to drop the [[weapon/shotgun|Shotgun]] until you have unlocked it.",
+"You have to pick the weapon up. You unlock it and get it for this run right away."
+],
+"quests": [],
+"icon": "object/Tumbleweed"
+},
+{
+"name": "Luck Tome drop",
+"kind": "secret",
+"maps": [
+"Forest",
+"Desert",
+"Graveyard"
+],
+"count": "At most 1 per run, until you have unlocked it",
+"effect": "Every enemy you kill has a 0.01% chance to drop the [[tome/luck-tome|Luck Tome]].",
+"facts": [
+"Pick it up to unlock it. You also get the tome for this run."
+],
+"quests": [],
+"icon": "Luck Tome"
+},
+{
+"name": "Gravestone",
+"kind": "container",
+"maps": [
+"Graveyard"
+],
+"count": "22",
+"effect": "Adds 5% Difficulty and 10% XP gain for the rest of the run and wakes 1 ghost.",
+"facts": [
+"The first one you break wakes a Ghost, the second a [[enemy/black-ghost|Black Ghost]], the third a [[enemy/purple-ghost|Purple Ghost]]. All later ones wake a [[enemy/red-ghost|Red Ghost]]."
+],
+"quests": [],
+"icon": "object/Gravestone"
+},
+{
+"name": "Crypt",
+"kind": "event",
+"maps": [
+"Graveyard"
+],
+"count": "2 visits: one at the start of the run, one before the boss",
+"effect": "A timed run through 3 random rooms with free chests and pots.",
+"facts": [
+"You start the Graveyard run inside the first crypt. Its exit leads to the map.",
+"The second crypt opens at the crypt door once you hold 4 Crypt Keys. Its exit leads to the boss, [[enemy/big-bob|Big Bob]].",
+"Entering the second crypt removes all enemies on the map and stops the final swarm.",
+"Each room adds time to the clock, from 11 to 28 seconds. The first crypt gives you 1.2 times the total, the second exactly the total.",
+"When the time is up, [[enemy/spooky-steve|Spooky Steve]] appears close to you and hunts you.",
+"Some rooms have lava and jump pads. One room type has a pressure plate that opens a blocked path."
+],
+"quests": [],
+"icon": "object/Crypt"
+},
+{
+"name": "Snek",
+"kind": "secret",
+"maps": [
+"Graveyard"
+],
+"count": "1, only in one of the 9 crypt room types",
+"effect": "Pickup in the crypt that unlocks the item [[item/snek|Snek]].",
+"facts": [
+"It sits in the room with the pressure plate.",
+"Once you have unlocked it, a free chest takes its place.",
+"It does not appear in crypts with a fixed layout, only in random ones."
+],
+"quests": [],
+"icon": "Snek"
+},
+{
+"name": "Boss lamps",
+"kind": "event",
+"maps": [
+"Graveyard"
+],
+"count": "4 in the boss room",
+"effect": "Light them to break the armor of [[enemy/big-bob|Big Bob]].",
+"facts": [
+"Stand next to a lamp for 3 seconds to light it.",
+"Damage that [[enemy/big-bob|Big Bob]] blocks: 99% with no lamp lit, 95% with 1, 80% with 2, 60% with 3, 0% with all 4.",
+"A lit lamp can go out by itself after 20 to 75 seconds, but not while you stand next to it.",
+"His darkness attack puts out every lamp you are not standing next to.",
+"The lamps are not your only problem: lava rises 30 seconds into the fight and keeps coming back.",
+"The exit opens after he is dead. All other enemies die with him."
+],
+"quests": [],
+"icon": ""
+},
+{
+"name": "Sandstorm",
+"kind": "event",
+"maps": [
+"Desert"
+],
+"count": "",
+"effect": "1 to 3 storms per stage, at random times. The first comes after 30 seconds at the earliest.",
+"facts": [
+"A storm lasts 8 to 18 seconds and fades in and out over 3 seconds.",
+"It covers the map in thick fog.",
+"No storms in the final boss arena.",
+"[[object/charge-shrine|Charge Shrines]] finished during a storm count for the Tornado quest (5 needed)."
+],
+"quests": [],
+"icon": ""
+},
+{
+"name": "Tornadoes",
+"kind": "event",
+"maps": [
+"Desert"
+],
+"count": "",
+"effect": "25 tornadoes move around every stage.",
+"facts": [
+"Their size is random, from 0.5 to 4 times normal. Each one stays 30 to 45 seconds.",
+"They can carry you into the air.",
+"None in the final boss arena.",
+"For the character [[character/birdo|Birdo]], kill 100 enemies with the Tornado weapon while a tornado carries you."
+],
+"quests": [],
+"icon": ""
+},
+{
+"name": "Crypt overtime",
+"kind": "event",
+"maps": [
+"Graveyard"
+],
+"count": "",
+"effect": "If you are too slow in a crypt, [[enemy/spooky-steve|Spooky Steve]] appears close to you.",
+"facts": [
+"Beating him unlocks [[character/roberto|Roberto]]. His health is the highest number the game can store, which is 2,147,483,647."
+],
+"quests": [],
+"icon": ""
+},
+{
+"name": "Rising lava",
+"kind": "event",
+"maps": [
+"Graveyard"
+],
+"count": "",
+"effect": "Only in the boss room.",
+"facts": [
+"The first lava starts to rise 30 seconds after the fight begins. It takes 4 seconds to rise.",
+"It starts to sink 25 seconds after it began to rise. The next one starts 30 seconds after it is gone."
+],
+"quests": [],
+"icon": ""
 }
 ],
 "enemies": [
@@ -12233,7 +12597,7 @@ null
 "scale": false
 },
 {
-"name": "Enemy hp",
+"name": "Enemy HP",
 "base": "1x",
 "cap": null,
 "facts": [
@@ -12409,7 +12773,8 @@ null
 "Weapon range is 33% longer in the final boss fight.",
 "Max weapon level is 40. Pot items raise it.",
 "Max tome level is 99. [[item/wizards-hat|Wizard's Hat]] items raise it.",
-"Weapon stats follow the same order as player stats: flat values first, then percent bonuses, then multipliers."
+"Weapon stats follow the same order as player stats: flat values first, then percent bonuses, then multipliers.",
+"Targeting: the first shot follows your setting (smart or closest). The random targeting slider sets how many of the extra shots pick a random enemy."
 ]
 },
 {
@@ -12425,7 +12790,6 @@ null
 "Weapon upgrades: Common gives 1 or 2 stats (50% each), Uncommon or better always gives 2.",
 "Each [[item/anvil|Anvil]] adds one more stat line, up to all upgrade stats of the weapon.",
 "[[tome/chaos-tome|Chaos Tome]]: random stat x its own rarity roll x 1.4 x tome rarity.",
-"Gambler Tome: random stat x its own rarity roll x 1.5 x tome rarity, with a 25% chance to be negative.",
 "You start with 2 weapon and 2 tome slots. The shop adds up to 2 of each (4 and 4). The Minimalist challenge has 1 and 1.",
 "Refreshes, Skips and Banishes per run = shop level (max 6), plus 1 bonus Skip after 3 runs, 1 bonus Refresh after 6 runs and 1 bonus Banish after 9 runs.",
 "Each tool costs gold per use, counted separately: 0, 5, 25, 50, 85, 140, 235.",
@@ -12438,6 +12802,9 @@ null
 "facts": [
 "Every enemy gives 1 gold x Gold. Fractions are kept.",
 "The Stonks powerup doubles gold for 15 s. Powerup Boost raises both.",
+"You can gain at most 10,000 gold in a single frame. There is no limit on how much you can hold.",
+"Pots give 30% of the current chest price as gold, at most 1,000. Big pots give double.",
+"Every pot that is not a silver pot also gives Luck for the run: 0.25% on stage 1, 0.5% on stage 2, 0.75% on stage 3. Big pots give 1.5x.",
 "Price with n chests bought this run = 30 x 1.22^n + 35 x n, times your Chest Price stat. Extra steps are added after 10, 20, 30, 40 and 50 chests.",
 "The count carries over to the next stage and resets on a new run.",
 "[[object/shady-guy|Shady Guy]] price = 30 x 1.22^(0.65 x n) x stage number x Chest Price, then x1, 2, 4 or 8 for Common, Rare, Epic, Legendary."
@@ -12459,7 +12826,11 @@ null
 "facts": [
 "Only Refresh, Skip, Banish, Weapon Slots and Tome Slots can be refunded, at the full price of the last level.",
 "Unlocked by quests: a_refresh, a_skip, a_banish, a_boombox, a_toggler, a_tomeSlots, a_weaponSlots. The second slot level needs a_weaponSlots2 / a_tomeSlots2. Silver needs no quest.",
-"Buying an unlock costs silver and you need the full price."
+"Quests needed: Refresh 20, Weapon Slots 25, Skip 30, Tome Slots 35, Banish 40, second weapon slot 45, second tome slot 55 finished quests. Toggler: buy 40 unlocks. [[object/boombox|Boombox]]: find all 3 [[object/boombox|boomboxes]] in the Forest.",
+"Two steps: finish the quest first, then buy the unlock with silver. If it costs 0 silver, the quest alone is enough.",
+"You need the full price in silver. The silver is taken when you buy.",
+"Things without a quest only have to be bought, or are free from the start.",
+"A thing shows up in runs only if it is unlocked, bought and not switched off."
 ]
 },
 {
@@ -12472,6 +12843,13 @@ null
 {
 "name": "Tiers",
 "facts": [
+"A tier 1 run has 1 stage, tier 2 has 2 stages and tier 3 has 3 stages. Every run starts on stage 1.",
+"The next tier of a map opens when you finish the tier before it: beat the last boss and leave through the final portal.",
+"The Graveyard has only one tier. Forest and Desert have three.",
+"Challenges of a tier open once you finished that tier.",
+"Stage time: stage 1 lasts 10 min, stage 2 lasts 9 min, stage 3 lasts 8 min, the Graveyard 16 min.",
+"Minibosses come earlier on later stages: minute 3 and 8 on stage 1, minute 2 and 7 on stage 2, minute 1.5 and 5 on stage 3.",
+"Swarms: minute 4 and 7 on stage 1, minute 3 and 6 on stage 2, minute 2.5 and 4 on stage 3.",
 "Tier 1 / 2 / 3: enemy HP x0.8 / 0.95 / 1.05, speed x0.85 / 0.98 / 1.065, damage x0.75 / 0.95 / 1.1.",
 "The Graveyard always uses the tier 3 numbers.",
 "Elites have 10x HP and 1.5x damage. Bosses have 2.5x HP on stage 2 and 5x on stage 3.",
@@ -12822,6 +13200,120 @@ null
 0.1
 ]
 ],
+"chaos": [
+[
+"Max HP",
+"15"
+],
+[
+"HP Regen",
+"20"
+],
+[
+"Shield",
+"5"
+],
+[
+"Thorns",
+"5"
+],
+[
+"Armor",
+"5%"
+],
+[
+"Evasion",
+"5%"
+],
+[
+"Size",
+"8%"
+],
+[
+"Duration",
+"8%"
+],
+[
+"Projectile Speed",
+"10%"
+],
+[
+"Damage",
+"12%"
+],
+[
+"Attack Speed",
+"6%"
+],
+[
+"Projectile Count",
+"1"
+],
+[
+"Lifesteal",
+"6%"
+],
+[
+"Crit Chance",
+"5%"
+],
+[
+"Crit Damage",
+"10%"
+],
+[
+"Damage to Elites",
+"10%"
+],
+[
+"Knockback",
+"10%"
+],
+[
+"Movement Speed",
+"8%"
+],
+[
+"Jump Height",
+"0.1"
+],
+[
+"Pickup Range",
+"0.2"
+],
+[
+"Luck",
+"5%"
+],
+[
+"Gold Gain",
+"7.5%"
+],
+[
+"XP Gain",
+"7.5%"
+],
+[
+"Difficulty",
+"8%"
+],
+[
+"Elite Spawn Increase",
+"15%"
+],
+[
+"Powerup Multiplier",
+"10%"
+],
+[
+"Powerup Drop Chance",
+"5%"
+],
+[
+"Extra Jumps",
+"1"
+]
+],
 "balance": [
 [
 "Max HP",
@@ -12963,6 +13455,7 @@ null
 55
 ],
 "gives": "+1 Banish per run for each level",
+"facts": [],
 "quest": "banish",
 "icon": "shop/Banish"
 },
@@ -12973,6 +13466,7 @@ null
 5
 ],
 "gives": "Pick the music",
+"facts": [],
 "quest": "boombox",
 "icon": "shop/Boombox"
 },
@@ -12988,6 +13482,7 @@ null
 55
 ],
 "gives": "+1 Refresh per run for each level",
+"facts": [],
 "quest": "refresh",
 "icon": "shop/Refresh"
 },
@@ -13017,6 +13512,7 @@ null
 442
 ],
 "gives": "+2.5% Silver for each level",
+"facts": [],
 "quest": null,
 "icon": "shop/SilverMultiplier"
 },
@@ -13032,6 +13528,7 @@ null
 55
 ],
 "gives": "+1 Skip per run for each level",
+"facts": [],
 "quest": "skip",
 "icon": "shop/Skip"
 },
@@ -13042,6 +13539,13 @@ null
 50
 ],
 "gives": "Turn unlocked things on or off",
+"facts": [
+"The Toggler (50 silver) lets you switch items, weapons and tomes off so they no longer appear in runs. You can switch them on again at any time for free.",
+"It only works on things you bought that have both a quest and a silver price. Starter things and things that cost 0 silver cannot be switched off.",
+"The [[tome/silver-tome|Silver Tome]] is the one exception: it costs nothing but can be switched off.",
+"Characters and hats cannot be switched off.",
+"There is no minimum. You can switch off everything that can be switched."
+],
 "quest": "toggler",
 "icon": "shop/Toggler"
 },
@@ -13053,6 +13557,7 @@ null
 135
 ],
 "gives": "+1 tome slot for each level",
+"facts": [],
 "quest": "tomeSlots",
 "icon": "shop/Tomes"
 },
@@ -13064,6 +13569,7 @@ null
 125
 ],
 "gives": "+1 weapon slot for each level",
+"facts": [],
 "quest": "weaponSlots",
 "icon": "shop/Weapons"
 }

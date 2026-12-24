@@ -1,5 +1,4 @@
 {
- "status": "PARTIAL: written at a pause, see todo",
  "passives": {
   "Amog": {
    "passive": "Plague",
@@ -15,7 +14,7 @@
     "Spread radius is 4 meters x Size and the poison lasts 4 s.",
     "Spreads 1 poison stack, plus 1 more for every 5 levels."
    ],
-   "evidence": "Plague passive OnLevelup and enemy death handler"
+   "evidence": "PassiveAbilityPlague.OnLevelup, OnEnemyDied"
   },
   "Athena": {
    "passive": "Lock in",
@@ -31,7 +30,7 @@
     "Damage bonus = missing share of HP plus Shield x (100% + 1% per level). Updated every second in steps of 2%.",
     "Hidden: +150% Attack Speed while the Aegis has no shields left."
    ],
-   "evidence": "Lock in passive OnLevelup, Tick, Aegis events"
+   "evidence": "PassiveAbilityLockIn.OnLevelup, Tick, OnAegisChange"
   },
   "Bandit": {
    "passive": "Flowstate",
@@ -44,7 +43,7 @@
     }
    ],
    "details": [],
-   "evidence": "Flowstate passive OnLevelup"
+   "evidence": "PassiveAbilityFlowstate.OnLevelup"
   },
   "Birdo": {
    "passive": "Float",
@@ -60,7 +59,7 @@
     "You fall at only 2 meters per second while gliding.",
     "The damage bonus is 0 on the ground. It is checked every 0.5 s."
    ],
-   "evidence": "Float passive Tick"
+   "evidence": "PassiveAbilityFloating.Tick"
   },
   "Bush": {
    "passive": "Bullseye",
@@ -83,7 +82,7 @@
     "The explosion deals 100% of the hit's damage. Radius = 10 x (1 + half of your bonus Size), max 40 meters.",
     "Explosions do not set off other marks. The passive resets on every stage."
    ],
-   "evidence": "Bullseye passive"
+   "evidence": "PassiveAbilityBullseye.OnLevelup, OnEnemySpawned, OnEnemyDamaged"
   },
   "Calcium": {
    "passive": "Speed Demon",
@@ -100,9 +99,10 @@
     "Getting hit takes away 150% divided by h, where h = 4 + 1 for every 10 levels (max 15). It is not cut in half as the game text says.",
     "Fall damage, poison and Kevin do not reduce the speed.",
     "Damage bonus = r x (half of your bonus Move Speed + 0.75% per level). r = 0.75 x current speed / max speed, between 0 and 1. Updated every 0.25 s.",
-    "Hidden: skates. Friction is only 20% of normal."
+    "Hidden: skates. Friction is only 20% of normal.",
+    "Paused inside the crypt."
    ],
-   "evidence": "Speed Demon passive; PlayerMovementValues"
+   "evidence": "PassiveAbilitySpeedDemon.TickSpeedIncrease, TickDamageIncrease, OnDamage; PlayerMovementValues.CreateMovement"
   },
   "Sir Chadwell": {
    "passive": "Curse",
@@ -115,7 +115,7 @@
     }
    ],
    "details": [],
-   "evidence": "Curse passive OnLevelup"
+   "evidence": "PassiveAbilityCurse.OnLevelup"
   },
   "CL4NK": {
    "passive": "Crit Happens",
@@ -128,7 +128,7 @@
     }
    ],
    "details": [],
-   "evidence": "Crit Happens passive OnLevelup"
+   "evidence": "PassiveAbilityCritHappens.OnLevelup"
   },
   "Dicehead": {
    "passive": "Gamba",
@@ -138,7 +138,7 @@
     "Picks 1 of the 27 Chaos stats with equal chance, then rolls a rarity that depends on Luck.",
     "The value is multiplied by 0.75 / (1 + (level / 50)^1.5), at least 0.06."
    ],
-   "evidence": "Gamba passive OnLevelup"
+   "evidence": "PassiveAbilityGamba.OnLevelup"
   },
   "Fox": {
    "passive": "RNG Blessing",
@@ -151,7 +151,7 @@
     }
    ],
    "details": [],
-   "evidence": "RNG Blessing passive OnLevelup"
+   "evidence": "PassiveAbilityRngBlessing.OnLevelup"
   },
   "Sir Oofie": {
    "passive": "Reinforced",
@@ -166,7 +166,7 @@
    "details": [
     "This is added before the Armor formula: damage blocked = 0.999 x a / (a + 0.75)."
    ],
-   "evidence": "Reinforced passive OnLevelup; PlayerStatsNew.CheckFinalValue"
+   "evidence": "PassiveAbilityReinforced.OnLevelup; PlayerStatsNew.CheckFinalValue"
   },
   "Megachad": {
    "passive": "Flex",
@@ -181,9 +181,11 @@
    "details": [
     "Cooldown is 12 s minus 0.2 s per level, at least 4 s (level 40). The first flex is ready 4 s after the start.",
     "Each flex gives +2.5% Damage until the run ends.",
-    "Enemies within 10 meters take base damage x Damage, get double knockback and a 3 s stun."
+    "Enemies within 10 meters take (8 + your level) x Damage, get double knockback and a 3 s stun.",
+    "Attacks the game counts as boss damage are not fully blocked. They still deal 25%.",
+    "Hits that ignore all defenses are not blocked, except punches from Kevin and lost HP from negative regen."
    ],
-   "evidence": "Flex passive OnCheckStopDamage, Tick"
+   "evidence": "PassiveAbilityFlex.OnCheckStopDamage, UseFlex, GetDamage, Tick"
   },
   "Monke": {
    "passive": "Monke Grip",
@@ -197,9 +199,10 @@
    ],
    "details": [
     "Climb speed is 1.5 x max run speed, at least 10.",
-    "0.4 s cooldown between climbs."
+    "0.4 s cooldown between climbs.",
+    "Hidden: every jump while steering pushes you 5 to 10 meters per second in that direction, or turns you at once if you steer the other way."
    ],
-   "evidence": "Monke Grip passive OnLevelup; PlayerMovement wall climb"
+   "evidence": "PassiveAbilityWallClimb.OnLevelup; PlayerMovement.GetWallClimbSpeed, Jump"
   },
   "Ninja": {
    "passive": "Shadowstep",
@@ -213,9 +216,10 @@
    ],
    "details": [
     "Evasion is added before the formula: dodge chance = 0.999 x e / (e + 1).",
-    "Bosses and enemies that cannot be executed lose 2% of their max HP instead."
+    "Bosses and enemies that cannot be executed lose 2% of their max HP instead.",
+    "Hidden: jumping while steering the other way turns you at once and keeps your speed."
    ],
-   "evidence": "Shadowstep passive; DamageUtility.ApplyExecute"
+   "evidence": "PassiveAbilityShadowstep.OnLevelup, OnEvade; DamageUtility.ApplyExecute; PlayerMovement.Jump"
   },
   "Noelle": {
    "passive": "Enduring",
@@ -231,7 +235,7 @@
     "The Size bonus stops at +400%.",
     "The damage bonus stops at x3 (134 frozen enemies)."
    ],
-   "evidence": "Enduring passive"
+   "evidence": "PassiveAbilityEnduring.OnLevelup, Tick"
   },
   "Ogre": {
    "passive": "Warrior",
@@ -244,7 +248,7 @@
     }
    ],
    "details": [],
-   "evidence": "Warrior passive OnLevelup"
+   "evidence": "PassiveAbilityWarrior.OnLevelup"
   },
   "Roberto": {
    "passive": "Hoarder",
@@ -253,9 +257,10 @@
    "details": [
     "Each chest adds 2.5 s to the wait, up to 120 s (after 24 chests).",
     "No chests in the no items challenge.",
-    "Hidden: holding jump gives extra lift and limits fall speed to 12."
+    "Hidden: holding jump gives extra lift and limits fall speed to 12.",
+    "Paused inside the crypt."
    ],
-   "evidence": "Hoarder passive Tick; PlayerMovement"
+   "evidence": "PassiveAbilityHoarder.ChestTick, MovementTick"
   },
   "Robinette": {
    "passive": "Stonks",
@@ -271,7 +276,7 @@
     "Damage bonus per 1,000 gold held: +20% up to 10k, +8.5% from 10k to 200k, +6% from 200k to 1M, +3.5% above 1M.",
     "Updated every second. Spending gold lowers it."
    ],
-   "evidence": "Stonks passive Tick"
+   "evidence": "PassiveAbilityStonks.OnLevelup, Tick, GetDamage"
   },
   "Tony McZoom": {
    "passive": "Zap",
@@ -285,10 +290,10 @@
    ],
    "details": [
     "0.6% charge per meter moved, so full after about 167 meters.",
-    "At full charge your next hit zaps all enemies within 6 meters for 3 x base damage x Damage (lightning).",
+    "At full charge your next hit zaps all enemies within 6 meters for 3 x (8 + your level) x Damage (lightning).",
     "Hidden: skates. Friction is only 15% of normal."
    ],
-   "evidence": "Zap passive; PlayerMovementValues"
+   "evidence": "PassiveAbilityZooma.OnLevelup, Tick, OnEnemyDamage, GetDamage; PlayerMovementValues.CreateMovement"
   },
   "Vlad": {
    "passive": "Vampire",
@@ -300,8 +305,10 @@
      "modifyType": "Flat"
     }
    ],
-   "details": [],
-   "evidence": "Vampire passive OnLevelup"
+   "details": [
+    "Hidden: falls slower. The extra pull downward that other characters have is missing."
+   ],
+   "evidence": "PassiveAbilityVampire.OnLevelup; PlayerMovementValues.CreateMovement"
   },
   "Spaceman": {
    "passive": "Quantum XP Theory",
@@ -313,8 +320,10 @@
      "modifyType": "Flat"
     }
    ],
-   "details": [],
-   "evidence": "Quantum XP passive (constant 0.01; stat still to double-check)"
+   "details": [
+    "Hidden: very floaty. Gets a push upward instead of the extra pull downward that other characters have."
+   ],
+   "evidence": "PassiveAbilityQuantumXp.OnLevelup; PlayerMovementValues.CreateMovement"
   }
  },
  "weapons": {
@@ -325,33 +334,46 @@
     "Shockwave: 60 degree cone, range 10 x size.",
     "Regains one shield every 1.5 x cooldown. When all are gone, it returns with 1 shield after one cooldown (at least 0.2 s)."
    ],
-   "evidence": "AegisAttack; WeaponUtility; WeaponData"
+   "evidence": "AegisAttack.UseShield, RegenShield, GetMaxShields; WeaponUtility.GetDamageContainer; WeaponData"
   },
   "Aura": {
-   "note": null,
-   "details": [],
-   "evidence": "WeaponData"
+   "note": "Damages everything around you all the time. It hits each time its cooldown is over.",
+   "details": [
+    "Fastest possible rate is one hit every 0.04 s.",
+    "These stats do nothing for it: Projectiles, Bounces, Projectile Speed, Duration."
+   ],
+   "evidence": "CombatAura.FixedUpdate, UpdateCooldown; WeaponData"
   },
   "Axe": {
-   "note": null,
+   "note": "Throws axes a short way in front of you. They stay there and hit everything inside about 4 times per second.",
    "details": [
+    "Goes where you face, it does not aim. Several axes fan out 4 degrees per axe.",
+    "Longer Duration means more hits.",
+    "These stats do nothing for it: Bounces, Projectile Speed.",
     "Duration cannot go above 8 s."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectileAxe.TryInit, CheckDamage, TryPopDamage; WeaponData"
   },
   "Bananarang": {
-   "note": null,
+   "note": "Flies through enemies and comes back to you. Can hit the same enemy every 0.24 s.",
    "details": [
+    "Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
+    "It turns back over about 1.4 s, so more Projectile Speed also means more range.",
+    "Disappears when it reaches you or when its duration ends.",
+    "These stats do nothing for it: Bounces.",
     "Duration cannot go above 10 s."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectileBanana.MyFixedUpdate, CheckRadiusDamage; WeaponData"
   },
   "Black Hole": {
-   "note": null,
+   "note": "Pulls enemies in and damages everything inside every 0.25 s. Stage bosses are not pulled.",
    "details": [
+    "Is thrown toward an enemy and stops after a short way.",
+    "Its radius cannot go above 17.5 meters.",
+    "These stats do nothing for it: Bounces, Projectile Speed, Knockback.",
     "Duration cannot go above 7 s."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectileBlackHole.TryInit, CheckDamage; WeaponData"
   },
   "Blood Magic": {
    "note": "Each kill with it has a 5% chance to give +1 Max HP for the run.",
@@ -363,31 +385,44 @@
    "evidence": "WeaponPassiveBloodMagic.OnEnemyDied; ProjectileBloodMagic.TryInit; WeaponData"
   },
   "Bone": {
-   "note": null,
+   "note": "Bounces from enemy to enemy.",
    "details": [
+    "Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
+    "Hits 1 enemy plus 1 more for each bounce.",
     "Duration cannot go above 10 s."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectileBasic.TryInit; ProjectileBase.HitEnemy; WeaponData"
   },
   "Bow": {
-   "note": null,
+   "note": "Arrows fly through all enemies in a line (up to 100). They slow down as they fly.",
    "details": [
+    "All arrows of one shot go toward the same enemy and fan out 2.5 degrees per arrow.",
+    "Bigger Size makes arrows slightly faster.",
     "Duration cannot go above 1 s."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectileArrow.TryInit, MyFixedUpdate; ProjectileUtility.GetArrowSpeed; ProjectileBase.HitEnemy; WeaponData"
   },
   "Chunkers": {
-   "note": null,
-   "details": [],
-   "evidence": "WeaponData"
+   "note": "Rocks circle around you and hit the same enemy every 0.4 s at most.",
+   "details": [
+    "Spin speed stops growing at 450 degrees per second (6x its base speed).",
+    "The break between two rounds can shrink to 10% of its base time.",
+    "Bigger Size also makes the circle wider.",
+    "These stats do nothing for it: Bounces."
+   ],
+   "evidence": "ChunkersAttack.SetSize, SetProjectileSpeed, SetCooldown; RotatingProjectiles; WeaponData"
   },
   "Corrupted Sword": {
-   "note": "Deals more damage the less HP and Shield you have. 3x damage at 1 HP.",
+   "note": "Weak at full health, strong when hurt: 0.4x damage at full HP, up to 3x at 1 HP.",
    "details": [
-    "Every swing also sends out a flying sword wave for 0.3 s.",
+    "Damage multiplier = 0.4 + 1.85 x (missing share of HP plus Shield) squared.",
+    "Examples: 0.4x at full, 0.52x at 75%, 0.86x at 50%, 1.44x at 25%, 1.9x at 10%, 3x at exactly 1 HP.",
+    "Every swing also sends out a flying wave for 0.3 s that deals half of that damage.",
+    "Each swing hits an enemy only once.",
+    "These stats do nothing for it: Bounces, Duration.",
     "Duration cannot go above 5 s."
    ],
-   "evidence": "ProjectileCringeSword.CheckColliderCustom; WeaponData"
+   "evidence": "ProjectileCringeSword.CheckColliderCustom, MyFixedUpdate; Easing.OutQuad; WeaponData"
   },
   "Dexecutioner": {
    "note": "2% chance on each hit to execute the enemy.",
@@ -398,7 +433,7 @@
    "evidence": "ProjectileDexecutioner.CheckZone; DamageUtility.ApplyExecute; WeaponData"
   },
   "Dice": {
-   "note": "Each die rolls 1 to 6. Every 6 gives this weapon +0.5% Crit Chance for the run.",
+   "note": "Damage = weapon damage + a roll of 1 to 6. Each 6 gives this weapon +0.5% Crit Chance for the run.",
    "details": [
     "All six results are equally likely.",
     "The bonus has a 1.67 s cooldown and no cap.",
@@ -408,71 +443,106 @@
    "evidence": "ProjectileDice.TryInit, Hitscan; WeaponPassiveDice.OnStackAdded; WeaponData"
   },
   "Dragon's Breath": {
-   "note": null,
-   "details": [],
-   "evidence": "WeaponData"
+   "note": "Breathes fire in a cone at the closest enemy. Hits each enemy every 0.25 s.",
+   "details": [
+    "The cone turns toward its target by itself.",
+    "Reaches 8 meters x Size.",
+    "The break between two breaths can only shrink to half of its base time.",
+    "These stats do nothing for it: Projectiles, Bounces."
+   ],
+   "evidence": "ProjectileDragonsBreath.FixedUpdate, HitEnemy, UpdateSize, UpdateCooldown; WeaponData"
   },
   "Firestaff": {
-   "note": null,
+   "note": "Fireballs explode on the first enemy. Enemies near it take 75% of the damage.",
    "details": [
+    "Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
+    "Explosion radius is 5 meters x Size.",
+    "These stats do nothing for it: Bounces.",
     "Duration cannot go above 5 s."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectileExploding.CheckCollision, Hitscan; WeaponData"
   },
   "Flamewalker": {
-   "note": null,
+   "note": "Leaves fire on the ground at your feet. Enemies inside are hit every 0.4 s.",
    "details": [
+    "Each fire has a radius of 4 meters x Size.",
+    "It never aims, so keep moving to cover more ground.",
+    "These stats do nothing for it: Bounces, Projectile Speed.",
     "Duration cannot go above 8 s."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectileFirefield.TryInit; Firefield.CheckDamage; WeaponData"
   },
   "Frostwalker": {
-   "note": null,
-   "details": [],
-   "evidence": "WeaponData"
+   "note": "Sends out an ice ring around you that damages and freezes enemies.",
+   "details": [
+    "Freeze time is this weapon's own duration (1.6 s at level 1). Your Duration stat does not make it longer.",
+    "Cooldown cannot go below 0.06 s.",
+    "These stats do nothing for it: Projectiles, Bounces, Projectile Speed, Duration."
+   ],
+   "evidence": "IceAura.FixedUpdate, GetFreezeTime, UpdateCooldown; WeaponData"
   },
   "Hero Sword": {
-   "note": "Every swing also sends out a flying sword wave.",
+   "note": "Every swing also sends out a flying sword wave that deals half damage.",
    "details": [
     "The wave flies for 0.3 s and each swing hits an enemy only once.",
-    "Half of your bonus Size also makes the wave faster.",
+    "Projectile Speed and half of your bonus Size make the wave go further.",
+    "These stats do nothing for it: Bounces, Duration.",
     "Duration cannot go above 5 s."
    ],
    "evidence": "ProjectileHeroSword.TryInit, MyFixedUpdate, CheckColliderCustom; WeaponData"
   },
   "Katana": {
-   "note": null,
+   "note": "Slashes appear directly on enemies near you and hit a small area there.",
    "details": [
+    "Reaches 8 meters x Size.",
+    "Each slash hits everything within its area once.",
+    "These stats do nothing for it: Bounces, Projectile Speed, Duration.",
     "Duration cannot go above 0.5 s."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectileKatana.TryInit, CheckZone; WeaponData"
   },
   "Lightning Staff": {
-   "note": "Lightning jumps to more enemies. Each jump deals 50% of the source damage.",
+   "note": "Strikes an enemy directly. With bounces it jumps on, each jump deals 50% of the damage.",
    "details": [
+    "It cannot miss.",
+    "A jump reaches 7 meters x Size.",
     "Duration cannot go above 1 s."
    ],
-   "evidence": "WeaponUtility chain lightning; WeaponData"
+   "evidence": "ProjectileLightningBolt.TryInit; WeaponUtility.LightningStrike, ChainLightning; WeaponData"
   },
   "Mines": {
-   "note": null,
-   "details": [],
-   "evidence": "WeaponData"
+   "note": "Drops mines at your feet. A mine explodes when an enemy steps close to it.",
+   "details": [
+    "A mine is armed after 0.5 s and looks for enemies every 0.5 s.",
+    "It triggers within 2 meters. Size raises this slowly, up to 6 meters.",
+    "Explosion radius is 5 meters x Size.",
+    "Duration is how long a mine lies there. It vanishes without exploding when time runs out.",
+    "These stats do nothing for it: Bounces, Projectile Speed."
+   ],
+   "evidence": "ProjectileMines.TryInit, MyFixedUpdate, Explode; WeaponData"
   },
   "Poison Flask": {
-   "note": null,
+   "note": "Throws a flask that bursts and poisons all enemies in the area.",
    "details": [
+    "Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
+    "Adds 1 poison stack per full point of weapon damage, so 1 at the start and 1 more for every 2 Common damage upgrades.",
+    "Duration is how long the poison lasts.",
+    "Burst radius is 5 meters x Size.",
+    "Projectile Speed stops at 40.",
+    "These stats do nothing for it: Bounces.",
     "Duration cannot go above 5 s."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectilePoisonFlask.TryInit, ExplodeFlask, GetNumPoisonStacks, GetSpeed; WeaponData"
   },
   "Revolver": {
-   "note": null,
+   "note": "Fires a fast burst of 6 bullets.",
    "details": [
+    "Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
+    "With bounces, each bullet jumps on to another enemy.",
     "Duration cannot go above 5 s.",
     "Size cannot go above 4x."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectileBasic.TryInit; ProjectileBase.HitEnemy; WeaponData"
   },
   "Scythe": {
    "note": "Killing an elite with it charges the next swing: 2x damage and 1.5x size.",
@@ -483,58 +553,87 @@
    "evidence": "ProjectileScythe.TryInit, CheckZone; WeaponData"
   },
   "Shotgun": {
-   "note": "Always fires 2 shots; the Projectiles stat does not add shots.",
+   "note": "Always fires 2 blasts. Each extra projectile makes a blast 25% stronger instead.",
    "details": [
+    "This counts projectiles from upgrades and from your stats.",
+    "Full damage up to 20% of its range, then it falls to almost nothing at the end of the range.",
+    "Range is 20 meters x Size. It hits everything in a cone.",
+    "These stats do nothing for it: Bounces, Projectile Speed, Duration.",
     "Duration cannot go above 0.8 s."
    ],
-   "evidence": "WeaponUtility.GetAttackQuantity; WeaponData"
+   "evidence": "WeaponUtility.GetAttackQuantity; ProjectileShotgun.CheckZone, GetRawQuantity; WeaponData"
   },
   "Slutty Rocket": {
-   "note": null,
+   "note": "Rockets fly up first, then home in on one enemy. They look for a new target if theirs dies.",
    "details": [
+    "A rocket hits a single enemy, there is no area damage.",
+    "New targets are picked at random within 30 meters.",
+    "A rocket always lives for 3 s.",
+    "These stats do nothing for it: Bounces, Duration.",
     "Duration cannot go above 5 s."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectileRocket.TryInit; Rocket.Set, FindTarget, HitEnemy, CheckTimeout; WeaponData"
   },
   "Sniper Rifle": {
-   "note": null,
+   "note": "Hits every enemy in a straight line at once, at any distance. Walls stop the shot.",
    "details": [
+    "Shots go toward an enemy picked by your targeting setting.",
+    "These stats do nothing for it: Bounces, Projectile Speed, Duration.",
     "Duration cannot go above 1 s."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectileSniper.TryInit, GetAttackDir, Hitscan; WeaponData"
   },
   "Space Noodle": {
-   "note": null,
-   "details": [],
-   "evidence": "WeaponData"
+   "note": "A beam locks onto one enemy and hits everything between you and it every 0.5 s.",
+   "details": [
+    "All damage the locked enemy would take during the beam is stored and dealt at once when the beam ends.",
+    "The end of the beam also hits the locked enemy for weapon damage x 3 x duration in seconds (12x at level 1).",
+    "The beam itself does not damage the locked enemy while it runs.",
+    "The break between two beams is cooldown + 1 s.",
+    "These stats do nothing for it: Projectiles, Bounces, Projectile Speed."
+   ],
+   "evidence": "LaserBeamAttack.StartLaser, HitEnemy, StopLaser; DebuffEcho.OnRemove; Enemy.Damage; WeaponData"
   },
   "Sword": {
-   "note": null,
+   "note": "Swings in front of you and hits everything in the area once.",
    "details": [
+    "Goes where you face, it does not aim.",
+    "The blade reaches further with more Size.",
+    "These stats do nothing for it: Bounces, Projectile Speed, Duration.",
     "Duration cannot go above 0.5 s."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectileMelee.TryInit, CheckZone; WeaponData"
   },
   "Tornado": {
-   "note": null,
+   "note": "Moves in a straight line through enemies and hits each one every 0.5 s.",
    "details": [
+    "Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
+    "It is not stopped by enemies, so Duration and Projectile Speed set how far it goes.",
+    "These stats do nothing for it: Bounces.",
     "Duration cannot go above 5 s."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectileWhirlwind.TryInit, StepMovement, HitEnemy; WeaponData"
   },
   "Wireless Dagger": {
-   "note": null,
+   "note": "Homes in on one enemy at a time and then jumps to the next. It never misses.",
    "details": [
+    "Aims at an enemy using your targeting setting (smart or closest). Extra projectiles can pick random enemies if you set it so.",
+    "Only hits the enemy it is chasing, not the ones it flies past.",
+    "Hits 2 enemies at level 1. Each bounce adds 1 more.",
     "Duration cannot go above 8 s.",
     "Size cannot go above 3.5x."
    ],
-   "evidence": "WeaponData"
+   "evidence": "ProjectileBluetooth.TryInit, StepMovement, HitTarget; WeaponData"
   }
  },
  "hidden_traits": [
   {
    "text": "Most characters are 3.85 tall. Birdo and Bush 3.9, Megachad 4.45, Ogre 4.75, Monke 3.7.",
    "evidence": "CharacterData collider height"
+  },
+  {
+   "text": "Vlad and Spaceman fall slower than all others.",
+   "evidence": "PlayerMovementValues.CreateMovement; PlayerMovement.MovementTick"
   }
  ],
  "weapon_rules": [
@@ -552,7 +651,7 @@
   },
   {
    "text": "Bounces and Crit Chance are added together. Damage, Speed, Knockback, Size and Duration are multiplied with your stats.",
-   "evidence": "WeaponUtility"
+   "evidence": "WeaponUtility.GetDamageContainer, GetProjectileBounces, GetAttackSizeMultiplier, GetDuration, GetProjectileSpeed, GetKnockback"
   },
   {
    "text": "A crit deals 2x damage before Crit Damage. Above 100% Crit Chance crits get stronger: tier 2 deals 4x, tier 3 deals 6.25x, tier 4 deals 9x.",
@@ -564,69 +663,69 @@
   },
   {
    "text": "Max weapon level is 40. Pot items raise it.",
-   "evidence": "InventoryUtility"
+   "evidence": "InventoryUtility.GetWeaponMaxLevel, GetNumExtraWeaponLevels"
   },
   {
    "text": "Max tome level is 99. Wizard's Hat items raise it.",
-   "evidence": "InventoryUtility"
+   "evidence": "InventoryUtility.GetTomeMaxLevel, GetNumExtraTomeLevels"
   },
   {
    "text": "Weapon stats follow the same order as player stats: flat values first, then percent bonuses, then multipliers.",
    "evidence": "WeaponBase.UpdateStat"
+  },
+  {
+   "text": "Targeting: the first shot follows your setting (smart or closest). The random targeting slider sets how many of the extra shots pick a random enemy.",
+   "evidence": "EnemyTargeting.GetEnemy; CFGameSettings"
   }
  ],
  "offers": [
   {
    "text": "You get up to 3 choices from weapons and tomes you unlocked, did not banish and have not maxed.",
-   "evidence": "level-up offer code"
+   "evidence": "InventoryUtility.GetRandomUpgrades"
   },
   {
    "text": "If both new and owned options exist, each choice has a 1 in 3 chance to be an upgrade for something you own and a 2 in 3 chance to be new (if a slot is free).",
-   "evidence": "level-up offer code"
+   "evidence": "InventoryUtility.GetRandomUpgrades"
   },
   {
    "text": "New weapons and tomes have no rarity.",
-   "evidence": "level-up offer code"
+   "evidence": "InventoryUtility.GetRandomUpgrades; WeaponData.GetUpgradeOffer, TomeData.GetUpgradeOffer"
   },
   {
    "text": "Upgrade strength: Common 1.0x, Uncommon 1.2x, Rare 1.4x, Epic 1.6x, Legendary 2.0x.",
-   "evidence": "Rarity"
+   "evidence": "Rarity.GetMultiplier"
   },
   {
    "text": "Weapon upgrades: Common gives 1 or 2 stats (50% each), Uncommon or better always gives 2.",
-   "evidence": "weapon offer code"
+   "evidence": "UpgradeData.GetUpgradeOffer"
   },
   {
    "text": "Each Anvil adds one more stat line, up to all upgrade stats of the weapon.",
-   "evidence": "weapon offer code"
+   "evidence": "UpgradeData.GetUpgradeOffer"
   },
   {
    "text": "Chaos Tome: random stat x its own rarity roll x 1.4 x tome rarity.",
-   "evidence": "Chaos Tome offer code"
-  },
-  {
-   "text": "Gambler Tome: random stat x its own rarity roll x 1.5 x tome rarity, with a 25% chance to be negative.",
-   "evidence": "Gambler Tome offer code"
+   "evidence": "TomeUtility.CheckSpecialTomes; EncounterUtility.GetRandomStatOffers"
   },
   {
    "text": "You start with 2 weapon and 2 tome slots. The shop adds up to 2 of each (4 and 4). The Minimalist challenge has 1 and 1.",
-   "evidence": "slot code; ShopItemData"
+   "evidence": "InventoryUtility.GetNumMaxWeaponSlots, GetNumMaxTomeSlots; ShopItemData"
   },
   {
    "text": "Refreshes, Skips and Banishes per run = shop level (max 6), plus 1 bonus Skip after 3 runs, 1 bonus Refresh after 6 runs and 1 bonus Banish after 9 runs.",
-   "evidence": "run start code"
+   "evidence": "PlayerInventory.InitSkipRefreshBanish"
   },
   {
    "text": "Each tool costs gold per use, counted separately: 0, 5, 25, 50, 85, 140, 235.",
-   "evidence": "offer tool price code"
+   "evidence": "LevelupScreen.GetShopToolPrice"
   },
   {
    "text": "You can only banish things you do not own yet.",
-   "evidence": "banish code"
+   "evidence": "LevelupScreen.StartBanish"
   },
   {
    "text": "No weapon offers in the no weapons challenge.",
-   "evidence": "level-up offer code"
+   "evidence": "InventoryUtility.CanUnlockWeapons, GetRandomUpgrades"
   }
  ],
  "rarity_table": {
@@ -675,7 +774,7 @@
     "Legendary": 12.23
    }
   },
-  "evidence": "Rarity; weights from global-metadata.dat"
+  "evidence": "Rarity.CalculateRarityWeights, GetUpgradeOfferRarity; weights from global-metadata.dat"
  },
  "item_rarity_weights": {
   "Common": 70,
@@ -737,37 +836,54 @@
   "PickupRange": 0.2,
   "Luck": 0.05,
   "Gold": 0.075,
-  "XP": 0.075
+  "XP": 0.075,
+  "Difficulty": 0.08,
+  "EliteSpawnIncrease": 0.15,
+  "PowerupBoost": 0.1,
+  "PowerupChance": 0.05,
+  "ExtraJumps": 1
  },
  "economy": {
   "xp": [
    {
     "text": "The first level-up costs 7 XP. Level n costs 5.325 x n^1.065 + 5 XP.",
-    "evidence": "XpUtility"
+    "evidence": "XpUtility.LevelToXp, XpToNextLevel"
    },
    {
     "text": "Total XP needed: level 10: 377, 20: 1,415, 50: 8,732, 100: 35,642, 200: 147,303, 300: 338,899. Max level 9,999.",
-    "evidence": "XpUtility"
+    "evidence": "XpUtility.LevelToXp, XpToLevel"
    },
    {
     "text": "XP Gain is capped at 1,000%. Elites give 10x XP.",
-    "evidence": "PlayerXp"
+    "evidence": "PlayerXp.AddXp"
    }
   ],
   "gold": [
    {
     "text": "Every enemy gives 1 gold x Gold. Fractions are kept.",
-    "evidence": "EnemyData.GetGold; MoneyUtility"
+    "evidence": "EnemyData.GetGold; MoneyUtility.OnEnemyDied; PlayerInventory.ChangeGold"
    },
    {
     "text": "The Stonks powerup doubles gold for 15 s. Powerup Boost raises both.",
-    "evidence": "MoneyUtility"
+    "evidence": "MoneyUtility.OnEnemyDied"
+   },
+   {
+    "text": "You can gain at most 10,000 gold in a single frame. There is no limit on how much you can hold.",
+    "evidence": "PlayerInventory.ChangeGold, cctor, LateUpdate"
+   },
+   {
+    "text": "Pots give 30% of the current chest price as gold, at most 1,000. Big pots give double.",
+    "evidence": "MoneyUtility.GetPotMoney"
+   },
+   {
+    "text": "Every pot that is not a silver pot also gives Luck for the run: 0.25% on stage 1, 0.5% on stage 2, 0.75% on stage 3. Big pots give 1.5x.",
+    "evidence": "InteractablePot.Interact"
    }
   ],
   "chests": [
    {
     "text": "Price with n chests bought this run = 30 x 1.22^n + 35 x n, times your Chest Price stat. Extra steps are added after 10, 20, 30, 40 and 50 chests.",
-    "evidence": "MoneyUtility"
+    "evidence": "MoneyUtility.GetChestPrice, IncreaseChestPrice, OnNewRun"
    },
    {
     "text": "Base price by chests already bought",
@@ -791,21 +907,21 @@
      "40": 118811,
      "50": 726147
     },
-    "evidence": "MoneyUtility"
+    "evidence": "MoneyUtility.GetChestPrice, IncreaseChestPrice, OnNewRun"
    },
    {
     "text": "The count carries over to the next stage and resets on a new run.",
-    "evidence": "MoneyUtility"
+    "evidence": "MoneyUtility.GetChestPrice, IncreaseChestPrice, OnNewRun"
    },
    {
     "text": "Shady Guy price = 30 x 1.22^(0.65 x n) x stage number x Chest Price, then x1, 2, 4 or 8 for Common, Rare, Epic, Legendary.",
-    "evidence": "MoneyUtility"
+    "evidence": "MoneyUtility.GetShadyguyPrice, GetItemPriceShadyGuy"
    }
   ],
   "silver": [
    {
     "text": "One silver drops from the next kill each time 60 s / Silver multiplier have passed.",
-    "evidence": "SilverFlying, MoneyUtility"
+    "evidence": "MoneyUtility.CheckSilver"
    },
    {
     "text": "Silver multiplier = (1 + 2.5% per shop level + other bonuses) x (tier multiplier + challenge multiplier - 1).",
@@ -813,7 +929,7 @@
    },
    {
     "text": "Tier multiplier: tier 1 1.0x, tier 2 1.1x, tier 3 1.2x.",
-    "evidence": "RunConfig"
+    "evidence": "RunConfig.GetSilverMultiplier"
    },
    {
     "text": "In the final swarm the Silver multiplier grows from 1x to 8x over 240 s.",
@@ -821,7 +937,7 @@
    },
    {
     "text": "Quests give 1, 2, 4 or 8 silver depending on their difficulty.",
-    "evidence": "MoneyUtility"
+    "evidence": "ProgressionSaveFile.ClaimAchievement"
    },
    {
     "text": "Challenge multipliers: oh no 1.5x, oh shit 1.75x, what the fuck 2x, Speedrunner 1.5x, Speedrunner+ 2x, Fragile 1.6x, Pacifist, Loot Goblin and Minimalist 2x, all others 1.5x.",
@@ -925,71 +1041,381 @@
   "shop_rules": [
    {
     "text": "Only Refresh, Skip, Banish, Weapon Slots and Tome Slots can be refunded, at the full price of the last level.",
-    "evidence": "ShopItemData, shop code"
+    "evidence": "ShopItemData.CanRefund, GetRefundPrice; ProgressionSaveFile.RefundShopItem"
    },
    {
     "text": "Unlocked by quests: a_refresh, a_skip, a_banish, a_boombox, a_toggler, a_tomeSlots, a_weaponSlots. The second slot level needs a_weaponSlots2 / a_tomeSlots2. Silver needs no quest.",
-    "evidence": "ShopItemData"
+    "evidence": "ShopItemData.GetUnlockRequirement"
+   },
+   {
+    "text": "Quests needed: Refresh 20, Weapon Slots 25, Skip 30, Tome Slots 35, Banish 40, second weapon slot 45, second tome slot 55 finished quests. Toggler: buy 40 unlocks. Boombox: find all 3 boomboxes in the Forest.",
+    "evidence": "MyAchievement.targetValue"
    }
   ],
   "ranks": [
    {
     "text": "A character earns 10% of the XP collected in each run. Rank = level on the normal XP table + 1.",
-    "evidence": "character XP code; XpUtility"
+    "evidence": "CharacterProgression.OnRunFinished, GetRank"
    },
    {
     "text": "Rank 100 needs 34,918 character XP, which is about 349,180 XP collected in runs. It gives a star.",
-    "evidence": "character XP code; XpUtility"
+    "evidence": "CharacterProgression.GetRank, HasStar; XpUtility.LevelToXp"
    }
   ],
   "tiers": [
    {
+    "text": "A tier 1 run has 1 stage, tier 2 has 2 stages and tier 3 has 3 stages. Every run starts on stage 1.",
+    "evidence": "InteractableBossSpawner.CanSpawnPortal; MapController.LoadNextStage, IsTierFinalStage"
+   },
+   {
+    "text": "The next tier of a map opens when you finish the tier before it: beat the last boss and leave through the final portal.",
+    "evidence": "MapStatsWindow.RefreshTiers; MapProgress.OnRunFinished, CompleteTier; InteractablePortalFinal.DoFinishGame"
+   },
+   {
+    "text": "The Graveyard has only one tier. Forest and Desert have three.",
+    "evidence": "MapStatsWindow.RefreshTiers"
+   },
+   {
+    "text": "Challenges of a tier open once you finished that tier.",
+    "evidence": "MapStatsWindow.Refresh"
+   },
+   {
+    "text": "Stage time: stage 1 lasts 10 min, stage 2 lasts 9 min, stage 3 lasts 8 min, the Graveyard 16 min.",
+    "evidence": "StageData.stageTimeline"
+   },
+   {
+    "text": "Minibosses come earlier on later stages: minute 3 and 8 on stage 1, minute 2 and 7 on stage 2, minute 1.5 and 5 on stage 3.",
+    "evidence": "StageData.stageTimeline"
+   },
+   {
+    "text": "Swarms: minute 4 and 7 on stage 1, minute 3 and 6 on stage 2, minute 2.5 and 4 on stage 3.",
+    "evidence": "StageData.stageTimeline"
+   },
+   {
     "text": "Tier 1 / 2 / 3: enemy HP x0.8 / 0.95 / 1.05, speed x0.85 / 0.98 / 1.065, damage x0.75 / 0.95 / 1.1.",
-    "evidence": "RunConfig"
+    "evidence": "RunConfig.GetEnemyHp, GetEnemySpeed, GetEnemyDamage"
    },
    {
     "text": "The Graveyard always uses the tier 3 numbers.",
-    "evidence": "RunConfig"
+    "evidence": "RunConfig.GetIndexToMultiplier"
    },
    {
     "text": "Elites have 10x HP and 1.5x damage. Bosses have 2.5x HP on stage 2 and 5x on stage 3.",
-    "evidence": "EnemyStats"
+    "evidence": "EnemyStats.GetHp, GetDamage"
    },
    {
     "text": "Base elite chance is 0.6% x Elite Spawn stat.",
-    "evidence": "EnemyStats"
+    "evidence": "EnemyStats.GetEliteChance"
    }
   ],
   "unlocking": [
    {
-    "text": "Buying an unlock costs silver and you need the full price.",
-    "evidence": "PurchaseUnlockable"
+    "text": "Two steps: finish the quest first, then buy the unlock with silver. If it costs 0 silver, the quest alone is enough.",
+    "evidence": "MyAchievements.IsUnlocked, IsPurchased, IsAvailable"
+   },
+   {
+    "text": "You need the full price in silver. The silver is taken when you buy.",
+    "evidence": "ProgressionSaveFile.PurchaseUnlockable"
+   },
+   {
+    "text": "Things without a quest only have to be bought, or are free from the start.",
+    "evidence": "MyAchievements.IsPurchased, IsUnlocked"
+   },
+   {
+    "text": "A thing shows up in runs only if it is unlocked, bought and not switched off.",
+    "evidence": "MyAchievements.IsAvailable"
+   }
+  ],
+  "challenges": [
+   {
+    "text": "Hyper: 2x XP, 2x Gold, enemies grow 4x as fast.",
+    "evidence": "ChallengeModifierStats"
+   },
+   {
+    "text": "Swarm: 2x enemies, 1.5x enemy speed, 0.75x XP.",
+    "evidence": "ChallengeModifierStats"
+   },
+   {
+    "text": "Chonk Mode: enemies have 2x size, 2x HP, 1.5x damage and 0.85x speed.",
+    "evidence": "ChallengeModifierStats"
+   },
+   {
+    "text": "Smol boi: you have 0.8x Damage, Move Speed and Size.",
+    "evidence": "ChallengeModifierSmolBoi"
+   },
+   {
+    "text": "The Hard, Harder and Hardest modifiers raise enemy HP, damage and speed to 1.25x, 1.5x and 2x.",
+    "evidence": "ChallengeModifierStats"
+   },
+   {
+    "text": "Most challenges are won when the last boss of the tier dies.",
+    "evidence": "ChallengeWinConditionKillTierBoss.OnStageBossDied, OnGhostBossDied"
+   }
+  ],
+  "toggler": [
+   {
+    "text": "The Toggler (50 silver) lets you switch items, weapons and tomes off so they no longer appear in runs. You can switch them on again at any time for free.",
+    "evidence": "UnlockContainer.ToggleActivation; MyAchievements.CanToggleActivation, IsActivated"
+   },
+   {
+    "text": "It only works on things you bought that have both a quest and a silver price. Starter things and things that cost 0 silver cannot be switched off.",
+    "evidence": "MyAchievements.CanToggleActivation"
+   },
+   {
+    "text": "The Silver Tome is the one exception: it costs nothing but can be switched off.",
+    "evidence": "TomeData.canAlwaysToggle; MyAchievements.CanToggleActivation"
+   },
+   {
+    "text": "Characters and hats cannot be switched off.",
+    "evidence": "MyAchievements.CanToggleActivation"
+   },
+   {
+    "text": "There is no minimum. You can switch off everything that can be switched.",
+    "evidence": "UnlockContainer.ToggleActivation"
    }
   ]
  },
- "quests": {},
+ "quests": {
+  "skeletonKills": {
+   "text": "Counts 6 enemies: Skeleton, Golden Skeleton, XP Skeleton, Armored Skeleton, Dusty Skeleton and Dusty Armored Skeleton. The Skeleton King does not count.",
+   "evidence": "StatTrackingUtility.cctor; TrackStats.OnEnemyDied"
+  },
+  "goblinKills": {
+   "text": "Counts 3 enemies: Goblin, Strong Goblin and Goblin Tank.",
+   "evidence": "StatTrackingUtility.cctor; TrackStats.OnEnemyDied"
+  },
+  "a_bush": {
+   "text": "Shake the suspicious bush that appears once on every Forest stage, then kill Bush. Any tier works. Bush has 1.5x HP once you unlocked the character.",
+   "evidence": "EffectManager.OnMapGenerationComplete; InteractableCharacterFight.SpawnEnemy, OnEnemyDied"
+  },
+  "a_bandit": {
+   "text": "Touch the statue that appears once on every Desert stage, then kill Bandit. Any tier works. Bandit has 1.5x HP once you unlocked the character.",
+   "evidence": "EffectManager.OnMapGenerationComplete; InteractableCharacterFight.SpawnEnemy, OnEnemyDied"
+  },
+  "a_roberto": {
+   "text": "Kill Spooky Steve once. Any character and any damage works.",
+   "evidence": "AchievementTracker.OnEnemyDied"
+  },
+  "a_scythe": {
+   "text": "Defeat Big Bob, the Graveyard boss, once. Any character works.",
+   "evidence": "AchievementTracker.OnGhostBossDied"
+  },
+  "a_bobsLantern": {
+   "text": "The explosion of a lamp in the boss room must land the killing blow. It deals 4.5% of the boss's max HP, so wait until less than that is left. Once is enough.",
+   "evidence": "KillEnemyTrigger.OnTriggerEnter"
+  },
+  "a_luckTome": {
+   "text": "The chance is 0.01%, so 1 in 10,000 per kill. Luck does not help. It can drop once per run and you have to pick it up.",
+   "evidence": "AchievementTracker.OnEnemyDied; EffectManager.TrySpawnLuckQuest"
+  },
+  "a_katana": {
+   "text": "5% chance per tumbleweed, only on stage 1. Luck does not help. The tier does not matter.",
+   "evidence": "AchievementTracker.OnInteracted"
+  },
+  "a_shotgun": {
+   "text": "5% chance per tumbleweed, only on stage 2, so you need a tier 2 or tier 3 run. Luck does not help.",
+   "evidence": "AchievementTracker.OnInteracted; InteractableBossSpawner.CanSpawnPortal"
+  },
+  "a_ghost": {
+   "text": "Survive 60 s of the final swarm on one stage. The timer starts over on every stage.",
+   "evidence": "AchievementTracker.OnTick; MyTime.OnNewStageStarted"
+  },
+  "a_bob": {
+   "text": "Survive 2 minutes of the final swarm on one stage. The timer starts over on every stage.",
+   "evidence": "AchievementTracker.OnTick; MyTime.OnNewStageStarted"
+  },
+  "a_soulHarvester": {
+   "text": "Survive 6 minutes of the final swarm on one stage. The timer starts over on every stage.",
+   "evidence": "AchievementTracker.OnTick; MyTime.OnNewStageStarted"
+  },
+  "a_hatSunglasses": {
+   "text": "The clock starts when the boss room starts, about 3 s before Big Bob appears. Kill Big Bob within 60 s as Calcium.",
+   "evidence": "AchievementTracker.OnGhostBossDied; GraveyardBossRoom.Activate, CheckSpawnBoss"
+  },
+  "a_tornado": {
+   "text": "The text hides the number: you need 5 Charge Shrines finished during sandstorms. They add up over several runs. A shrine counts from 2 s after the storm starts.",
+   "evidence": "TrackStats.OnShrineCharged; MyAchievement.targetValue; MyAchievements.Update"
+  },
+  "a_xpTome": {
+   "text": "Break 20 pots in one run.",
+   "evidence": "AchievementTracker.OnPotBroken"
+  },
+  "a_graveyard": {
+   "text": "Works on tier 2 and tier 3. As Calcium, open the 4 graves in the Desert one after another and kill the ghost of each. The next one appears after each kill. Then touch the statue and kill the Skeleton King.",
+   "evidence": "EffectManager.OnMapGenerationComplete; InteractableDesertGrave.OnEnemyDied; InteractableSkeletonKingStatue.OnEnemyDied"
+  },
+  "a_holyBook": {
+   "text": "Any stage boss counts as long as you took no damage at all in that run. Hits on your Shield count as damage too.",
+   "evidence": "AchievementTracker.OnStageBossDefeated, OnDamageTaken; PlayerHealth.Damage"
+  },
+  "a_heroSword": {
+   "text": "When any stage boss dies you must hold no items and must not have used a powerup or finished a Charge Shrine in that run. Other shrines are not checked.",
+   "evidence": "AchievementTracker.OnStageBossDefeated, OnShrineCharged"
+  }
+ },
  "unsure": [
-  "Flex vs bosses: boss damage may be cut to 25% instead of blocked; the flag check in the listing is ambiguous.",
-  "Quantum XP Theory: value 0.01 is read, but the stat id is missing in the listing.",
-  "'Base damage' for Flex and Zap = a fixed number + level; the fixed number is not read yet.",
-  "Spaceman and Vlad fall slower (extra gravity -0.75x and 0x of normal); sign and use not confirmed.",
-  "Special movement branch for Monke and Ninja in PlayerMovement: purpose not read.",
-  "Dice: the roll is added to weapon damage in the code, but it is not confirmed that the sum is what hits.",
-  "Corrupted Sword: multiplier is 3x at 1 HP, else 0.4 + 1.85 x a value from missing HP plus Shield; that curve is not read yet. Whether the 3x check is exactly 1 HP was read from the listing only.",
-  "Hero Sword and Corrupted Sword waves are called with a 0.5 damage multiplier; its use inside the hit code is not confirmed.",
-  "Gold cap (10,000) in PlayerInventory: meaning unclear.",
-  "Hoarder Tome: spawns a chest at a random place; whether it is free is not confirmed.",
-  "Balance Tome: base value 0.015 x rarity, but the stat it changes was not found.",
-  "Pots add 0.5% Luck each (constant only, code not read).",
-  "Hoarder and Speed Demon pause on a GameManager flag that is not identified."
+  "Flex: 25% applies to hits the game flags as boss damage. Which boss attacks carry that flag was not listed.",
+  "Shotgun and Dragon's Breath: the angle values are 35 and 30, but it is not clear if that is the full or the half cone, so no angle is given.",
+  "Bullet, arrow and dagger hit sizes: the prefab radius is known, but on-screen size was not checked.",
+  "Aura and Frostwalker: the starting radius is taken from the 3D model at runtime, so no number is given.",
+  "Dragon's Breath: which effect Projectile Speed has was not found, so it is not listed as useless.",
+  "Balance, Gambler (Gamba) and Hoarder Tome are switched off in this version, so their effects were left out."
  ],
- "todo": [
-  "Weapons with note null (behavior code not read): Aura, Axe, Bananarang, Black Hole, Bone, Bow, Chunkers, Dragon's Breath, Firestaff, Flamewalker, Frostwalker, Katana, Mines, Poison Flask, Revolver, Slutty Rocket, Sniper Rifle, Space Noodle, Sword, Tornado, Wireless Dagger",
-  "Quests: nothing checked yet (all 17 listed quests, plus which enemies count for skeletonKills and goblinKills)",
-  "Unlock and purchase flow and Toggler rules",
-  "Tier differences in stages, bosses and timers; challenge stat modifiers",
-  "Tome base values; Balance Tome effect; Hoarder Tome chest type",
-  "Chaos base values for Difficulty, EliteSpawnIncrease, PowerupBoost, PowerupChance, ExtraJumps, and flat or percent type for all",
-  "Resolve the unsure list; replace general evidence texts with exact methods"
- ]
+ "todo": [],
+ "tomes": {
+  "Agility Tome": {
+   "stat": "MoveSpeedMultiplier",
+   "value": 0.15,
+   "modifyType": "Addition",
+   "evidence": "TomeData"
+  },
+  "Armor Tome": {
+   "stat": "Armor",
+   "value": 0.12,
+   "modifyType": "Flat",
+   "evidence": "TomeData"
+  },
+  "Attraction Tome": {
+   "stat": "PickupRange",
+   "value": 0.75,
+   "modifyType": "Addition",
+   "evidence": "TomeData"
+  },
+  "Balance Tome": {
+   "stat": null,
+   "evidence": "TomeUtility.CheckSpecialTomes; TomeData",
+   "note": "Not in the game. It is switched off in the game files."
+  },
+  "Bloody Tome": {
+   "stat": "Lifesteal",
+   "value": 0.1,
+   "modifyType": "Flat",
+   "evidence": "TomeData"
+  },
+  "Chaos Tome": {
+   "stat": null,
+   "evidence": "TomeUtility.CheckSpecialTomes; TomeData",
+   "note": "Raises a random stat from the Chaos list."
+  },
+  "Cooldown Tome": {
+   "stat": "AttackSpeed",
+   "value": 0.075,
+   "modifyType": "Addition",
+   "evidence": "TomeData"
+  },
+  "Cursed Tome": {
+   "stat": "Difficulty",
+   "value": 0.035,
+   "modifyType": "Flat",
+   "evidence": "TomeData"
+  },
+  "Damage Tome": {
+   "stat": "DamageMultiplier",
+   "value": 0.08,
+   "modifyType": "Multiplication",
+   "evidence": "TomeData",
+   "note": "The only tome that multiplies: its total bonus is multiplied with all other Damage bonuses."
+  },
+  "Duration Tome": {
+   "stat": "DurationMultiplier",
+   "value": 0.15,
+   "modifyType": "Addition",
+   "evidence": "TomeData"
+  },
+  "Evasion Tome": {
+   "stat": "Evasion",
+   "value": 0.1,
+   "modifyType": "Flat",
+   "evidence": "TomeData"
+  },
+  "Gamba Tome": {
+   "stat": null,
+   "evidence": "TomeUtility.CheckSpecialTomes; TomeData",
+   "note": "Not in the game. It is switched off in the game files."
+  },
+  "Golden Tome": {
+   "stat": "GoldIncreaseMultiplier",
+   "value": 0.12,
+   "modifyType": "Addition",
+   "evidence": "TomeData"
+  },
+  "HP Tome": {
+   "stat": "MaxHealth",
+   "value": 25.0,
+   "modifyType": "Flat",
+   "evidence": "TomeData"
+  },
+  "Hoarder Tome": {
+   "stat": null,
+   "evidence": "TomeUtility.CheckSpecialTomes; TomeData",
+   "note": "Not in the game. It is switched off in the game files."
+  },
+  "Knockback Tome": {
+   "stat": "KnockbackMultiplier",
+   "value": 0.2,
+   "modifyType": "Addition",
+   "evidence": "TomeData"
+  },
+  "Luck Tome": {
+   "stat": "Luck",
+   "value": 0.08,
+   "modifyType": "Flat",
+   "evidence": "TomeData"
+  },
+  "Precision Tome": {
+   "stat": "CritChance",
+   "value": 0.07,
+   "modifyType": "Flat",
+   "evidence": "TomeData"
+  },
+  "Projectile Speed Tome": {
+   "stat": "ProjectileSpeedMultiplier",
+   "value": 0.15,
+   "modifyType": "Addition",
+   "evidence": "TomeData"
+  },
+  "Quantity Tome": {
+   "stat": "Projectiles",
+   "value": 1.0,
+   "modifyType": "Flat",
+   "evidence": "TomeData"
+  },
+  "Regen Tome": {
+   "stat": "HealthRegen",
+   "value": 40.0,
+   "modifyType": "Flat",
+   "evidence": "TomeData"
+  },
+  "Shield Tome": {
+   "stat": "Shield",
+   "value": 25.0,
+   "modifyType": "Flat",
+   "evidence": "TomeData"
+  },
+  "Silver Tome": {
+   "stat": "SilverIncreaseMultiplier",
+   "value": 0.12,
+   "modifyType": "Addition",
+   "evidence": "TomeData"
+  },
+  "Size Tome": {
+   "stat": "SizeMultiplier",
+   "value": 0.1,
+   "modifyType": "Addition",
+   "evidence": "TomeData"
+  },
+  "Thorns Tome": {
+   "stat": "Thorns",
+   "value": 15.0,
+   "modifyType": "Flat",
+   "evidence": "TomeData"
+  },
+  "XP Tome": {
+   "stat": "XpIncreaseMultiplier",
+   "value": 0.07,
+   "modifyType": "Addition",
+   "evidence": "TomeData"
+  }
+ },
+ "chaos_values_evidence": "EncounterUtility.GetRandomStatValue. Before rarity and before the 1.4x of the Chaos Tome."
 }
