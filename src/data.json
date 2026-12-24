@@ -1982,7 +1982,7 @@
 {
 "name": "Chaos Tome",
 "stat": "Random stat",
-"perLevel": "",
+"perLevel": "Random",
 "price": 20,
 "quest": "chaosTome",
 "facts": [
@@ -10005,7 +10005,7 @@ null
 "sec": 15.0,
 "type": "Miniboss",
 "enemies": [
-"Golem",
+"Stone Golem",
 "Chunkham the Terrible"
 ]
 },
@@ -10030,8 +10030,8 @@ null
 "sec": 45.0,
 "type": "Miniboss",
 "enemies": [
-"Chunkham the Terrible",
-"Stone Golem"
+"Stone Golem",
+"Chunkham the Terrible"
 ]
 }
 ],
@@ -10075,8 +10075,8 @@ null
 "sec": 45.0,
 "type": "Miniboss",
 "enemies": [
-"Chunkham the Terrible",
-"Stone Golem"
+"Stone Golem",
+"Chunkham the Terrible"
 ]
 }
 ],
@@ -10121,8 +10121,8 @@ null
 "sec": 30.0,
 "type": "Miniboss",
 "enemies": [
-"Scorpionussy",
-"Sand Golem"
+"Sand Golem",
+"Scorpionussy"
 ]
 },
 {
@@ -10146,8 +10146,8 @@ null
 "sec": 60.0,
 "type": "Miniboss",
 "enemies": [
-"Stone Golem",
-"Chunkham the Terrible"
+"Sand Golem",
+"Scorpionussy"
 ]
 }
 ],
@@ -10166,8 +10166,8 @@ null
 "sec": 30.0,
 "type": "Miniboss",
 "enemies": [
-"Stone Golem",
-"Chunkham the Terrible"
+"Sand Golem",
+"Scorpionussy"
 ]
 },
 {
@@ -10191,8 +10191,8 @@ null
 "sec": 30.0,
 "type": "Miniboss",
 "enemies": [
-"Stone Golem",
-"Chunkham the Terrible"
+"Sand Golem",
+"Scorpionussy"
 ]
 }
 ],
@@ -10211,8 +10211,8 @@ null
 "sec": 30.0,
 "type": "Miniboss",
 "enemies": [
-"Stone Golem",
-"Chunkham the Terrible"
+"Sand Golem",
+"Scorpionussy"
 ]
 },
 {
@@ -10236,8 +10236,8 @@ null
 "sec": 30.0,
 "type": "Miniboss",
 "enemies": [
-"Stone Golem",
-"Chunkham the Terrible"
+"Sand Golem",
+"Scorpionussy"
 ]
 }
 ],
@@ -11077,9 +11077,9 @@ null
 "damage": 15,
 "speed": 6.5,
 "cost": 1.0,
+"first": 0,
 "traits": [
-"Flies",
-"Can be elite"
+"Flies"
 ],
 "attacks": [],
 "when": [],
@@ -11096,9 +11096,8 @@ null
 "damage": 30,
 "speed": 6.0,
 "cost": 1.5,
-"traits": [
-"Can be elite"
-],
+"first": 0,
+"traits": [],
 "attacks": [],
 "when": [],
 "facts": []
@@ -11114,9 +11113,8 @@ null
 "damage": 30,
 "speed": 5.0,
 "cost": 1.0,
-"traits": [
-"Can be elite"
-],
+"first": 0,
+"traits": [],
 "attacks": [
 "Cactus projectile"
 ],
@@ -11134,6 +11132,7 @@ null
 "damage": 40,
 "speed": 6.0,
 "cost": null,
+"first": null,
 "traits": [],
 "attacks": [
 "Stone"
@@ -11142,6 +11141,16 @@ null
 [
 "Desert",
 1,
+"Miniboss"
+],
+[
+"Desert",
+2,
+"Miniboss"
+],
+[
+"Desert",
+3,
 "Miniboss"
 ]
 ],
@@ -11158,6 +11167,7 @@ null
 "damage": 35,
 "speed": 7.0,
 "cost": null,
+"first": null,
 "traits": [
 "Poisons you"
 ],
@@ -11168,6 +11178,16 @@ null
 [
 "Desert",
 1,
+"Miniboss"
+],
+[
+"Desert",
+2,
+"Miniboss"
+],
+[
+"Desert",
+3,
 "Miniboss"
 ]
 ],
@@ -11184,9 +11204,8 @@ null
 "damage": 13,
 "speed": 5.5,
 "cost": 1.0,
-"traits": [
-"Can be elite"
-],
+"first": 0,
+"traits": [],
 "attacks": [],
 "when": [
 [
@@ -11218,9 +11237,8 @@ null
 "damage": 40,
 "speed": 5.0,
 "cost": 2.5,
-"traits": [
-"Can be elite"
-],
+"first": 360,
+"traits": [],
 "attacks": [],
 "when": [],
 "facts": []
@@ -11236,9 +11254,8 @@ null
 "damage": 30,
 "speed": 5.0,
 "cost": 2.0,
-"traits": [
-"Can be elite"
-],
+"first": 180,
+"traits": [],
 "attacks": [],
 "when": [],
 "facts": []
@@ -11254,6 +11271,7 @@ null
 "damage": 40,
 "speed": 7.0,
 "cost": null,
+"first": null,
 "traits": [],
 "attacks": [
 "Desert pillars",
@@ -11280,6 +11298,7 @@ null
 "damage": 40,
 "speed": 7.0,
 "cost": null,
+"first": null,
 "traits": [],
 "attacks": [
 "Desert pillars",
@@ -11306,6 +11325,7 @@ null
 "damage": 40,
 "speed": 3.0,
 "cost": null,
+"first": null,
 "traits": [],
 "attacks": [
 "Desert pillars",
@@ -11332,9 +11352,9 @@ null
 "damage": 20,
 "speed": 7.0,
 "cost": 1.2,
+"first": 0,
 "traits": [
-"Poisons you",
-"Can be elite"
+"Poisons you"
 ],
 "attacks": [],
 "when": [
@@ -11367,9 +11387,9 @@ null
 "damage": 30,
 "speed": 6.5,
 "cost": 1.1,
+"first": 180,
 "traits": [
-"Poisons you",
-"Can be elite"
+"Poisons you"
 ],
 "attacks": [],
 "when": [],
@@ -11386,9 +11406,8 @@ null
 "damage": 16,
 "speed": 4.5,
 "cost": 3.0,
-"traits": [
-"Can be elite"
-],
+"first": 90,
+"traits": [],
 "attacks": [],
 "when": [],
 "facts": []
@@ -11404,9 +11423,8 @@ null
 "damage": 22,
 "speed": 6.5,
 "cost": 2.0,
-"traits": [
-"Can be elite"
-],
+"first": 0,
+"traits": [],
 "attacks": [],
 "when": [],
 "facts": []
@@ -11422,9 +11440,8 @@ null
 "damage": 9,
 "speed": 11.0,
 "cost": 1.0,
-"traits": [
-"Can be elite"
-],
+"first": 0,
+"traits": [],
 "attacks": [],
 "when": [],
 "facts": []
@@ -11440,9 +11457,9 @@ null
 "damage": 13,
 "speed": 7.5,
 "cost": 1.0,
+"first": 0,
 "traits": [
-"Flies",
-"Can be elite"
+"Flies"
 ],
 "attacks": [],
 "when": [],
@@ -11459,6 +11476,7 @@ null
 "damage": 40,
 "speed": 7.0,
 "cost": null,
+"first": null,
 "traits": [],
 "attacks": [
 "Root"
@@ -11483,6 +11501,7 @@ null
 "damage": 40,
 "speed": 7.0,
 "cost": null,
+"first": null,
 "traits": [],
 "attacks": [
 "Root"
@@ -11507,6 +11526,7 @@ null
 "damage": 22,
 "speed": 3.0,
 "cost": null,
+"first": null,
 "traits": [],
 "attacks": [
 "Root"
@@ -11531,9 +11551,9 @@ null
 "damage": 10,
 "speed": 6.0,
 "cost": 1.0,
+"first": 0,
 "traits": [
-"Flies",
-"Can be elite"
+"Flies"
 ],
 "attacks": [],
 "when": [
@@ -11556,9 +11576,9 @@ null
 "damage": 13,
 "speed": 7.0,
 "cost": 1.5,
+"first": 180,
 "traits": [
-"Flies",
-"Can be elite"
+"Flies"
 ],
 "attacks": [],
 "when": [
@@ -11581,10 +11601,10 @@ null
 "damage": 20,
 "speed": 8.0,
 "cost": 1.5,
+"first": 420,
 "traits": [
 "Flies",
-"Cannot be executed",
-"Can be elite"
+"Cannot be executed"
 ],
 "attacks": [],
 "when": [
@@ -11607,10 +11627,10 @@ null
 "damage": 30,
 "speed": 10.0,
 "cost": 1.5,
+"first": 720,
 "traits": [
 "Flies",
-"Cannot be executed",
-"Can be elite"
+"Cannot be executed"
 ],
 "attacks": [],
 "when": [
@@ -11620,7 +11640,11 @@ null
 "Swarm"
 ]
 ],
-"facts": []
+"facts": [
+"The nuke and the Graveyard lamp explosion kill it with only a 33% chance. If not, it loses 15% (nuke) or 4.5% (lamp) of its max HP.",
+"The explosion of the Bob's Lantern item always kills it.",
+"Cannot be executed. Knockback resistance 50."
+]
 },
 {
 "name": "Ghoul",
@@ -11634,9 +11658,8 @@ null
 "damage": 12,
 "speed": 9.0,
 "cost": 1.0,
-"traits": [
-"Can be elite"
-],
+"first": 0,
+"traits": [],
 "attacks": [],
 "when": [],
 "facts": []
@@ -11652,9 +11675,8 @@ null
 "damage": 25,
 "speed": 5.5,
 "cost": 1.25,
-"traits": [
-"Can be elite"
-],
+"first": 0,
+"traits": [],
 "attacks": [],
 "when": [
 [
@@ -11686,9 +11708,8 @@ null
 "damage": 30,
 "speed": 5.0,
 "cost": 2.0,
-"traits": [
-"Can be elite"
-],
+"first": 180,
+"traits": [],
 "attacks": [],
 "when": [],
 "facts": []
@@ -11704,9 +11725,8 @@ null
 "damage": 15,
 "speed": 5.0,
 "cost": 1.0,
-"traits": [
-"Can be elite"
-],
+"first": 0,
+"traits": [],
 "attacks": [],
 "when": [
 [
@@ -11738,17 +11758,10 @@ null
 "damage": 20,
 "speed": 5.0,
 "cost": 1.5,
-"traits": [
-"Can be elite"
-],
+"first": 90,
+"traits": [],
 "attacks": [],
-"when": [
-[
-"Forest",
-2,
-"Miniboss"
-]
-],
+"when": [],
 "facts": []
 },
 {
@@ -11760,9 +11773,11 @@ null
 "damage": 20,
 "speed": 7.0,
 "cost": null,
+"first": null,
 "traits": [
 "Flies",
-"Cannot be executed"
+"Cannot be executed",
+"Never elite"
 ],
 "attacks": [],
 "when": [],
@@ -11777,9 +11792,11 @@ null
 "damage": 25,
 "speed": 7.0,
 "cost": null,
+"first": null,
 "traits": [
 "Flies",
-"Cannot be executed"
+"Cannot be executed",
+"Never elite"
 ],
 "attacks": [],
 "when": [],
@@ -11794,9 +11811,11 @@ null
 "damage": 30,
 "speed": 7.0,
 "cost": null,
+"first": null,
 "traits": [
 "Flies",
-"Cannot be executed"
+"Cannot be executed",
+"Never elite"
 ],
 "attacks": [],
 "when": [],
@@ -11811,9 +11830,11 @@ null
 "damage": 35,
 "speed": 7.0,
 "cost": null,
+"first": null,
 "traits": [
 "Flies",
-"Cannot be executed"
+"Cannot be executed",
+"Never elite"
 ],
 "attacks": [],
 "when": [],
@@ -11828,13 +11849,17 @@ null
 "damage": null,
 "speed": 6.5,
 "cost": null,
+"first": null,
 "traits": [
 "Flies",
-"Cannot be executed"
+"Cannot be executed",
+"Never elite"
 ],
 "attacks": [],
 "when": [],
-"facts": []
+"facts": [
+"Has 2,147,483,647 base HP and damage, so touching it is deadly. Speed 6.5."
+]
 },
 {
 "name": "Big Bob",
@@ -11847,6 +11872,7 @@ null
 "damage": 40,
 "speed": 10.0,
 "cost": null,
+"first": null,
 "traits": [
 "Flies",
 "Cannot be executed"
@@ -11876,9 +11902,9 @@ null
 "damage": 8,
 "speed": 7.0,
 "cost": 1.0,
+"first": 0,
 "traits": [
-"Flies",
-"Can be elite"
+"Flies"
 ],
 "attacks": [],
 "when": [],
@@ -11895,6 +11921,7 @@ null
 "damage": 45,
 "speed": 6.5,
 "cost": null,
+"first": null,
 "traits": [
 "Flies"
 ],
@@ -11922,6 +11949,7 @@ null
 "damage": 40,
 "speed": 8.0,
 "cost": null,
+"first": null,
 "traits": [],
 "attacks": [
 "Bone pillars",
@@ -11947,9 +11975,8 @@ null
 "damage": 20,
 "speed": 6.5,
 "cost": 1.0,
-"traits": [
-"Can be elite"
-],
+"first": 0,
+"traits": [],
 "attacks": [],
 "when": [],
 "facts": []
@@ -11959,13 +11986,13 @@ null
 "kind": "Miniboss",
 "icon": "enemy/Miniboss_Golem",
 "maps": [
-"Forest",
-"Desert"
+"Forest"
 ],
 "hp": 250,
 "damage": 40,
 "speed": 6.0,
 "cost": null,
+"first": null,
 "traits": [],
 "attacks": [
 "Stone"
@@ -11985,21 +12012,6 @@ null
 "Forest",
 3,
 "Miniboss"
-],
-[
-"Desert",
-1,
-"Miniboss"
-],
-[
-"Desert",
-2,
-"Miniboss"
-],
-[
-"Desert",
-3,
-"Miniboss"
 ]
 ],
 "facts": []
@@ -12009,13 +12021,13 @@ null
 "kind": "Miniboss",
 "icon": "enemy/Miniboss_Pig",
 "maps": [
-"Forest",
-"Desert"
+"Forest"
 ],
 "hp": 250,
 "damage": 40,
 "speed": 6.0,
 "cost": null,
+"first": null,
 "traits": [],
 "attacks": [
 "Pig mud splash",
@@ -12036,21 +12048,6 @@ null
 "Forest",
 3,
 "Miniboss"
-],
-[
-"Desert",
-1,
-"Miniboss"
-],
-[
-"Desert",
-2,
-"Miniboss"
-],
-[
-"Desert",
-3,
-"Miniboss"
 ]
 ],
 "facts": []
@@ -12064,7 +12061,10 @@ null
 "damage": 50,
 "speed": 10.0,
 "cost": null,
-"traits": [],
+"first": null,
+"traits": [
+"Never elite"
+],
 "attacks": [
 "Bandit"
 ],
@@ -12080,7 +12080,10 @@ null
 "damage": 45,
 "speed": 8.5,
 "cost": null,
-"traits": [],
+"first": null,
+"traits": [
+"Never elite"
+],
 "attacks": [
 "Bush"
 ],
@@ -12096,10 +12099,15 @@ null
 "damage": 1,
 "speed": 9.5,
 "cost": null,
-"traits": [],
+"first": null,
+"traits": [
+"Never elite"
+],
 "attacks": [],
 "when": [],
-"facts": []
+"facts": [
+"Base HP is 20 x (25 + your level), then normal scaling."
+]
 },
 {
 "name": "Green frog",
@@ -12110,10 +12118,15 @@ null
 "damage": 1,
 "speed": 9.0,
 "cost": null,
-"traits": [],
+"first": null,
+"traits": [
+"Never elite"
+],
 "attacks": [],
 "when": [],
-"facts": []
+"facts": [
+"Base HP is 20 x (25 + your level), then normal scaling."
+]
 },
 {
 "name": "Red frog",
@@ -12124,10 +12137,15 @@ null
 "damage": 1,
 "speed": 10.0,
 "cost": null,
-"traits": [],
+"first": null,
+"traits": [
+"Never elite"
+],
 "attacks": [],
 "when": [],
-"facts": []
+"facts": [
+"Base HP is 20 x (25 + your level), then normal scaling."
+]
 },
 {
 "name": "Skeleton",
@@ -12141,9 +12159,8 @@ null
 "damage": 20,
 "speed": 5.5,
 "cost": 1.0,
-"traits": [
-"Can be elite"
-],
+"first": 0,
+"traits": [],
 "attacks": [],
 "when": [],
 "facts": []
@@ -12160,9 +12177,8 @@ null
 "damage": 25,
 "speed": 4.0,
 "cost": 1.5,
-"traits": [
-"Can be elite"
-],
+"first": 90,
+"traits": [],
 "attacks": [],
 "when": [],
 "facts": []
@@ -12176,14 +12192,17 @@ null
 "damage": 25,
 "speed": 6.0,
 "cost": null,
+"first": null,
 "traits": [
-"Runs from you"
+"Runs from you",
+"Never elite"
 ],
 "attacks": [],
 "when": [],
 "facts": [
 "Drops gold worth half the current chest price (before Gold Gain).",
-"Base HP is 30 + your level, then normal scaling."
+"Base HP is 30 + your level, then normal scaling.",
+"One Golden Skeleton or [[enemy/xp-skeleton|XP Skeleton]] spawns every 100 seconds, until the stage boss dies or the final swarm starts. It leaves 7 seconds after you first hit it."
 ]
 },
 {
@@ -12195,14 +12214,17 @@ null
 "damage": 25,
 "speed": 6.0,
 "cost": null,
+"first": null,
 "traits": [
-"Runs from you"
+"Runs from you",
+"Never elite"
 ],
 "attacks": [],
 "when": [],
 "facts": [
 "Drops the XP of one full level, in up to 10 orbs that fly to you.",
-"Base HP is 30 + your level, then normal scaling."
+"Base HP is 30 + your level, then normal scaling.",
+"Shares the 100 second spawn timer and the 7 second escape with the [[enemy/golden-skeleton|Golden Skeleton]]."
 ]
 },
 {
@@ -12216,9 +12238,8 @@ null
 "damage": 8,
 "speed": 6.5,
 "cost": 0.75,
-"traits": [
-"Can be elite"
-],
+"first": 0,
+"traits": [],
 "attacks": [],
 "when": [],
 "facts": []
@@ -12327,7 +12348,8 @@ null
 "base": "1x",
 "cap": "Some weapons have their own maximum",
 "facts": [
-"Attack duration = weapon duration x Duration."
+"Attack duration = weapon duration x Duration.",
+"Also multiplies how long poison, burn, freeze, stun, bloodmark and echo last on enemies."
 ],
 "scale": true
 },
@@ -12423,7 +12445,10 @@ null
 "base": "1x",
 "cap": null,
 "facts": [
-"Multiplies your movement speed. Slows and Haste multiply it."
+"Top running speed = 10 x Movement Speed, with no maximum. Crouch walking is half of that.",
+"Slows, Haste and the Speed powerup multiply this stat.",
+"Above 1.5x you also speed up faster: push force x (1 + (Movement Speed - 1.5) x 0.25), at most 4x.",
+"Rails and wall climbing use 1.5 x your top speed, at least 10 for climbing."
 ],
 "scale": false
 },
@@ -12432,6 +12457,8 @@ null
 "base": "7",
 "cap": null,
 "facts": [
+"Jump strength is proportional to this number: 14 pushes you up twice as hard as 7. Because of gravity, the height grows faster than the number.",
+"1.4x stronger under water.",
 "Also raises the landing speed you survive without damage by the same number."
 ],
 "scale": false
@@ -12451,7 +12478,8 @@ null
 "base": "5",
 "cap": null,
 "facts": [
-"Range for XP and gold. Powerups ignore it and always need you within 4 units."
+"The radius in which XP and gold start flying to you.",
+"Powerups ignore it and always need you within 4 units."
 ],
 "scale": false
 },
@@ -12488,9 +12516,10 @@ null
 "base": "1x",
 "cap": null,
 "facts": [
-"Price = (30 x 1.22^chests + 35 x chests + extra) x Chest price, where chests = chests bought in this run.",
-"Extra starts after 10 chests: 300 per chest over 10, plus 550 per chest over 20 and 1200 per chest over 30. More is added after 40 and 50.",
-"First chest 30, second about 72."
+"Price = (30 x 1.22^chests + 35 x chests + extra) x Chest price, rounded, where chests = chests bought in this run.",
+"Extra after 10 chests: 300 per chest over 10. After 20: also 550 per chest over 20. After 30: also 1200 per chest over 30.",
+"After 40: also 2400 per chest over 30. After 50: also 4500 per chest over 30. Both count from 30, so the price jumps at chest 41 and 51.",
+"First chest 30, second 72, third 115."
 ],
 "scale": false
 },
@@ -12545,7 +12574,7 @@ null
 "base": "0",
 "cap": null,
 "facts": [
-"Extra jumps in the air."
+"Extra jumps in the air. Fractions are dropped. They refill when you land."
 ],
 "scale": false
 },
@@ -12628,31 +12657,129 @@ null
 "base": "1x",
 "cap": null,
 "facts": [
-"Multiplies poison damage."
+"Multiplies poison damage, together with Damage."
+],
+"scale": false
+},
+{
+"name": "Luck",
+"base": "0%",
+"cap": null,
+"facts": [
+"Each better rarity gets more likely compared to the one below it: the ratio between two neighboring rarities is multiplied by 1.5^(1.5 x ln(1 + Luck)), which is about (1 + Luck)^0.61. Examples: 1.52x at 100% Luck, 1.95x at 200%.",
+"Upgrade and shrine offers, Common / Uncommon / Rare / Epic / Legendary: at 0% Luck 75.1% / 15.0% / 7.5% / 2.0% / 0.4%, at 100% 60.2% / 18.3% / 14.0% / 5.7% / 1.8%, at 200% 48.8% / 19.0% / 18.6% / 9.7% / 4.0%.",
+"Items from normal chests, Common / Rare / Epic / Legendary: at 0% Luck 75.7% / 16.2% / 6.5% / 1.6%, at 100% 62.4% / 20.4% / 12.4% / 4.7%, at 200% 52.5% / 22.0% / 17.1% / 8.4%.",
+"Shrine offer values by rarity: Common 1x, Uncommon 1.2x, Rare 1.4x, Epic 1.6x, Legendary 2x.",
+"Luck does not change drop chances or proc chances."
+],
+"scale": false
+},
+{
+"name": "Chest Multiplier",
+"base": "1x",
+"cap": null,
+"facts": [
+"[[object/chest|Chests]] placed on the map when a stage is built = 46 x this stat, rounded, then x the map's chest multiplier (Graveyard 1.5x = 69, others 1x).",
+"5% of the placed chests are free.",
+"The Turbo challenge modifier sets the number to 92 before the map multiplier, whatever this stat is.",
+"A chest is skipped if no free spot is found in 50 tries, so the real number can be a bit lower."
 ],
 "scale": false
 }
 ],
 "status": [
 {
-"name": "Execute",
-"effect": "Kills the enemy at once",
+"name": "Shared rules",
+"effect": "All effects on enemies",
 "facts": [
-"Bosses and enemies that cannot be executed take 2% of their max HP instead."
+"Effects tick every 0.5 seconds. Number of ticks = duration x 2 x Duration, rounded.",
+"Applying an effect again adds its stacks and keeps the longer remaining time.",
+"Invulnerable enemies cannot get effects.",
+"There is no bleed effect on enemies. Bleed exists only on you."
 ]
 },
 {
-"name": "Echo",
-"effect": "Stores damage",
+"name": "Poison",
+"effect": "Damage every 0.5 seconds",
 "facts": [
-"Damage dealt while Echo is active is stored and then dealt in one hit."
+"Each tick deals stacks x Damage x Poison Damage, but never less than the number of stacks.",
+"Stacks add up without a limit and all end together.",
+"10 stacks with 1.5x Damage and 1x Poison Damage = 15 per tick, 30 per second.",
+"Cannot crit and does not trigger item effects.",
+"The number of stacks and the duration come from the item or weapon. Items use 5 seconds."
+]
+},
+{
+"name": "Burn",
+"effect": "Damage once per second",
+"facts": [
+"Deals 6.8 x Damage each second (0.85 x your base damage of 8).",
+"Does not stack. A new burn only refreshes the time.",
+"Cannot crit and does not trigger item effects.",
+"Items use 3 seconds, so 3 hits at 1x Duration."
+]
+},
+{
+"name": "Freeze",
+"effect": "Enemy moves at 30% speed",
+"facts": [
+"A frozen enemy still moves and can hurt you. It does not stand still.",
+"No damage. Does not stack. Items use 3 seconds."
+]
+},
+{
+"name": "Stun",
+"effect": "Enemy cannot move or turn",
+"facts": [
+"No damage. Does not stack. Items use 3 seconds."
 ]
 },
 {
 "name": "Freeze and stun limit",
 "effect": "Enemies become immune",
 "facts": [
-"One enemy can be frozen 15 times and stunned 15 times. After 20 minutes of final swarm this limit drops, reaching 0 after 50 minutes."
+"One enemy can be frozen 15 times and stunned 15 times. Every new freeze counts, also when it only refreshes.",
+"After 20 minutes of final swarm this limit drops, reaching 0 after 50 minutes."
+]
+},
+{
+"name": "Bloodmark",
+"effect": "Stored damage that bursts",
+"facts": [
+"Stored damage = stacks x 6 x Damage (0.75 x your base damage of 8 per stack). Stacks add up without a limit.",
+"Bursts when it runs out, or as soon as the stored damage is enough to kill the enemy.",
+"If the enemy dies first, nothing bursts.",
+"Cannot crit, does not trigger item effects and does not cause lifesteal. Items use 4 or 5 seconds."
+]
+},
+{
+"name": "Echo",
+"effect": "Stores damage",
+"facts": [
+"Damage dealt while Echo is active is stored and then dealt in one hit when it ends.",
+"Comes only from the [[weapon/space-noodle|Space Noodle]] weapon."
+]
+},
+{
+"name": "Charm",
+"effect": "Not in the game",
+"facts": [
+"The code for it exists, but the only item that uses it (Weeb Headset) is not in the game data, and the effect itself is not finished."
+]
+},
+{
+"name": "Megacrit",
+"effect": "Extra multiplier on a crit",
+"facts": [
+"Not a crit level. It comes only from the [[item/giant-fork|Giant Fork]] item: 14% chance per copy on a crit.",
+"Multiplies the hit by 4, plus 0.15 for each copy after the first."
+]
+},
+{
+"name": "Execute",
+"effect": "Kills the enemy at once",
+"facts": [
+"Bosses and enemies that cannot be executed take 2% of their max HP instead."
 ]
 },
 {
@@ -12738,10 +12865,13 @@ null
 },
 {
 "name": "Nuke",
-"effect": "Explosion around you",
+"effect": "Kills every normal enemy near you",
 "duration": "Instant",
 "facts": [
-"Radius 150, multiplied by Powerup Multiplier. Damage not read yet, see todo."
+"Reaches 75 units, multiplied by Powerup Multiplier. The blast grows to full size in about 1 second.",
+"It kills elites too.",
+"Bosses and minibosses lose 15% of their max HP instead.",
+"Each [[enemy/red-ghost|Red Ghost]] has a 33% chance to die, otherwise it also loses 15% of its max HP."
 ]
 }
 ],
@@ -12759,6 +12889,8 @@ null
 "A hit on you: 1. ignored while you have no HP, during invulnerability time or while teleporting. 2. [[weapon/aegis|Aegis]] block. 3. evasion. 4. ignored during time freeze. 5. Thorns. 6. shield, then overheal, then HP. Armor and damage reduction are already taken off before these steps.",
 "An active [[weapon/aegis|Aegis]] cuts a hit to 5% (at least 1), and to 0 for [[character/athena|Athena]]. Boss attacks are cut to 33%, final boss attacks to 75%.",
 "Fall damage: safe up to a landing speed of 30 + Jump Height (37 by default). Above that 10 + 80 x (speed - 37) / 147. It never takes your last HP. Armor and shield help.",
+"No fall damage: [[character/spaceman|Spaceman]] always, everyone else when crouching or sliding while landing on a slope. [[character/calcium|Calcium]] and [[character/tony-mczoom|Tony McZoom]] do not need to crouch for it.",
+"The same enemy can only hit you by touch once every 0.3 seconds.",
 "Item effects on hit only trigger if the hit has a proc coefficient above 0."
 ]
 },
@@ -12893,15 +13025,19 @@ null
 "At most 550 enemies at once. In the final swarm 400, and 300 after 2 minutes of it.",
 "Every 60 seconds one new enemy type can join. It must belong to the map and stage, be past its earliest time and be affordable. For the next 30 seconds only this new type spawns.",
 "Swarm events stop normal spawns and aim for (240 + 65 per stage after the first) x (1 + Difficulty) enemies.",
-"A miniboss slows normal spawns to 25% for 20 seconds, a stage boss to 50% for 30 seconds."
+"A miniboss slows normal spawns to 25% for 20 seconds, a stage boss to 50% for 30 seconds.",
+"When a new type is picked, all types that qualify are equally likely. The earliest time counts from the start of the stage.",
+"Minibosses cost 40 credits and are also in this list, but one spawn wave never has that many credits without Enemy amount bonuses (at most about 18)."
 ]
 },
 {
 "name": "Final swarm",
 "facts": [
 "The final swarm starts when the stage timer runs out. When the stage boss dies, normal spawns stop and the timer jumps to 10 seconds left.",
-"The ghost type changes after 1, 6 and 12 minutes of final swarm. Names see todo.",
+"Ghost from the start, [[enemy/black-ghost|Black Ghost]] after 1 minute, [[enemy/purple-ghost|Purple Ghost]] after 6 minutes, [[enemy/red-ghost|Red Ghost]] after 12 minutes.",
 "Target number: (50 + 2.5 per second) x (1 + 0.7 x Difficulty + 0.4 per stage after the first), limited by the enemy maximum.",
+"Silver Gain is multiplied during the final swarm. The multiplier grows evenly from 1x to 8x over 4 minutes: 2.75x after 1 minute, 4.5x after 2, 6.25x after 3.",
+"Red Ghosts and Purple Ghosts cannot be executed.",
 "No powerups drop from kills during the final swarm."
 ]
 },
@@ -12977,468 +13113,468 @@ null
 "charge": [
 [
 "Max HP",
-15,
-18.0,
-21.0,
-24.0,
-30
+"+15",
+"+18",
+"+21",
+"+24",
+"+30"
 ],
 [
 "HP Regen",
-20,
-24.0,
-28.0,
-32.0,
-40
+"+20",
+"+24",
+"+28",
+"+32",
+"+40"
 ],
 [
 "Shield",
-5,
-6.0,
-7.0,
-8.0,
-10
+"+5",
+"+6",
+"+7",
+"+8",
+"+10"
 ],
 [
 "Thorns",
-5,
-6.0,
-7.0,
-8.0,
-10
+"+5",
+"+6",
+"+7",
+"+8",
+"+10"
 ],
 [
 "Armor",
-0.05,
-0.06,
-0.07,
-0.08,
-0.1
+"+5%",
+"+6%",
+"+7%",
+"+8%",
+"+10%"
 ],
 [
 "Evasion",
-0.05,
-0.06,
-0.07,
-0.08,
-0.1
+"+5%",
+"+6%",
+"+7%",
+"+8%",
+"+10%"
 ],
 [
 "Projectile Count",
-1,
-1.2,
-1.4,
-1.6,
-2
+"+1",
+"+1.2",
+"+1.4",
+"+1.6",
+"+2"
 ],
 [
 "Lifesteal",
-0.06,
-0.072,
-0.084,
-0.096,
-0.12
+"+6%",
+"+7.2%",
+"+8.4%",
+"+9.6%",
+"+12%"
 ],
 [
 "Crit Chance",
-0.05,
-0.06,
-0.07,
-0.08,
-0.1
+"+5%",
+"+6%",
+"+7%",
+"+8%",
+"+10%"
 ],
 [
 "Luck",
-0.05,
-0.06,
-0.07,
-0.08,
-0.1
+"+5%",
+"+6%",
+"+7%",
+"+8%",
+"+10%"
 ],
 [
 "Difficulty",
-0.08,
-0.096,
-0.112,
-0.128,
-0.16
+"+8%",
+"+9.6%",
+"+11.2%",
+"+12.8%",
+"+16%"
 ],
 [
 "Extra Jumps",
-1,
-1.2,
-1.4,
-1.6,
-2
+"+1",
+"+1.2",
+"+1.4",
+"+1.6",
+"+2"
 ],
 [
 "Size",
-0.08,
-0.096,
-0.112,
-0.128,
-0.16
+"+8%",
+"+9.6%",
+"+11.2%",
+"+12.8%",
+"+16%"
 ],
 [
 "Duration",
-0.08,
-0.096,
-0.112,
-0.128,
-0.16
+"+8%",
+"+9.6%",
+"+11.2%",
+"+12.8%",
+"+16%"
 ],
 [
 "Projectile Speed",
-0.1,
-0.12,
-0.14,
-0.16,
-0.2
+"+10%",
+"+12%",
+"+14%",
+"+16%",
+"+20%"
 ],
 [
 "Damage",
-0.12,
-0.144,
-0.168,
-0.192,
-0.24
+"+12%",
+"+14.4%",
+"+16.8%",
+"+19.2%",
+"+24%"
 ],
 [
 "Attack Speed",
-0.06,
-0.072,
-0.084,
-0.096,
-0.12
+"+6%",
+"+7.2%",
+"+8.4%",
+"+9.6%",
+"+12%"
 ],
 [
 "Crit Damage",
-0.1,
-0.12,
-0.14,
-0.16,
-0.2
+"+10%",
+"+12%",
+"+14%",
+"+16%",
+"+20%"
 ],
 [
 "Damage to Elites",
-0.1,
-0.12,
-0.14,
-0.16,
-0.2
+"+10%",
+"+12%",
+"+14%",
+"+16%",
+"+20%"
 ],
 [
 "Knockback",
-0.1,
-0.12,
-0.14,
-0.16,
-0.2
+"+10%",
+"+12%",
+"+14%",
+"+16%",
+"+20%"
 ],
 [
 "Movement Speed",
-0.08,
-0.096,
-0.112,
-0.128,
-0.16
+"+8%",
+"+9.6%",
+"+11.2%",
+"+12.8%",
+"+16%"
 ],
 [
 "Jump Height",
-0.1,
-0.12,
-0.14,
-0.16,
-0.2
+"+10%",
+"+12%",
+"+14%",
+"+16%",
+"+20%"
 ],
 [
 "Pickup Range",
-0.2,
-0.24,
-0.28,
-0.32,
-0.4
+"+20%",
+"+24%",
+"+28%",
+"+32%",
+"+40%"
 ],
 [
 "Gold Gain",
-0.075,
-0.09,
-0.105,
-0.12,
-0.15
+"+7.5%",
+"+9%",
+"+10.5%",
+"+12%",
+"+15%"
 ],
 [
 "XP Gain",
-0.075,
-0.09,
-0.105,
-0.12,
-0.15
+"+7.5%",
+"+9%",
+"+10.5%",
+"+12%",
+"+15%"
 ],
 [
 "Elite Spawn Increase",
-0.15,
-0.18,
-0.21,
-0.24,
-0.3
+"+15%",
+"+18%",
+"+21%",
+"+24%",
+"+30%"
 ],
 [
 "Powerup Multiplier",
-0.1,
-0.12,
-0.14,
-0.16,
-0.2
+"+10%",
+"+12%",
+"+14%",
+"+16%",
+"+20%"
 ],
 [
 "Powerup Drop Chance",
-0.05,
-0.06,
-0.07,
-0.08,
-0.1
+"+5%",
+"+6%",
+"+7%",
+"+8%",
+"+10%"
 ]
 ],
 "chaos": [
 [
 "Max HP",
-"15"
+"+15"
 ],
 [
 "HP Regen",
-"20"
+"+20"
 ],
 [
 "Shield",
-"5"
+"+5"
 ],
 [
 "Thorns",
-"5"
+"+5"
 ],
 [
 "Armor",
-"5%"
+"+5%"
 ],
 [
 "Evasion",
-"5%"
+"+5%"
 ],
 [
 "Size",
-"8%"
+"+8%"
 ],
 [
 "Duration",
-"8%"
+"+8%"
 ],
 [
 "Projectile Speed",
-"10%"
+"+10%"
 ],
 [
 "Damage",
-"12%"
+"+12%"
 ],
 [
 "Attack Speed",
-"6%"
+"+6%"
 ],
 [
 "Projectile Count",
-"1"
+"+1"
 ],
 [
 "Lifesteal",
-"6%"
+"+6%"
 ],
 [
 "Crit Chance",
-"5%"
+"+5%"
 ],
 [
 "Crit Damage",
-"10%"
+"+10%"
 ],
 [
 "Damage to Elites",
-"10%"
+"+10%"
 ],
 [
 "Knockback",
-"10%"
+"+10%"
 ],
 [
 "Movement Speed",
-"8%"
+"+8%"
 ],
 [
 "Jump Height",
-"0.1"
+"+10%"
 ],
 [
 "Pickup Range",
-"0.2"
+"+20%"
 ],
 [
 "Luck",
-"5%"
+"+5%"
 ],
 [
 "Gold Gain",
-"7.5%"
+"+7.5%"
 ],
 [
 "XP Gain",
-"7.5%"
+"+7.5%"
 ],
 [
 "Difficulty",
-"8%"
+"+8%"
 ],
 [
 "Elite Spawn Increase",
-"15%"
+"+15%"
 ],
 [
 "Powerup Multiplier",
-"10%"
+"+10%"
 ],
 [
 "Powerup Drop Chance",
-"5%"
+"+5%"
 ],
 [
 "Extra Jumps",
-"1"
+"+1"
 ]
 ],
 "balance": [
 [
 "Max HP",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "HP Regen",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Shield",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Thorns",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Armor",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Evasion",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Size",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Duration",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Projectile Speed",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Damage",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Attack Speed",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Lifesteal",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Crit Chance",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Crit Damage",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Damage to Elites",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Knockback",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Movement Speed",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Jump Height",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Fall Damage Reduction",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Pickup Range",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Luck",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Gold Gain",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "XP Gain",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Powerup Multiplier",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ],
 [
 "Powerup Drop Chance",
-"x2",
-"x0.5"
+"×2",
+"×0.5"
 ]
 ]
 },

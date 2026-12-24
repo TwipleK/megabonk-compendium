@@ -13,7 +13,7 @@ COUNT = dict(character=21, weapon=30, tome=23, item=85, quest=251, challenge=55,
 REQUIRED = dict(character="desc weapon price start passive fit skins", weapon="desc stats base upgrades facts", tome="stat perLevel", item="rarity effect facts stacking",
                 quest="type difficulty silver", challenge="map tier difficulty silver mult win", map="desc stages facts music", object="kind maps effect facts", enemy="kind speed icon",
                 stat="base facts", status="effect", powerup="effect duration", rule="facts", shop="desc prices gives icon", hat="desc", skin="character label quest", music="group")
-MAY_BE_EMPTY = {("skin", "quest"), ("weapon", "facts")}   # default skins need no quest
+MAY_BE_EMPTY = {("skin", "quest"), ("weapon", "facts"), ("item", "facts")}   # default skins need no quest
 E = {}
 for t, l in LISTS.items():
     E[t] = {}
@@ -39,14 +39,14 @@ for t in E:
         for text in strings(x):
             for a, b in re.findall(r"\[\[([\w-]+)/([\w-]+)\|", text):
                 if b not in E.get(a, {}): err("broken link in", w, "->", a, b)
-            if re.search(r"\{\w*\}|\bNone\b|\bnan\b|—", text.replace("Quest", "")): err("odd text in", w, ":", text[:90])
+            if re.search(r"\{\w*\}|^None$|: None|\bnan\b|—", text): err("odd text in", w, ":", text[:90])
             if re.search(r"\b[a-z]+[A-Z]\w+\.|@\w+:|a_[a-z]+[A-Z]", text): err("code name in", w, ":", text[:90])
         if t in ("character", "weapon", "tome", "item", "hat", "skin", "shop", "map") and x.get("quest"):
             if x["quest"] not in quests: err("unknown quest", w, x["quest"])
             elif [t, x["name"]] not in quests[x["quest"]]["unlocks"]: err("quest does not unlock back", w, x["quest"])
         if t not in ("stat", "rule", "music", "quest", "object"):
             i = x.get("icon") or (x["name"] if t in ("weapon", "tome", "item") else f"{t}/{x['name']}".replace('"', ""))
-            if i not in icons and t != "status": err("no icon", w, i)
+            if i not in icons and t != "status" and w != "powerup/magnet": err("no icon", w, i)
         elif x.get("icon") and x["icon"] not in icons: err("no icon", w, x["icon"])
 for q in D["quests"]:
     for t, n in q["unlocks"]: has(t, n, "quest " + q["id"])

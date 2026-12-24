@@ -98,7 +98,7 @@ stat10 = {s: s for s in old["statOrder"]}
 tomes = []
 TR = {name(t): t for t in raw["TomeData"] if t["isEnabled"]}
 for t in old["allTomes"]:
-    r = TR[t["name"]]; tomes.append(dict(t, price=r.get("price") or 0, quest=qid(r), facts=[x for x in [F["progression"]["tomes"][t["name"]].get("note")] if x]))
+    r = TR[t["name"]]; tomes.append(dict(t | ({"perLevel": "Random"} if t["name"] == "Chaos Tome" else {}), price=r.get("price") or 0, quest=qid(r), facts=[x for x in [F["progression"]["tomes"][t["name"]].get("note")] if x]))
 IT = {**F["items_a"]["items"], **F["items_b"]["items"]}; items = []
 RI = {name(i): i for i in raw["ItemData"]}
 for i in old["items"]:
@@ -175,7 +175,7 @@ for m in sorted((m for m in raw["MapData"] if m["isEnabled"]), key=lambda m: m.g
     for i, l in enumerate(m["stages"]):
         s = stages[ref(l)]; t = s["stageTimeline"]; ev = []
         for x in t["events"]:
-            ns = x["enemies"] or t["minibosses"]; ev.append(dict(min=x["timeMinutes"], sec=x["duration"], type="Miniboss" if x["eTimelineEvent"] == "EMiniBoss" else "Swarm", enemies=[ename[e] for e in ns]))
+            ns = t["minibosses"] if x["eTimelineEvent"] == "EMiniBoss" else x["enemies"]; ev.append(dict(min=x["timeMinutes"], sec=x["duration"], type="Miniboss" if x["eTimelineEvent"] == "EMiniBoss" else "Swarm", enemies=[ename[e] for e in ns]))
             for e in ns: where[e].append((name(m), i + 1, ev[-1]["type"]))
         boss = {f"@EnemyData:{e['name']}#{e['id']}": e["enemyName"] for e in raw["EnemyData"]}[t["boss"]] if name(m) != "Graveyard" else "GhostKing"
         where[boss].append((name(m), i + 1, "Boss"))
@@ -184,7 +184,9 @@ for m in sorted((m for m in raw["MapData"] if m["isEnabled"]), key=lambda m: m.g
         tiers=sorted({c["tier"] for c in challenges if c["map"] == name(m)}),
         music=[x["trackName"] for x in raw["MusicTrack"] if x["category"] == name(m)]))
 efacts = {}
-for s in F["mechanics"]["enemies"].get("table", []) + F["mechanics"]["enemies"]["special"]: efacts.setdefault(s["enemy"], []).extend(s.get("facts", []))
+for s in F["mechanics"]["enemies"]["special"]:
+    for k in s["enemy"].split(", "): efacts.setdefault(k, []).extend(s["facts"])
+first = {s["enemy"]: s["earliest_seconds"] for s in F["mechanics"]["enemies"]["table"]}
 def attack(n):   # the game's own attack names, without the variants
     n = re.sub(r"Contin\w+|Multiple|Pre\w+ive|Hitscan|Circles|Lines?\d?|Single|Close|Attack", "", n)
     return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", n).capitalize()
@@ -193,8 +195,8 @@ for e in raw["EnemyData"]:
     if k not in ename: continue
     inv = e["hp"] >= 2**31 - 1
     enemies.append(dict(name=ename[k], kind=kind(e), icon="enemy/" + e["name"], maps=sorted({w[0] for w in where[k]} | set(re.findall(r"Forest|Desert|Graveyard", e["maps"])), key=["Forest", "Desert", "Graveyard"].index),
-        hp=None if inv else e["hp"], damage=None if inv else e["damage"], speed=e["speed"], cost=e["creditCost"] if kind(e) == "Normal" else None,
-        traits=[t for t, v in (("Flies", e.get("isFlying")), ("Poisons you", e.get("isPoison")), ("Runs from you", e.get("isRunningFromPlayer")), ("Cannot be executed", not e["canBeExecuted"]), ("Can be elite", e["canBeElite"] and kind(e) == "Normal")) if v],
+        hp=None if inv else e["hp"], damage=None if inv else e["damage"], speed=e["speed"], cost=e["creditCost"] if kind(e) == "Normal" else None, first=round(first[k] if k in first else first[e["name"]]) if kind(e) == "Normal" else None,
+        traits=[t for t, v in (("Flies", e.get("isFlying")), ("Poisons you", e.get("isPoison")), ("Runs from you", e.get("isRunningFromPlayer")), ("Cannot be executed", not e["canBeExecuted"]), ("Never elite", not e["canBeElite"] and kind(e) == "Special")) if v],
         attacks=sorted({attack(a["attackName"]) for a in e.get("specialAttacks") or [] if a["attackName"]}), when=[list(x) for x in dict.fromkeys(where[k])], facts=efacts.get(k, [])))
 
 # ---------- the rest
@@ -224,9 +226,9 @@ status = [dict(name=s["name"], effect=s["effect"], facts=s["details"]) for s in 
 powerups = [dict(name=s["name"], effect=s["effect"], duration=s.get("duration"), facts=s["details"]) for s in M["powerups"]]
 CHAOS = dict(EliteDamage="Damage to Elites", MoveSpeed="Movement Speed", Gold="Gold Gain", XP="XP Gain", PowerupBoost="Powerup Multiplier", Damage="Damage", Size="Size")
 tables = dict(luck=P["rarity_table"]["percentByLuck"], chest=next(x["prices"] for x in E["chests"] if "prices" in x),
-    charge=[[STAT.get(r["stat"], r["stat"]), r["common"], r["uncommon"], r["rare"], r["epic"], r["legendary"]] for r in I["charge_shrine_rewards"]],
-    chaos=[[CHAOS.get(k) or STAT.get(k) or STAT[k + "Multiplier"], num(v) if k in FLAT else pct(v)] for k, v in P["chaos_base_values"].items()],
-    balance=[[STAT.get(r["stat"], r["stat"]), r["up"], r["down"]] for r in I["balance_offers"]])
+    charge=[[STAT[r["stat"]]] + [("+" if r["stat"] in FLAT and r["modifyType"] == "Flat" else "") and "+" + num(float(r[k])) or "+" + pct(float(r[k])) for k in ("common", "uncommon", "rare", "epic", "legendary")] for r in I["charge_shrine_rewards"]],
+    chaos=[[CHAOS.get(k) or STAT.get(k) or STAT[k + "Multiplier"], ("+" + num(v)) if k in FLAT - {"JumpHeight", "PickupRange"} else "+" + pct(v)] for k, v in P["chaos_base_values"].items()],
+    balance=[[STAT.get(r["stat"], r["stat"]), r["up"].replace("x", "×"), r["down"].replace("x", "×")] for r in I["balance_offers"]])
 
 # ---------- links inside texts: [[type/slug|shown text]]
 LINK = {}
